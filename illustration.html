@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Illustrations - Raleigh Williams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background-image: url('assets/background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    /* Desktop Navigation positioned at top left */
+    .top-nav {
+      position: fixed;
+      top: 20px;
+      left: 40px;
+      display: flex;
+      gap: 20px;
+      z-index: 1000;
+    }
+
+    .nav-icon {
+      width: auto;
+      height: 40px;
+      cursor: pointer;
+    }
+
+    .nav-icon:hover {
+      transform: scale(1.1);
+    }
+
+    /* Mobile Hamburger Menu */
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1001;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background-color: #000;
+      margin: 5px 0;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(8px, -8px);
+    }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      padding: 80px 20px 20px 20px;
+      box-sizing: border-box;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .mobile-menu a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 18px;
+    }
+
+    .mobile-menu a:hover {
+      transform: scale(1.1);
+    }
+
+    .mobile-menu .nav-icon {
+      height: 50px;
+      margin-bottom: 10px;
+    }
+
+    /* Home Link positioned at top right */
+    .home-link {
+      position: fixed;
+      top: 20px;
+      right: 40px;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(18px, 3vw, 24px);
+      color: #000000;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .home-link:hover {
+      transform: scale(1.05);
+    }
+
+    /* Main content container - moved up additional 15px */
+    .content-container {
+      padding: 359px 40px 150px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Heading - updated to match home page spacing */
+    h1 {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(32px, 5vw, 40px);
+      margin: 0 0 clamp(40px, 6vw, 60px) 0;
+      color: #000000;
+      text-align: center;
+      transform: translateY(-130px);
+    }
+
+    /* Illustrations grid layout - updated to match home page spacing */
+    .illustrations-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      width: 100%;
+      transform: translateY(-100px);
+    }
+
+    /* Row container */
+    .illustration-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 50px;
+      width: 100%;
+    }
+
+    /* Individual illustration item */
+    .illustration-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 1;
+      background-color: #f5f5f5;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .illustration-item.loaded {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .illustration-item:hover {
+      transform: translateY(0) scale(1.02);
+    }
+
+    .illustration-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Video styling */
+    .illustration-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 2000;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    .lightbox.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-content {
+      position: relative;
+      width: calc(100% - 80px);
+      height: calc(100% - 80px);
+      max-width: calc(100vw - 80px);
+      max-height: calc(100vh - 80px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      box-sizing: border-box;
+    }
+
+    .lightbox-image {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    .lightbox-video {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    /* Navigation arrows - updated to simple white pixel arrows */
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 48px;
+      font-weight: bold;
+      color: #ffffff;
+      transition: all 0.3s ease;
+      z-index: 2001;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+      padding: 10px;
+      line-height: 1;
+    }
+
+    .lightbox-nav:hover {
+      color: #f0f0f0;
+      transform: translateY(-50%) scale(1.1);
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    .lightbox-nav:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    .lightbox-prev {
+      left: 50px;
+    }
+
+    .lightbox-next {
+      right: 50px;
+    }
+
+    /* Tablet breakpoint */
+    @media (max-width: 1024px) {
+      .illustration-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+      }
+      
+      .illustrations-grid {
+        gap: 40px;
+      }
+    }
+
+    /* Mobile breakpoint - updated to match home page spacing */
+    @media (max-width: 768px) {
+      .top-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .home-link {
+        right: 20px;
+        font-size: 18px;
+      }
+
+      .content-container {
+        padding: 295px 20px 100px 20px;
+      }
+
+      h1 {
+        transform: translateY(-110px);
+        margin-bottom: clamp(30px, 5vw, 50px);
+      }
+
+      .illustrations-grid {
+        gap: 35px;
+        transform: translateY(-90px);
+      }
+
+      .illustration-row {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .lightbox-content {
+        width: calc(100% - 60px);
+        height: calc(100% - 160px);
+        max-width: calc(100vw - 60px);
+        max-height: calc(100vh - 160px);
+        padding: 30px 30px 100px 30px;
+      }
+
+      .lightbox-nav {
+        top: auto;
+        bottom: 80px;
+        transform: none;
+        font-size: 40px;
+      }
+
+      .lightbox-nav:hover {
+        transform: scale(1.1);
+      }
+
+      .lightbox-nav:active {
+        transform: scale(0.95);
+      }
+
+      .lightbox-prev {
+        left: 20px;
+      }
+
+      .lightbox-next {
+        right: 20px;
+      }
+    }
+
+    /* Small mobile breakpoint - updated to match home page spacing */
+    @media (max-width: 480px) {
+      .hamburger {
+        left: 15px;
+        top: 15px;
+      }
+
+      .home-link {
+        right: 15px;
+        top: 15px;
+      }
+
+      .content-container {
+        padding: 263px 15px 80px 15px;
+      }
+
+      h1 {
+        transform: translateY(-100px);
+        margin-bottom: clamp(25px, 4vw, 40px);
+      }
+
+      .illustrations-grid {
+        gap: 30px;
+        transform: translateY(-85px);
+      }
+
+      .illustration-row {
+        gap: 30px;
+      }
+
+      .lightbox-content {
+        width: calc(100% - 40px);
+        height: calc(100% - 140px);
+        max-width: calc(100vw - 40px);
+        max-height: calc(100vh - 140px);
+        padding: 20px 20px 80px 20px;
+      }
+
+      .lightbox-nav {
+        top: auto;
+        bottom: 60px;
+        transform: none;
+        font-size: 36px;
+      }
+
+      .lightbox-prev {
+        left: 15px;
+      }
+
+      .lightbox-next {
+        right: 15px;
+      }
+    }
+
+    /* Very small mobile breakpoint - updated to match home page spacing */
+    @media (max-width: 320px) {
+      .content-container {
+        padding: 231px 10px 80px 10px;
+      }
+
+      h1 {
+        font-size: 24px;
+        transform: translateY(-90px);
+        margin-bottom: 30px;
+      }
+
+      .illustrations-grid {
+        gap: 15px;
+        transform: translateY(-80px);
+      }
+
+      .illustration-row {
+        gap: 15px;
+      }
+
+      .lightbox-nav {
+        font-size: 32px;
+      }
+    }
+    /* Existing styles will be above this */
+    .grid-item-video {
+      width: 100%;
+      aspect-ratio: 1 / 1; /* Forces the container into a perfect square */
+      object-fit: contain;  /* Shows the entire video without zooming or cropping */
+      display: block;
+      background-color: transparent;
+      transition: transform 0.3s ease; /* For the hover effect */
+    }
+
+    /* Ensures the hover scale effect works on the video container */
+    .illustration-item:hover .grid-item-video {
+      transform: scale(1.05);
+    }
+
+    /* Ensure the video has a smooth transition even when mouse leaves */
+    .grid-item-video {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
+      transition: transform 0.3s ease; /* Adds the smooth movement */
+    }
+  </style>
+</head>
+<body>
+  <!-- Desktop Navigation positioned at top left -->
+  <nav class="top-nav">
+    <a href="about.html"><img src="assets/icon1@3x.png" alt="About" class="nav-icon"></a>
+    <a href="illustration.html"><img src="assets/icon2@3x.png" alt="Illustrations" class="nav-icon"></a>
+    <a href="design.html"><img src="assets/icon3@3x.png" alt="Design" class="nav-icon"></a>
+    <a href="shop.html"><img src="assets/icon4@3x.png" alt="Shop" class="nav-icon"></a>
+    <a href="mailto:raleighfranceswilliams@gmail.com"><img src="assets/icon5@3x.png" alt="Email Contact" class="nav-icon"></a>
+  </nav>
+
+  <!-- Mobile Hamburger Menu -->
+  <button class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html">
+      <img src="assets/icon1@3x.png" alt="About" class="nav-icon">
+      About
+    </a>
+    <a href="illustration.html">
+      <img src="assets/icon2@3x.png" alt="Illustrations" class="nav-icon">
+      Illustrations
+    </a>
+    <a href="design.html">
+      <img src="assets/icon3@3x.png" alt="Design" class="nav-icon">
+      Design
+    </a>
+    <a href="shop.html">
+      <img src="assets/icon4@3x.png" alt="Shop" class="nav-icon">
+      Shop
+    </a>
+    <a href="mailto:raleighfranceswilliams@gmail.com">
+      <img src="assets/icon5@3x.png" alt="Email Contact" class="nav-icon">
+      Contact
+    </a>
+  </div>
+
+  <!-- Top right home link -->
+  <a href="index.html" class="home-link">RALEIGH WILLIAMS</a>
+
+  <!-- Main content -->
+  <div class="content-container">
+    <h1>Illustrations</h1>
+    
+    <div class="illustrations-grid" id="illustrationsGrid">
+      <!-- Row 1 -->
+      <div class="illustration-row">
+        <div class="illustration-item" data-index="0">
+          <img src="assets/illustration1.png" alt="Illustration 1">
+        </div>
+        <div class="illustration-item" data-index="1">
+          <img src="assets/illustration2.gif" alt="Illustration 2">
+        </div>
+        <div class="illustration-item" data-index="2">
+          <img src="assets/illustration3.png" alt="Illustration 3">
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="illustration-row">
+        <div class="illustration-item" data-index="3">
+          <img src="assets/illustration4.png" alt="Illustration 4">
+        </div>
+        <div class="illustration-item" data-index="4">
+          <img src="assets/illustration5.png" alt="Illustration 5">
+        </div>
+        <div class="illustration-item" data-index="5">
+          <img src="assets/illustration6.gif" alt="Illustration 6">
+        </div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="illustration-row">
+        <div class="illustration-item" data-index="6">
+          <img src="assets/illustration7.gif" alt="Illustration 7">
+        </div>
+        <div class="illustration-item" data-index="7">
+          <img src="assets/illustration8.png" alt="Illustration 8">
+        </div>
+        <div class="illustration-item" data-index="8">
+          <img src="assets/illustration9.png" alt="Illustration 9">
+        </div>
+      </div>
+
+      <!-- Row 4 -->
+      <div class="illustration-row">
+        <div class="illustration-item" data-index="9">
+          <img src="assets/illustration10.png" alt="Illustration 10">
+        </div>
+        <div class="illustration-item" data-index="10">
+          <img src="assets/illustration11.png" alt="Illustration 11">
+        </div>
+        <div class="illustration-item" data-index="11">
+          <img src="assets/illustration12.png" alt="Illustration 12">
+        </div>
+      </div>
+
+      <!-- Row 5 -->
+      <div class="illustration-row">
+        <div class="illustration-item" data-index="12" data-type="video">
+          <video autoplay loop muted playsinline poster="assets/illustration13.png" class="grid-item-video">
+            <source src="assets/illustration13.mp4" type="video/mp4">
+            <source src="assets/illustration13.webm" type="video/webm">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <!-- <div class="illustration-item" data-index="12">
+          <video autoplay muted loop playsinline>
+            <source src="assets/illustration13.mp4" type="video/mp4">
+            <source src="assets/illustration13.webm" type="video/webm">
+            Your browser does not support the video tag.
+          </video>
+        </div> -->
+        <div class="illustration-item" data-index="13" data-type="video">
+          <video autoplay muted loop playsinline>
+            <source src="assets/illustration14.mp4" type="video/mp4">
+            <source src="assets/illustration14.webm" type="video/webm">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="illustration-item" data-index="14">
+          <img src="assets/illustration15.png" alt="Illustration 15">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <img class="lightbox-image" id="lightboxImage" src="" alt="" style="display: none;">
+      <video class="lightbox-video" id="lightboxVideo" style="display: none;" autoplay muted loop playsinline>
+        <source id="lightboxVideoSource" src="" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <button class="lightbox-nav lightbox-prev" id="prevBtn">‹</button>
+      <button class="lightbox-nav lightbox-next" id="nextBtn">›</button>
+    </div>
+  </div>
+
+  <script>
+    // Force scroll to top immediately on page load
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
+    // Progressive image loading function
+    function setupProgressiveLoading() {
+      const illustrationItems = document.querySelectorAll('.illustration-item');
+      
+      illustrationItems.forEach((item, index) => {
+        const img = item.querySelector('img');
+        const video = item.querySelector('video');
+        
+        // Function to handle media load
+        const handleMediaLoad = () => {
+          // Add a small delay based on index to create staggered effect
+          setTimeout(() => {
+            item.classList.add('loaded');
+          }, index * 100); // 100ms delay between each image
+        };
+        
+        if (img) {
+          // Check if image is already loaded
+          if (img.complete) {
+            handleMediaLoad();
+          } else {
+            // Listen for load event
+            img.addEventListener('load', handleMediaLoad);
+            // Also handle error case
+            img.addEventListener('error', handleMediaLoad);
+          }
+        } else if (video) {
+          // For videos, listen for loadeddata event
+          video.addEventListener('loadeddata', handleMediaLoad);
+          video.addEventListener('error', handleMediaLoad);
+        }
+      });
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', () => {
+      // Double-check scroll position after DOM is loaded
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+      }, 0);
+      
+      // Start progressive loading
+      setupProgressiveLoading();
+    });
+
+    // Hamburger Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+    });
+
+    // Close mobile menu when clicking on links
+    const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+    });
+
+    // Get all illustration items and lightbox elements
+    const illustrationItems = document.querySelectorAll('.illustration-item');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxVideo = document.getElementById('lightboxVideo');
+    const lightboxVideoSource = document.getElementById('lightboxVideoSource');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    let currentIndex = 0;
+    const totalImages = illustrationItems.length;
+    
+    // Touch/swipe handling variables
+    let startX = 0;
+    let endX = 0;
+    let startY = 0;
+    let endY = 0;
+    
+    // Create array of media sources and types
+    const mediaSources = Array.from(illustrationItems).map(item => {
+      const img = item.querySelector('img');
+      const video = item.querySelector('video');
+      const isVideo = item.dataset.type === 'video';
+      
+      if (isVideo && video) {
+        return {
+          src: video.querySelector('source').src,
+          type: 'video'
+        };
+      } else if (img) {
+        return {
+          src: img.src,
+          type: 'image'
+        };
+      }
+      return null;
+    }).filter(item => item !== null);
+    
+    // Function to open lightbox
+    function openLightbox(index) {
+      currentIndex = index;
+      const media = mediaSources[currentIndex];
+      
+      if (media.type === 'video') {
+        lightboxImage.style.display = 'none';
+        lightboxVideo.style.display = 'block';
+        lightboxVideoSource.src = media.src;
+        lightboxVideo.load();
+      } else {
+        lightboxVideo.style.display = 'none';
+        lightboxImage.style.display = 'block';
+        lightboxImage.src = media.src;
+      }
+      
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    // Function to close lightbox
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = 'auto';
+      // Pause video if it's playing
+      if (lightboxVideo.style.display === 'block') {
+        lightboxVideo.pause();
+      }
+    }
+    
+    // Function to show previous image
+    function showPrevious() {
+      currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+      const media = mediaSources[currentIndex];
+      
+      if (media.type === 'video') {
+        lightboxImage.style.display = 'none';
+        lightboxVideo.style.display = 'block';
+        lightboxVideoSource.src = media.src;
+        lightboxVideo.load();
+      } else {
+        lightboxVideo.style.display = 'none';
+        lightboxImage.style.display = 'block';
+        lightboxImage.src = media.src;
+      }
+    }
+    
+    // Function to show next image
+    function showNext() {
+      currentIndex = (currentIndex + 1) % totalImages;
+      const media = mediaSources[currentIndex];
+      
+      if (media.type === 'video') {
+        lightboxImage.style.display = 'none';
+        lightboxVideo.style.display = 'block';
+        lightboxVideoSource.src = media.src;
+        lightboxVideo.load();
+      } else {
+        lightboxVideo.style.display = 'none';
+        lightboxImage.style.display = 'block';
+        lightboxImage.src = media.src;
+      }
+    }
+    
+    // Add click event listeners to illustration items
+    illustrationItems.forEach((item, index) => {
+      item.addEventListener('click', () => {
+        openLightbox(index);
+      });
+    });
+    
+    // Add event listeners to lightbox controls
+    prevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showPrevious();
+    });
+    
+    nextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showNext();
+    });
+    
+    // Close lightbox when clicking anywhere except navigation arrows
+    lightbox.addEventListener('click', (e) => {
+      // Don't close if clicking on navigation buttons or the media itself
+      if (e.target === prevBtn || e.target === nextBtn || e.target === lightboxImage || e.target === lightboxVideo) {
+        return;
+      }
+      closeLightbox();
+    });
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('active')) {
+        switch(e.key) {
+          case 'Escape':
+            closeLightbox();
+            break;
+          case 'ArrowLeft':
+            showPrevious();
+            break;
+          case 'ArrowRight':
+            showNext();
+            break;
+        }
+      }
+    });
+    
+    // Touch/swipe handling for lightbox
+    lightbox.addEventListener('touchstart', (e) => {
+      if (lightbox.classList.contains('active')) {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }
+    });
+    
+    lightbox.addEventListener('touchend', (e) => {
+      if (lightbox.classList.contains('active')) {
+        endX = e.changedTouches[0].clientX;
+        endY = e.changedTouches[0].clientY;
+        
+        const deltaX = endX - startX;
+        const deltaY = endY - startY;
+        
+        // Only trigger swipe if horizontal movement is greater than vertical
+        if (Math.abs(deltaX) > Math.abs(deltaY)) {
+          // Minimum swipe distance threshold
+          if (Math.abs(deltaX) > 50) {
+            if (deltaX > 0) {
+              showPrevious(); // Swipe right = previous
+            } else {
+              showNext(); // Swipe left = next
+            }
+          }
+        }
+      }
+    });
+    
+    // Prevent event bubbling on navigation buttons
+    prevBtn.addEventListener('click', (e) => e.stopPropagation());
+    nextBtn.addEventListener('click', (e) => e.stopPropagation());
+  </script>
+</body>
+</html>

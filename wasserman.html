@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Raleigh Williams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background-image: url('assets/background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    /* Desktop Navigation positioned at top left */
+    .top-nav {
+      position: fixed;
+      top: 20px;
+      left: 40px;
+      display: flex;
+      gap: 20px;
+      z-index: 1000;
+    }
+
+    .nav-icon {
+      width: auto;
+      height: 40px;
+      cursor: pointer;
+      transform: scale(1);
+      transition: transform 0.3s ease;
+    }
+
+    .nav-icon:hover {
+      transform: scale(1.1);
+    }
+
+    /* Mobile Hamburger Menu */
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1001;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background-color: #000;
+      margin: 5px 0;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(8px, -8px);
+    }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      padding: 80px 20px 20px 20px;
+      box-sizing: border-box;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .mobile-menu a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 18px;
+      transform: scale(1);
+      transition: transform 0.3s ease;
+    }
+
+    .mobile-menu a:hover {
+      transform: scale(1.1);
+    }
+
+    .mobile-menu .nav-icon {
+      height: 50px;
+      margin-bottom: 10px;
+      transform: scale(1);
+      transition: transform 0.3s ease;
+    }
+
+    /* Home Link positioned at top right */
+    .home-link {
+      position: fixed;
+      top: 20px;
+      right: 40px;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(18px, 3vw, 24px);
+      color: #000000;
+      text-decoration: none;
+      z-index: 1000;
+      transform: scale(1);
+      transition: transform 0.3s ease;
+    }
+
+    .home-link:hover {
+      transform: scale(1.05);
+    }
+
+    /* Main content container - updated to match other pages */
+    .content-container {
+      padding: 359px 40px 150px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Section styling - updated spacing */
+    .section {
+      margin-bottom: clamp(80px, 12vw, 120px);
+      transform: translateY(-130px);
+    }
+
+    .section:first-child {
+      transform: translateY(-130px);
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Section headings - updated to match other pages and increased to 40px */
+    .section-title {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(32px, 5vw, 40px);
+      margin: 0 0 clamp(40px, 6vw, 60px) 0;
+      color: #000000;
+      text-align: center;
+    }
+
+    /* Custom row layouts */
+    .custom-row {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 60px;
+      width: 100%;
+    }
+
+    .custom-row:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 2 images per row */
+    .row-2-images {
+      justify-content: center;
+    }
+
+    .row-2-images .project-item {
+      flex: 1;
+      max-width: calc(50% - 15px);
+    }
+
+    /* 3 images per row */
+    .row-3-images {
+      justify-content: center;
+    }
+
+    .row-3-images .project-item {
+      flex: 1;
+      max-width: calc(33.333% - 20px);
+    }
+
+    /* Full width single image */
+    .full-width-image {
+      width: 100%;
+      margin-bottom: 30px;
+    }
+
+    .full-width-image .project-item {
+      width: 100%;
+    }
+
+    .full-width-image .project-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Brittney Griner section - scaled images with consistent sizing */
+    .brittney-griner .custom-row {
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .brittney-griner .row-2-images .project-item {
+      flex: 0 0 auto;
+      max-width: 437px;
+      width: 100%;
+      height: clamp(250px, 25vw, 400px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+    }
+
+    .brittney-griner .row-3-images .project-item {
+      flex: 0 0 auto;
+      max-width: 290px;
+      width: 100%;
+      height: clamp(350px, 35vw, 600px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+    }
+
+    .brittney-griner .custom-row .project-item img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Taco Bell section - scaled down images with equal height for second row */
+    .taco-bell .custom-row {
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .taco-bell .project-item {
+      flex: 0 0 auto;
+      max-width: 437px;
+      width: 100%;
+    }
+
+    .taco-bell .project-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .taco-bell .project-item video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Special styling for Taco Bell first row to ensure equal height */
+    .taco-bell .custom-row:nth-child(2) {
+      align-items: stretch;
+    }
+
+    .taco-bell .custom-row:nth-child(2) .project-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: clamp(250px, 30vw, 400px);
+      background-color: transparent;
+    }
+
+    .taco-bell .custom-row:nth-child(2) .project-item img,
+    .taco-bell .custom-row:nth-child(2) .project-item video {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Special styling for Taco Bell second row to ensure equal height */
+    .taco-bell .custom-row:nth-child(3) {
+      align-items: stretch;
+    }
+
+    .taco-bell .custom-row:nth-child(3) .project-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: clamp(250px, 30vw, 400px);
+      background-color: transparent;
+    }
+
+    .taco-bell .custom-row:nth-child(3) .project-item img,
+    .taco-bell .custom-row:nth-child(3) .project-item video {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Pinterest X Coachella section - scaled images */
+    .pinterest-coachella .custom-row {
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .pinterest-coachella .row-2-images .project-item {
+      flex: 0 0 auto;
+      max-width: 437px;
+      width: 100%;
+    }
+
+    .pinterest-coachella .full-width-image .project-item {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Weight Watchers section - scaled images with custom sizing */
+    .weight-watchers .custom-row {
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .weight-watchers .custom-row:first-of-type {
+      position: relative;
+    }
+
+    .weight-watchers .custom-row .project-item {
+      flex: 0 0 auto;
+      max-width: 437px;
+      width: 100%;
+    }
+
+    .weight-watchers .custom-row:first-of-type .project-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .weight-watchers .custom-row:not(:first-of-type) .project-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .project-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .project-item:hover {
+      transform: scale(1.02);
+    }
+
+    .project-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: pointer;
+    }
+
+    .project-item video {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: pointer;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 2000;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    .lightbox.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: calc(100vw - 200px);
+      max-height: calc(100vh - 200px);
+      width: 65vw;
+      height: 65vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-image {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    .lightbox-video {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    /* Navigation arrows - updated to simple white pixel arrows */
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 48px;
+      font-weight: bold;
+      color: #ffffff;
+      transition: all 0.3s ease;
+      z-index: 2001;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+      padding: 10px;
+      line-height: 1;
+    }
+
+    .lightbox-nav:hover {
+      color: #f0f0f0;
+      transform: translateY(-50%) scale(1.1);
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    .lightbox-nav:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    .lightbox-prev {
+      left: 50px;
+    }
+
+    .lightbox-next {
+      right: 50px;
+    }
+
+    /* Tablet breakpoint */
+    @media (max-width: 1024px) {
+      .custom-row {
+        gap: 25px;
+      }
+
+      /* Brittney Griner tablet scaling */
+      .brittney-griner .row-2-images .project-item {
+        max-width: 375px;
+      }
+
+      .brittney-griner .row-3-images .project-item {
+        max-width: 248px;
+      }
+
+      /* Taco Bell tablet scaling */
+      .taco-bell .project-item {
+        max-width: 375px;
+      }
+
+      /* Adjust Taco Bell first row height for tablet */
+      .taco-bell .custom-row:nth-child(2) .project-item {
+        height: clamp(200px, 25vw, 320px);
+      }
+
+      /* Adjust Taco Bell second row height for tablet */
+      .taco-bell .custom-row:nth-child(3) .project-item {
+        height: clamp(200px, 25vw, 320px);
+      }
+
+      /* Pinterest Coachella tablet scaling */
+      .pinterest-coachella .row-2-images .project-item {
+        max-width: 375px;
+      }
+
+      .pinterest-coachella .full-width-image .project-item {
+        max-width: 750px;
+      }
+
+      /* Weight Watchers tablet scaling */
+      .weight-watchers .project-item {
+        max-width: 375px;
+      }
+
+      .lightbox-content {
+        width: 75vw;
+        height: 70vh;
+      }
+    }
+
+    /* Mobile breakpoint - updated to match other pages */
+    @media (max-width: 768px) {
+      .top-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .home-link {
+        right: 20px;
+        font-size: 18px;
+      }
+
+      .content-container {
+        padding: 295px 20px 100px 20px;
+      }
+
+      .section {
+        margin-bottom: 60px;
+        transform: translateY(-110px);
+      }
+
+      .section:first-child {
+        transform: translateY(-110px);
+      }
+
+      .section-title {
+        margin-bottom: clamp(30px, 5vw, 50px);
+      }
+
+      .custom-row {
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+
+      .row-2-images .project-item,
+      .row-3-images .project-item {
+        max-width: 100%;
+        flex: 1;
+      }
+
+      /* Taco Bell mobile scaling */
+      .taco-bell .custom-row {
+        gap: 20px;
+      }
+
+      .taco-bell .project-item {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      /* Reset Taco Bell first row styling for mobile */
+      .taco-bell .custom-row:nth-child(2) .project-item {
+        height: auto;
+        display: block;
+      }
+
+      .taco-bell .custom-row:nth-child(2) .project-item img,
+      .taco-bell .custom-row:nth-child(2) .project-item video {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+      }
+
+      /* Reset Taco Bell second row styling for mobile */
+      .taco-bell .custom-row:nth-child(3) .project-item {
+        height: auto;
+        display: block;
+      }
+
+      .taco-bell .custom-row:nth-child(3) .project-item img,
+      .taco-bell .custom-row:nth-child(3) .project-item video {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+      }
+
+      /* Brittney Griner mobile scaling */
+      .brittney-griner .custom-row {
+        gap: 20px;
+      }
+
+      .brittney-griner .project-item {
+        max-width: 100%;
+        width: 100%;
+        height: auto !important;
+        display: block;
+        justify-content: flex-start;
+      }
+
+      .brittney-griner .project-item img {
+        object-fit: cover;
+      }
+
+      /* Pinterest Coachella mobile scaling */
+      .pinterest-coachella .custom-row {
+        gap: 20px;
+      }
+
+      .pinterest-coachella .project-item {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      /* Weight Watchers mobile scaling */
+      .weight-watchers .custom-row {
+        gap: 20px;
+      }
+
+      .weight-watchers .project-item {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .lightbox-content {
+        max-width: calc(100vw - 120px);
+        max-height: calc(100vh - 120px);
+        width: 90vw;
+        height: 70vh;
+      }
+
+      .lightbox-nav {
+        top: auto;
+        bottom: 80px;
+        transform: none;
+        font-size: 40px;
+      }
+
+      .lightbox-nav:hover {
+        transform: scale(1.1);
+      }
+
+      .lightbox-nav:active {
+        transform: scale(0.95);
+      }
+
+      .lightbox-prev {
+        left: 20px;
+      }
+
+      .lightbox-next {
+        right: 20px;
+      }
+    }
+
+    /* Small mobile breakpoint - updated to match other pages */
+    @media (max-width: 480px) {
+      .hamburger {
+        left: 15px;
+        top: 15px;
+      }
+
+      .home-link {
+        right: 15px;
+        top: 15px;
+      }
+
+      .content-container {
+        padding: 263px 15px 80px 15px;
+      }
+
+      .section {
+        margin-bottom: 45px;
+        transform: translateY(-100px);
+      }
+
+      .section:first-child {
+        transform: translateY(-100px);
+      }
+
+      .section-title {
+        margin-bottom: clamp(25px, 4vw, 40px);
+      }
+
+      .custom-row {
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .lightbox-nav {
+        bottom: 60px;
+        font-size: 36px;
+      }
+
+      .lightbox-prev {
+        left: 15px;
+      }
+
+      .lightbox-next {
+        right: 15px;
+      }
+    }
+
+    /* Very small mobile breakpoint - updated to match other pages */
+    @media (max-width: 320px) {
+      .content-container {
+        padding: 231px 10px 80px 10px;
+      }
+
+      .section {
+        margin-bottom: 40px;
+        transform: translateY(-90px);
+      }
+
+      .section:first-child {
+        transform: translateY(-90px);
+      }
+
+      .section-title {
+        font-size: 24px;
+        margin-bottom: 30px;
+      }
+
+      .custom-row {
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .lightbox-nav {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Desktop Navigation positioned at top left -->
+  <nav class="top-nav">
+    <a href="about.html"><img src="assets/icon1@3x.png" alt="About" class="nav-icon"></a>
+    <a href="illustration.html"><img src="assets/icon2@3x.png" alt="Illustrations" class="nav-icon"></a>
+    <a href="design.html"><img src="assets/icon3@3x.png" alt="Design" class="nav-icon"></a>
+    <a href="shop.html"><img src="assets/icon4@3x.png" alt="Shop" class="nav-icon"></a>
+    <a href="mailto:raleighfranceswilliams@gmail.com"><img src="assets/icon5@3x.png" alt="Email Contact" class="nav-icon"></a>
+  </nav>
+
+  <!-- Mobile Hamburger Menu -->
+  <button class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html">
+      <img src="assets/icon1@3x.png" alt="About" class="nav-icon">
+      About
+    </a>
+    <a href="illustration.html">
+      <img src="assets/icon2@3x.png" alt="Illustrations" class="nav-icon">
+      Illustrations
+    </a>
+    <a href="design.html">
+      <img src="assets/icon3@3x.png" alt="Design" class="nav-icon">
+      Design
+    </a>
+    <a href="shop.html">
+      <img src="assets/icon4@3x.png" alt="Shop" class="nav-icon">
+      Shop
+    </a>
+    <a href="mailto:raleighfranceswilliams@gmail.com">
+      <img src="assets/icon5@3x.png" alt="Email Contact" class="nav-icon">
+      Contact
+    </a>
+  </div>
+
+  <!-- Top right home link -->
+  <a href="index.html" class="home-link">RALEIGH WILLIAMS</a>
+
+  <!-- Main content -->
+  <div class="content-container">
+    <!-- Brittney Griner Brand Identity Section -->
+    <div class="section brittney-griner">
+      <h2 class="section-title">Brittney Griner Brand Identity</h2>
+
+      <!-- Row 1: 2 images -->
+      <div class="custom-row row-2-images">
+        <div class="project-item" data-index="0">
+          <img src="assets/brittney-griner-1.png" alt="Brittney Griner Project 1">
+        </div>
+        <div class="project-item" data-index="1">
+          <img src="assets/brittney-griner-2.png" alt="Brittney Griner Project 2">
+        </div>
+      </div>
+
+      <!-- Row 2: 2 images -->
+      <div class="custom-row row-2-images">
+        <div class="project-item" data-index="2">
+          <img src="assets/brittney-griner-3.png" alt="Brittney Griner Project 3">
+        </div>
+        <div class="project-item" data-index="3">
+          <img src="assets/brittney-griner-4.png" alt="Brittney Griner Project 4">
+        </div>
+      </div>
+
+      <!-- Row 3: 3 images -->
+      <div class="custom-row row-3-images">
+        <div class="project-item" data-index="4">
+          <img src="assets/brittney-griner-5.png" alt="Brittney Griner Project 5">
+        </div>
+        <div class="project-item" data-index="5">
+          <img src="assets/brittney-griner-6.png" alt="Brittney Griner Project 6">
+        </div>
+        <div class="project-item" data-index="6">
+          <img src="assets/brittney-griner-7.png" alt="Brittney Griner Project 7">
+        </div>
+      </div>
+    </div>
+
+    <!-- Taco Bell Section -->
+    <div class="section taco-bell">
+      <h2 class="section-title">Taco Bell</h2>
+
+      <!-- Row 1: 2 items (image and video) -->
+      <div class="custom-row row-2-images">
+        <div class="project-item" data-index="7">
+          <img src="assets/taco-bell-4.png" alt="Taco Bell Project 4">
+        </div>
+        <div class="project-item" data-index="8" data-type="video">
+          <video src="assets/taco-bell-1.mp4" muted loop playsinline autoplay>
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+
+      <!-- Row 2: 2 items (image and video) -->
+      <div class="custom-row row-2-images">
+        <div class="project-item" data-index="9">
+          <img src="assets/taco-bell-3.png" alt="Taco Bell Project 3">
+        </div>
+        <div class="project-item" data-index="10" data-type="video">
+          <video src="assets/taco-bell-2.mp4" muted loop playsinline autoplay>
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pinterest X Coachella Section -->
+    <div class="section pinterest-coachella">
+      <h2 class="section-title">Gemini X Coachella</h2>
+      
+      <!-- Full width image in first row 
+      <div class="full-width-image">
+        <div class="project-item" data-index="11">
+          <img src="assets/pinterest-coachella-1.png" alt="Pinterest Coachella Project 1">
+        </div>
+      </div>-->
+
+      <!-- Second row: only 2 images
+      <div class="custom-row row-2-images">
+        <div class="project-item" data-index="12">
+          <img src="assets/pinterest-coachella-2.png" alt="Pinterest Coachella Project 2">
+        </div>
+        <div class="project-item" data-index="13">
+          <img src="assets/pinterest-coachella-3.png" alt="Pinterest Coachella Project 3">
+        </div>
+      </div> -->
+    </div>
+
+    <!-- Weight Watchers Section -->
+    <div class="section weight-watchers">
+      <h2 class="section-title">pls hold, more coming soon...</h2>
+      
+      
+      <!-- Row 1: Images 1 and 2
+      <div class="custom-row row-2-images">
+        <div class="project-item" data-index="14">
+          <img src="assets/weight-watchers-1.png" alt="Weight Watchers Project 1">
+        </div>
+        <div class="project-item" data-index="15">
+          <img src="assets/weight-watchers-2.png" alt="Weight Watchers Project 2">
+        </div>
+      </div> -->
+
+      <!-- Row 2: Images 3 and 4
+      <div class="custom-row row-2-images">
+        <div class="project-item" data-index="16">
+          <img src="assets/weight-watchers-3.png" alt="Weight Watchers Project 3">
+        </div>
+        <div class="project-item" data-index="17">
+          <img src="assets/weight-watchers-4.png" alt="Weight Watchers Project 4">
+        </div>
+      </div> -->
+    </div>
+  </div> 
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <img class="lightbox-image" id="lightboxImage" src="" alt="" style="display: none;">
+      <video class="lightbox-video" id="lightboxVideo" muted loop playsinline autoplay style="display: none;">
+        Your browser does not support the video tag.
+      </video>
+      <button class="lightbox-nav lightbox-prev" id="prevBtn">‹</button>
+      <button class="lightbox-nav lightbox-next" id="nextBtn">›</button>
+    </div>
+  </div>
+
+  <script>
+// Only scroll to top on actual page reload/refresh, not when user scrolls during loading
+let userHasScrolled = false;
+
+// Track if user has scrolled
+window.addEventListener('scroll', function() {
+  userHasScrolled = true;
+}, { once: true });
+
+// Force scroll to top on page reload/refresh
+window.addEventListener('beforeunload', function() {
+  window.scrollTo(0, 0);
+});
+
+// Only scroll to top after load if user hasn't scrolled yet
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    // Only scroll to top if the user hasn't manually scrolled
+    if (!userHasScrolled) {
+      window.scrollTo(0, 0);
+    }
+  }, 50);
+});
+
+    // Hamburger Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+    });
+
+    // Close mobile menu when clicking on links
+    const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+    });
+
+    // Get all project items and lightbox elements
+    const projectItems = document.querySelectorAll('.project-item');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxVideo = document.getElementById('lightboxVideo');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    let currentIndex = 0;
+    const totalItems = projectItems.length;
+    
+    // Touch/swipe handling variables
+    let startX = 0;
+    let endX = 0;
+    let startY = 0;
+    let endY = 0;
+    
+    // Create array of media sources and types
+    const mediaItems = Array.from(projectItems).map(item => {
+      const img = item.querySelector('img');
+      const video = item.querySelector('video');
+      const isVideo = item.hasAttribute('data-type') && item.getAttribute('data-type') === 'video';
+      
+      return {
+        src: isVideo ? video.src : img.src,
+        type: isVideo ? 'video' : 'image'
+      };
+    });
+    
+    // Function to open lightbox
+    function openLightbox(index) {
+      currentIndex = index;
+      const currentItem = mediaItems[currentIndex];
+      
+      // Hide both elements first
+      lightboxImage.style.display = 'none';
+      lightboxVideo.style.display = 'none';
+      
+      if (currentItem.type === 'video') {
+        lightboxVideo.src = currentItem.src;
+        lightboxVideo.style.display = 'block';
+        lightboxVideo.play();
+      } else {
+        lightboxImage.src = currentItem.src;
+        lightboxImage.style.display = 'block';
+      }
+      
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    // Function to close lightbox
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = 'auto';
+      
+      // Pause video if it's playing
+      if (lightboxVideo.style.display === 'block') {
+        lightboxVideo.pause();
+      }
+    }
+    
+    // Function to show previous item
+    function showPrevious() {
+      currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+      const currentItem = mediaItems[currentIndex];
+      
+      // Hide both elements first
+      lightboxImage.style.display = 'none';
+      lightboxVideo.style.display = 'none';
+      
+      if (currentItem.type === 'video') {
+        lightboxVideo.src = currentItem.src;
+        lightboxVideo.style.display = 'block';
+        lightboxVideo.play();
+      } else {
+        lightboxImage.src = currentItem.src;
+        lightboxImage.style.display = 'block';
+      }
+    }
+    
+    // Function to show next item
+    function showNext() {
+      currentIndex = (currentIndex + 1) % totalItems;
+      const currentItem = mediaItems[currentIndex];
+      
+      // Hide both elements first
+      lightboxImage.style.display = 'none';
+      lightboxVideo.style.display = 'none';
+      
+      if (currentItem.type === 'video') {
+        lightboxVideo.src = currentItem.src;
+        lightboxVideo.style.display = 'block';
+        lightboxVideo.play();
+      } else {
+        lightboxImage.src = currentItem.src;
+        lightboxImage.style.display = 'block';
+      }
+    }
+    
+    // Add click event listeners to project items
+    projectItems.forEach((item, index) => {
+      item.addEventListener('click', () => {
+        openLightbox(index);
+      });
+    });
+    
+    // Remove hover effects for videos since they should autoplay continuously
+    // Videos will now autoplay and loop continuously without user interaction
+    
+    // Add event listeners to lightbox controls
+    prevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showPrevious();
+    });
+    
+    nextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showNext();
+    });
+    
+    // Close lightbox when clicking anywhere except navigation arrows
+    lightbox.addEventListener('click', (e) => {
+      // Don't close if clicking on navigation buttons
+      if (e.target === prevBtn || e.target === nextBtn) {
+        return;
+      }
+      closeLightbox();
+    });
+    
+    // Touch/swipe handling for lightbox
+    lightbox.addEventListener('touchstart', (e) => {
+      if (lightbox.classList.contains('active')) {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }
+    });
+    
+    lightbox.addEventListener('touchend', (e) => {
+      if (lightbox.classList.contains('active')) {
+        endX = e.changedTouches[0].clientX;
+        endY = e.changedTouches[0].clientY;
+        
+        const deltaX = endX - startX;
+        const deltaY = endY - startY;
+        
+        // Only trigger swipe if horizontal movement is greater than vertical
+        if (Math.abs(deltaX) > Math.abs(deltaY)) {
+          // Minimum swipe distance threshold
+          if (Math.abs(deltaX) > 50) {
+            if (deltaX > 0) {
+              showPrevious(); // Swipe right = previous
+            } else {
+              showNext(); // Swipe left = next
+            }
+          }
+        }
+      }
+    });
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('active')) {
+        switch(e.key) {
+          case 'Escape':
+            closeLightbox();
+            break;
+          case 'ArrowLeft':
+            showPrevious();
+            break;
+          case 'ArrowRight':
+            showNext();
+            break;
+        }
+      }
+    });
+    
+    // Prevent event bubbling on navigation buttons
+    prevBtn.addEventListener('click', (e) => e.stopPropagation());
+    nextBtn.addEventListener('click', (e) => e.stopPropagation());
+  </script>
+</body>
+
+</html>
