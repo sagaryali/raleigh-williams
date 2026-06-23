@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Projects - Raleigh Williams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background-image: url('assets/background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    /* Desktop Navigation positioned at top left */
+    .top-nav {
+      position: fixed;
+      top: 20px;
+      left: 40px;
+      display: flex;
+      gap: 20px;
+      z-index: 1000;
+    }
+
+    .nav-icon {
+      width: auto;
+      height: 40px;
+      cursor: pointer;
+    }
+
+    .nav-icon:hover {
+      transform: scale(1.1);
+    }
+
+    /* Mobile Hamburger Menu */
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1001;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background-color: #000;
+      margin: 5px 0;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(8px, -8px);
+    }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      padding: 80px 20px 20px 20px;
+      box-sizing: border-box;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .mobile-menu a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 18px;
+    }
+
+    .mobile-menu a:hover {
+      transform: scale(1.1);
+    }
+
+    .mobile-menu .nav-icon {
+      height: 50px;
+      margin-bottom: 10px;
+    }
+
+    /* Home Link positioned at top right */
+    .home-link {
+      position: fixed;
+      top: 20px;
+      right: 40px;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(18px, 3vw, 24px);
+      color: #000000;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .home-link:hover {
+      transform: scale(1.05);
+    }
+
+    /* Main content container - updated to match other pages */
+    .content-container {
+      padding: 359px 40px 150px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Heading - updated to match other pages */
+    h1 {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(32px, 5vw, 40px);
+      margin: 0 0 clamp(40px, 6vw, 60px) 0;
+      color: #000000;
+      text-align: center;
+      transform: translateY(-130px);
+    }
+
+    /* Projects grid - updated to match other pages */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 50px;
+      width: 100%;
+      transform: translateY(-100px);
+    }
+
+    /* Column containers */
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+    }
+
+    /* Special styling for grouped projects 2, 3, 4 */
+    .projects-234-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .project-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .project-item:hover {
+      transform: scale(1.02);
+    }
+
+    .project-item[data-index="0"] img,
+    .project-item[data-index="5"] img {
+      width: 75%;
+      margin: 0 auto;
+    }
+
+    .project-item[data-index="1"] img {
+      width: 100%;
+    }
+
+    .project-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 2000;
+      cursor: pointer;
+      touch-action: pan-y;
+      padding: 40px;
+      box-sizing: border-box;
+    }
+
+    .lightbox.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-image {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    /* Navigation arrows - updated to simple white pixel arrows */
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 48px;
+      font-weight: bold;
+      color: #ffffff;
+      transition: all 0.3s ease;
+      z-index: 2001;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+      padding: 10px;
+      line-height: 1;
+    }
+
+    .lightbox-nav:hover {
+      color: #f0f0f0;
+      transform: translateY(-50%) scale(1.1);
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    .lightbox-nav:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    .lightbox-prev {
+      left: 90px;
+    }
+
+    .lightbox-next {
+      right: 90px;
+    }
+
+    /* Tablet breakpoint */
+    @media (max-width: 1024px) {
+      .projects-grid {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 40px;
+      }
+      
+      .column {
+        gap: 40px;
+      }
+
+      .lightbox {
+        padding: 30px;
+      }
+
+      .lightbox-prev {
+        left: 70px;
+      }
+
+      .lightbox-next {
+        right: 70px;
+      }
+    }
+
+    /* Mobile breakpoint - updated to match other pages */
+    @media (max-width: 768px) {
+      .top-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .home-link {
+        right: 20px;
+        font-size: 18px;
+      }
+
+      .content-container {
+        padding: 295px 20px 100px 20px;
+      }
+
+      h1 {
+        transform: translateY(-110px);
+        margin-bottom: clamp(30px, 5vw, 50px);
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        transform: translateY(-90px);
+      }
+
+      .column {
+        gap: 35px;
+      }
+
+      .projects-234-group {
+        gap: 0;
+      }
+
+      .lightbox {
+        padding: 20px;
+      }
+
+      .lightbox-nav {
+        top: auto;
+        bottom: 100px;
+        transform: none;
+        font-size: 40px;
+      }
+
+      .lightbox-nav:hover {
+        transform: scale(1.1);
+      }
+
+      .lightbox-nav:active {
+        transform: scale(0.95);
+      }
+
+      .lightbox-prev {
+        left: 40px;
+      }
+
+      .lightbox-next {
+        right: 40px;
+      }
+    }
+
+    /* Small mobile breakpoint - updated to match other pages */
+    @media (max-width: 480px) {
+      .hamburger {
+        left: 15px;
+        top: 15px;
+      }
+
+      .home-link {
+        right: 15px;
+        top: 15px;
+      }
+
+      .content-container {
+        padding: 263px 15px 80px 15px;
+      }
+
+      h1 {
+        transform: translateY(-100px);
+        margin-bottom: clamp(25px, 4vw, 40px);
+      }
+
+      .projects-grid {
+        gap: 30px;
+        transform: translateY(-85px);
+      }
+
+      .column {
+        gap: 30px;
+      }
+
+      .lightbox {
+        padding: 15px;
+      }
+
+      .lightbox-nav {
+        bottom: 80px;
+        font-size: 36px;
+      }
+
+      .lightbox-nav:hover {
+        transform: scale(1.1);
+      }
+
+      .lightbox-nav:active {
+        transform: scale(0.95);
+      }
+
+      .lightbox-prev {
+        left: 30px;
+      }
+
+      .lightbox-next {
+        right: 30px;
+      }
+    }
+
+    /* Very small mobile breakpoint - updated to match other pages */
+    @media (max-width: 320px) {
+      .content-container {
+        padding: 231px 10px 80px 10px;
+      }
+
+      h1 {
+        font-size: 24px;
+        transform: translateY(-90px);
+        margin-bottom: 30px;
+      }
+
+      .projects-grid {
+        gap: 15px;
+        transform: translateY(-80px);
+      }
+
+      .column {
+        gap: 15px;
+      }
+
+      .lightbox-nav {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Desktop Navigation positioned at top left -->
+  <nav class="top-nav">
+    <a href="about.html"><img src="assets/icon1@3x.png" alt="About" class="nav-icon"></a>
+    <a href="illustration.html"><img src="assets/icon2@3x.png" alt="Illustrations" class="nav-icon"></a>
+    <a href="design.html"><img src="assets/icon3@3x.png" alt="Design" class="nav-icon"></a>
+    <a href="shop.html"><img src="assets/icon4@3x.png" alt="Shop" class="nav-icon"></a>
+    <a href="mailto:raleighfranceswilliams@gmail.com"><img src="assets/icon5@3x.png" alt="Email Contact" class="nav-icon"></a>
+  </nav>
+
+  <!-- Mobile Hamburger Menu -->
+  <button class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html">
+      <img src="assets/icon1@3x.png" alt="About" class="nav-icon">
+      About
+    </a>
+    <a href="illustration.html">
+      <img src="assets/icon2@3x.png" alt="Illustrations" class="nav-icon">
+      Illustrations
+    </a>
+    <a href="design.html">
+      <img src="assets/icon3@3x.png" alt="Design" class="nav-icon">
+      Design
+    </a>
+    <a href="shop.html">
+      <img src="assets/icon4@3x.png" alt="Shop" class="nav-icon">
+      Shop
+    </a>
+    <a href="mailto:raleighfranceswilliams@gmail.com">
+      <img src="assets/icon5@3x.png" alt="Email Contact" class="nav-icon">
+      Contact
+    </a>
+  </div>
+
+  <!-- Top right home link -->
+  <a href="index.html" class="home-link">RALEIGH WILLIAMS</a>
+
+  <!-- Main content -->
+  <div class="content-container">
+    <h1>Personal Projects</h1>
+    
+    <div class="projects-grid">
+      <!-- Left Column -->
+      <div class="column">
+        <div class="project-item" data-index="0">
+          <img src="assets/Untitled-1.png" alt="Project 1">
+        </div>
+        <div class="project-item" data-index="5">
+          <img src="assets/project6.png" alt="Project 6">
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="column">
+        <div class="projects-234-group">
+          <div class="project-item" data-index="1">
+            <img src="assets/Hotdogs for web.png" alt="Project 2">
+          </div>
+          <div class="project-item" data-index="2">
+            <img src="assets/project3.png" alt="Project 3">
+          </div>
+          <div class="project-item" data-index="3">
+            <img src="assets/project4.png" alt="Project 4">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <img class="lightbox-image" id="lightboxImage" src="" alt="">
+      <button class="lightbox-nav lightbox-prev" id="prevBtn">‹</button>
+      <button class="lightbox-nav lightbox-next" id="nextBtn">›</button>
+    </div>
+  </div>
+
+  <script>
+    // Hamburger Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+    });
+
+    // Close mobile menu when clicking on links
+    const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+    });
+
+    // Get all project items and lightbox elements
+    const projectItems = document.querySelectorAll('.project-item');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    let currentIndex = 0;
+    const totalImages = projectItems.length;
+    
+    // Touch/swipe handling variables
+    let startX = 0;
+    let endX = 0;
+    let startY = 0;
+    let endY = 0;
+    
+    // Create array of image sources
+    const imageSources = Array.from(projectItems).map(item => {
+      return item.querySelector('img').src;
+    });
+    
+    // Function to open lightbox
+    function openLightbox(index) {
+      currentIndex = index;
+      lightboxImage.src = imageSources[currentIndex];
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    // Function to close lightbox
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+    
+    // Function to show previous image
+    function showPrevious() {
+      currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+      lightboxImage.src = imageSources[currentIndex];
+    }
+    
+    // Function to show next image
+    function showNext() {
+      currentIndex = (currentIndex + 1) % totalImages;
+      lightboxImage.src = imageSources[currentIndex];
+    }
+    
+    // Add click event listeners to project items
+    projectItems.forEach((item, index) => {
+      item.addEventListener('click', () => {
+        openLightbox(index);
+      });
+    });
+    
+    // Add event listeners to lightbox controls
+    prevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showPrevious();
+    });
+    
+    nextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showNext();
+    });
+    
+    // Close lightbox when clicking anywhere except navigation arrows
+    lightbox.addEventListener('click', (e) => {
+      // Don't close if clicking on navigation buttons
+      if (e.target === prevBtn || e.target === nextBtn) {
+        return;
+      }
+      closeLightbox();
+    });
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('active')) {
+        switch(e.key) {
+          case 'Escape':
+            closeLightbox();
+            break;
+          case 'ArrowLeft':
+            showPrevious();
+            break;
+          case 'ArrowRight':
+            showNext();
+            break;
+        }
+      }
+    });
+    
+    // Touch/swipe handling for lightbox
+    lightbox.addEventListener('touchstart', (e) => {
+      if (lightbox.classList.contains('active')) {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }
+    });
+    
+    lightbox.addEventListener('touchend', (e) => {
+      if (lightbox.classList.contains('active')) {
+        endX = e.changedTouches[0].clientX;
+        endY = e.changedTouches[0].clientY;
+        
+        const deltaX = endX - startX;
+        const deltaY = endY - startY;
+        
+        // Only trigger swipe if horizontal movement is greater than vertical
+        if (Math.abs(deltaX) > Math.abs(deltaY)) {
+          // Minimum swipe distance threshold
+          if (Math.abs(deltaX) > 50) {
+            if (deltaX > 0) {
+              showPrevious(); // Swipe right = previous
+            } else {
+              showNext(); // Swipe left = next
+            }
+          }
+        }
+      }
+    });
+    
+    // Prevent event bubbling on navigation buttons
+    prevBtn.addEventListener('click', (e) => e.stopPropagation());
+    nextBtn.addEventListener('click', (e) => e.stopPropagation());
+
+    // Jump to top on page load/reload
+window.addEventListener('load', () => {
+  window.scrollTo(0, 0);
+});
+
+// Also handle page refresh/back button
+window.addEventListener('beforeunload', () => {
+  window.scrollTo(0, 0);
+});
+  </script>
+</body>
+</html>

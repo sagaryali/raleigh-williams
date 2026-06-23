@@ -6,7 +6,7 @@
   <title>Personal Projects - Raleigh Williams</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
   <style>
     body {
       margin: 0;
@@ -106,7 +106,7 @@
       align-items: center;
       text-decoration: none;
       color: #fff;
-      font-family: 'Pixelify Sans', sans-serif;
+      font-family: 'PT Mono', monospace;
       font-size: 18px;
     }
 
@@ -124,7 +124,7 @@
       position: fixed;
       top: 20px;
       right: 40px;
-      font-family: 'Pixelify Sans', sans-serif;
+      font-family: 'PT Mono', monospace;
       font-weight: 400;
       font-size: clamp(18px, 3vw, 24px);
       color: #000000;
@@ -145,7 +145,7 @@
 
     /* Heading - updated to match other pages */
     h1 {
-      font-family: 'Pixelify Sans', sans-serif;
+      font-family: 'PT Mono', monospace;
       font-weight: 400;
       font-size: clamp(32px, 5vw, 40px);
       margin: 0 0 clamp(40px, 6vw, 60px) 0;
@@ -185,6 +185,16 @@
 
     .project-item:hover {
       transform: scale(1.02);
+    }
+
+    .project-item[data-index="0"] img,
+    .project-item[data-index="5"] img {
+      width: 75%;
+      margin: 0 auto;
+    }
+
+    .project-item[data-index="1"] img {
+      width: 100%;
     }
 
     .project-item img {
@@ -242,7 +252,7 @@
       background: none;
       border: none;
       cursor: pointer;
-      font-family: 'Pixelify Sans', monospace;
+      font-family: 'PT Mono', monospace;
       font-size: 48px;
       font-weight: bold;
       color: #ffffff;
@@ -496,10 +506,10 @@
       <!-- Left Column -->
       <div class="column">
         <div class="project-item" data-index="0">
-          <img src="assets/project1.png" alt="Project 1">
+          <img src="assets/Untitled-1.png" alt="Project 1">
         </div>
-        <div class="project-item" data-index="4">
-          <img src="assets/project5.png" alt="Project 5">
+        <div class="project-item" data-index="5">
+          <img src="assets/project6.png" alt="Project 6">
         </div>
       </div>
 
@@ -507,7 +517,7 @@
       <div class="column">
         <div class="projects-234-group">
           <div class="project-item" data-index="1">
-            <img src="assets/project2.png" alt="Project 2">
+            <img src="assets/Hotdogs for web.png" alt="Project 2">
           </div>
           <div class="project-item" data-index="2">
             <img src="assets/project3.png" alt="Project 3">
@@ -516,12 +526,6 @@
             <img src="assets/project4.png" alt="Project 4">
           </div>
         </div>
-        <div class="project-item" data-index="5">
-          <img src="assets/project6.png" alt="Project 6">
-        </div>
-        <div class="project-item" data-index="6">
-          <img src="assets/project7.png" alt="Project 7">
-        </div>        
       </div>
     </div>
   </div>

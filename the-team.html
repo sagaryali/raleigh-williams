@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Team - Raleigh Williams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background-image: url('assets/background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    /* Desktop Navigation positioned at top left */
+    .top-nav {
+      position: fixed;
+      top: 20px;
+      left: 40px;
+      display: flex;
+      gap: 20px;
+      z-index: 1000;
+    }
+
+    .nav-icon {
+      width: auto;
+      height: 40px;
+      cursor: pointer;
+      transform: scale(1);
+      transition: transform 0.3s ease;
+    }
+
+    .nav-icon:hover {
+      transform: scale(1.1);
+    }
+
+    /* Mobile Hamburger Menu */
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1001;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background-color: #000;
+      margin: 5px 0;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(8px, -8px);
+    }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      padding: 80px 20px 20px 20px;
+      box-sizing: border-box;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .mobile-menu a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'PT Mono', monospace;
+      font-size: 18px;
+      transform: scale(1);
+      transition: transform 0.3s ease;
+    }
+
+    .mobile-menu a:hover {
+      transform: scale(1.1);
+    }
+
+    .mobile-menu .nav-icon {
+      height: 50px;
+      margin-bottom: 10px;
+      transform: scale(1);
+      transition: transform 0.3s ease;
+    }
+
+    /* Home Link positioned at top right */
+    .home-link {
+      position: fixed;
+      top: 20px;
+      right: 40px;
+      font-family: 'PT Mono', monospace;
+      font-weight: 400;
+      font-size: clamp(18px, 3vw, 24px);
+      color: #000000;
+      text-decoration: none;
+      z-index: 1000;
+      transform: scale(1);
+      transition: transform 0.3s ease;
+    }
+
+    .home-link:hover {
+      transform: scale(1.05);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 768px) {
+      .top-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .home-link {
+        right: 20px;
+        font-size: 18px;
+      }
+    }
+
+    /* Small mobile breakpoint */
+    @media (max-width: 480px) {
+      .hamburger {
+        left: 15px;
+        top: 15px;
+      }
+
+      .home-link {
+        right: 15px;
+        top: 15px;
+      }
+    }
+
+    /* Main content container - matches other pages */
+    .content-container {
+      padding: 359px 40px 150px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Section styling */
+    .section {
+      margin-bottom: clamp(80px, 12vw, 120px);
+      transform: translateY(-130px);
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .dirty-soda {
+      margin-top: 60px;
+    }
+
+    /* Section headings */
+    .section-title {
+      font-family: 'PT Mono', monospace;
+      font-weight: 400;
+      font-size: clamp(32px, 5vw, 40px);
+      margin: 0;
+      color: #000000;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .content-container {
+        padding: 295px 20px 100px 20px;
+      }
+
+      .section {
+        margin-bottom: 60px;
+        transform: translateY(-110px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .content-container {
+        padding: 263px 15px 80px 15px;
+      }
+
+      .section {
+        margin-bottom: 45px;
+        transform: translateY(-100px);
+      }
+    }
+
+    @media (max-width: 320px) {
+      .content-container {
+        padding: 231px 10px 80px 10px;
+      }
+
+      .section {
+        margin-bottom: 40px;
+        transform: translateY(-90px);
+      }
+
+      .section-title {
+        font-size: 24px;
+      }
+    }
+
+    /* Team row layout toolkit */
+    .team-row {
+      display: flex;
+      align-items: stretch;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .team-row.row-reverse {
+      flex-direction: row-reverse;
+    }
+
+    .team-media,
+    .team-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .team-media {
+      height: clamp(250px, 30vw, 450px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .team-media iframe,
+    .team-media video,
+    .team-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: none;
+      display: block;
+    }
+
+    .team-media img,
+    .team-media video {
+      object-fit: contain;
+    }
+
+    .team-media img,
+    .team-media video {
+      cursor: pointer;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 2000;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    .lightbox.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-content {
+      position: relative;
+      width: calc(100% - 80px);
+      height: calc(100% - 80px);
+      max-width: calc(100vw - 80px);
+      max-height: calc(100vh - 80px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      box-sizing: border-box;
+    }
+
+    .lightbox-image,
+    .lightbox-video {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'PT Mono', monospace;
+      font-size: 48px;
+      font-weight: bold;
+      color: #ffffff;
+      transition: all 0.3s ease;
+      z-index: 2001;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+      padding: 10px;
+      line-height: 1;
+    }
+
+    .lightbox-nav:hover {
+      color: #f0f0f0;
+      transform: translateY(-50%) scale(1.1);
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    .lightbox-nav:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    .lightbox-prev {
+      left: 50px;
+    }
+
+    .lightbox-next {
+      right: 50px;
+    }
+
+    @media (max-width: 768px) {
+      .lightbox-content {
+        width: calc(100% - 60px);
+        height: calc(100% - 160px);
+        max-width: calc(100vw - 60px);
+        max-height: calc(100vh - 160px);
+        padding: 30px 30px 100px 30px;
+      }
+
+      .lightbox-nav {
+        top: auto;
+        bottom: 80px;
+        transform: none;
+        font-size: 40px;
+      }
+
+      .lightbox-nav:hover {
+        transform: scale(1.1);
+      }
+
+      .lightbox-nav:active {
+        transform: scale(0.95);
+      }
+
+      .lightbox-prev {
+        left: 20px;
+      }
+
+      .lightbox-next {
+        right: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .lightbox-content {
+        width: calc(100% - 40px);
+        height: calc(100% - 140px);
+        max-width: calc(100vw - 40px);
+        max-height: calc(100vh - 140px);
+        padding: 20px 20px 80px 20px;
+      }
+
+      .lightbox-nav {
+        top: auto;
+        bottom: 60px;
+        transform: none;
+        font-size: 36px;
+      }
+
+      .lightbox-prev {
+        left: 15px;
+      }
+
+      .lightbox-next {
+        right: 15px;
+      }
+    }
+
+
+    .team-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-size: clamp(14px, 1.6vw, 18px);
+      line-height: 1.6;
+      color: #000000;
+    }
+
+    /* Rotation utilities for organic placement */
+    .rotate-left {
+      transform: rotate(-4deg);
+    }
+
+    .rotate-right {
+      transform: rotate(4deg);
+    }
+
+    /* PT Mono text style */
+    .pt-mono-text {
+      font-family: 'PT Mono', monospace;
+      font-size: 20px;
+      color: #000000;
+    }
+
+    .row-1 {
+      margin-top: 80px;
+    }
+
+    .row-1 .team-media {
+      height: clamp(200px, 22vw, 320px);
+    }
+
+    /* Gemini IO row - 3 columns, side columns stack two items vertically */
+    .gemini-io-row {
+      margin-top: 80px;
+    }
+
+    .gemini-io-row .team-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .gemini-io-row .team-col:first-child .team-text {
+      width: calc(100% - 60px);
+    }
+
+    .gemini-io-row .team-media {
+      height: clamp(180px, 20vw, 280px);
+    }
+
+    .gemini-io-row .team-col:last-child .team-media:first-child {
+      margin-left: clamp(-160px, -12vw, 0px);
+    }
+
+    .gemini-io-row .team-col:last-child .team-media:last-child {
+      margin-top: clamp(-160px, -12vw, 0px);
+    }
+
+    .gemini-io-row .team-col:nth-child(2) {
+      justify-content: center;
+    }
+
+    .gemini-io-row .team-col:nth-child(2) .team-media {
+      height: clamp(380px, 42vw, 600px);
+    }
+
+    @media (max-width: 768px) {
+      .gemini-io-row {
+        flex-direction: column;
+      }
+
+      .gemini-io-row .team-media {
+        height: clamp(220px, 60vw, 350px);
+      }
+
+      .gemini-io-row .team-col:nth-child(2) .team-media {
+        height: clamp(220px, 60vw, 350px);
+      }
+
+      .gemini-io-row .team-col:last-child .team-media:first-child {
+        margin-left: 0;
+      }
+
+      .gemini-io-row .team-col:last-child .team-media:last-child {
+        margin-top: 0;
+      }
+
+      .gemini-io-row .team-col:first-child .team-text {
+        width: 100%;
+      }
+    }
+
+    /* Taco Bell Dirty Soda row */
+    .dirty-soda-row {
+      --ds-h: clamp(350px, 40vw, 550px);
+      margin-top: 80px;
+      align-items: flex-start;
+      gap: 30px;
+    }
+
+    .dirty-soda-row .ds-video {
+      flex: 1;
+      height: var(--ds-h);
+    }
+
+    .dirty-soda-row .ds-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+      height: var(--ds-h);
+      overflow: hidden;
+    }
+
+    .dirty-soda-row .ds-soda-4 {
+      flex: 0 0 auto;
+      height: calc(var(--ds-h) * 0.6);
+    }
+
+    .dirty-soda-row .ds-soda-3 {
+      flex: 0 0 auto;
+      height: calc(var(--ds-h) * 0.4 - 20px);
+      overflow: visible;
+      transform: rotate(-10deg);
+    }
+
+    .dirty-soda-row .ds-right {
+      flex: 1.3;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .dirty-soda-row .ds-tilted-pair {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      overflow: visible;
+    }
+
+    .dirty-soda-row .ds-tilted-pair .team-media {
+      flex: 1;
+      overflow: visible;
+    }
+
+    .dirty-soda-row .ds-soda-1 {
+      position: absolute;
+      left: clamp(-160px, -14vw, 0px);
+      top: clamp(-70px, -6vw, 0px);
+      flex: 0 0 auto;
+      width: 98%;
+      height: calc(var(--ds-h) * 0.637);
+      z-index: 2;
+    }
+
+    .dirty-soda-row .ds-soda-2 {
+      flex: 0 0 auto;
+      width: 35%;
+      height: calc(var(--ds-h) * 0.56);
+      margin-top: 25px;
+      transform: rotate(10deg);
+    }
+
+    .dirty-soda-row .ds-right .team-text {
+      flex: 1;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .dirty-soda-row {
+        --ds-h: clamp(220px, 60vw, 350px);
+        flex-direction: column;
+      }
+
+      .dirty-soda-row .ds-tilted-pair {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .dirty-soda-row .ds-soda-1,
+      .dirty-soda-row .ds-soda-2,
+      .dirty-soda-row .ds-soda-3,
+      .dirty-soda-row .ds-soda-4 {
+        height: var(--ds-h);
+      }
+
+      .dirty-soda-row .ds-soda-1 {
+        position: static;
+        left: auto;
+        top: auto;
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .dirty-soda-row .ds-soda-2 {
+        width: 100%;
+        margin-top: 0;
+      }
+
+      .dirty-soda-row .ds-soda-3,
+      .dirty-soda-row .ds-soda-1,
+      .dirty-soda-row .ds-soda-2 {
+        transform: none;
+      }
+
+      .dirty-soda-row [class*="rotate"] {
+        transform: none;
+      }
+    }
+
+    .media-natural {
+      flex: 0 0 auto;
+      width: auto;
+    }
+
+    .media-natural img {
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .row-2-tall .team-media.media-natural {
+      height: clamp(300px, 35vw, 460px);
+      margin-left: clamp(-90px, -6vw, 0px);
+    }
+
+    .row-1-triple {
+      margin-top: 80px;
+      gap: 15px;
+      align-items: flex-start;
+    }
+
+    .row-1-triple .team-media {
+      height: clamp(280px, 32vw, 460px);
+    }
+
+    .row-1-triple .media-natural {
+      flex: 0 0 auto;
+      width: auto;
+      height: clamp(300px, 35vw, 480px);
+    }
+
+    .row-1-triple .media-natural img {
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .row-1-triple .team-media:not(.media-natural) {
+      flex: 1;
+      height: clamp(300px, 35vw, 480px);
+    }
+
+    @media (max-width: 1024px) {
+      .row-1-triple {
+        flex-wrap: wrap;
+      }
+
+      .row-1-triple .media-natural {
+        flex: 0 0 100%;
+        height: clamp(250px, 45vw, 400px);
+      }
+
+      .row-1-triple .media-natural img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .row-1-triple .team-media:not(.media-natural) {
+        flex: 1;
+        height: clamp(200px, 30vw, 350px);
+      }
+    }
+
+    /* Row 2 - text sits beside the top half of an oversized image that spills downward */
+    .row-2-spill {
+      align-items: flex-start;
+      margin-bottom: 0;
+    }
+
+    .row-2-spill .team-text {
+      height: calc(clamp(250px, 30vw, 450px) / 2);
+    }
+
+    .row-2-spill .spill-media {
+      height: calc(clamp(250px, 30vw, 450px) * 1.5);
+      margin-top: calc(clamp(250px, 30vw, 450px) * -0.3);
+    }
+
+    .row-2-spill .team-text {
+      margin-top: 20px;
+    }
+
+    /* Row 3 - 3 pngs under the text column, 2 gifs under the spilled image column */
+    .row-3-grid {
+      align-items: flex-start;
+      margin-top: clamp(calc(-450px * 0.45), -13vw, 0px);
+    }
+
+    .row-3-col {
+      flex: 1;
+      display: flex;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .row-3-col .team-media {
+      flex: 1;
+      height: 350px;
+    }
+
+    .row-3-gifs {
+      margin-top: calc(clamp(250px, 30vw, 450px) * 0.2 - 10px);
+    }
+
+    @media (max-width: 768px) {
+      .team-row,
+      .team-row.row-reverse {
+        flex-direction: column;
+      }
+
+      .team-media {
+        height: clamp(220px, 60vw, 350px);
+      }
+
+      .team-row [class*="rotate"] {
+        transform: none;
+      }
+
+      .row-2-spill {
+        margin-bottom: 0;
+      }
+
+      .row-2-spill .team-text {
+        height: auto;
+      }
+
+      .row-2-spill .spill-media {
+        height: clamp(220px, 60vw, 350px);
+        margin-top: 0;
+      }
+
+      .row-2-tall .team-media.media-natural {
+        margin-left: 0;
+      }
+
+      .row-3-grid {
+        flex-direction: column;
+        margin-top: 0;
+      }
+
+      .row-3-col {
+        flex-direction: column;
+      }
+
+      .row-3-col .team-media {
+        height: clamp(220px, 60vw, 350px);
+      }
+
+      .row-3-gifs {
+        margin-top: 0;
+      }
+
+      .row-1-triple {
+        flex-direction: column;
+      }
+
+      .row-1-triple .media-natural {
+        width: 100%;
+      }
+
+      .row-1-triple .media-natural img {
+        width: 100%;
+        object-fit: cover;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Desktop Navigation positioned at top left -->
+  <nav class="top-nav">
+    <a href="about.html"><img src="assets/icon1@3x.png" alt="About" class="nav-icon"></a>
+    <a href="illustration.html"><img src="assets/icon2@3x.png" alt="Illustrations" class="nav-icon"></a>
+    <a href="design.html"><img src="assets/icon3@3x.png" alt="Design" class="nav-icon"></a>
+    <a href="shop.html"><img src="assets/icon4@3x.png" alt="Shop" class="nav-icon"></a>
+    <a href="mailto:raleighfranceswilliams@gmail.com"><img src="assets/icon5@3x.png" alt="Email Contact" class="nav-icon"></a>
+  </nav>
+
+  <!-- Mobile Hamburger Menu -->
+  <button class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html">
+      <img src="assets/icon1@3x.png" alt="About" class="nav-icon">
+      About
+    </a>
+    <a href="illustration.html">
+      <img src="assets/icon2@3x.png" alt="Illustrations" class="nav-icon">
+      Illustrations
+    </a>
+    <a href="design.html">
+      <img src="assets/icon3@3x.png" alt="Design" class="nav-icon">
+      Design
+    </a>
+    <a href="shop.html">
+      <img src="assets/icon4@3x.png" alt="Shop" class="nav-icon">
+      Shop
+    </a>
+    <a href="mailto:raleighfranceswilliams@gmail.com">
+      <img src="assets/icon5@3x.png" alt="Email Contact" class="nav-icon">
+      Contact
+    </a>
+  </div>
+
+  <!-- Top right home link -->
+  <a href="index.html" class="home-link">RALEIGH WILLIAMS</a>
+
+  <!-- Main content -->
+  <div class="content-container">
+    <div class="section brittney-griner">
+      <h2 class="section-title">Brittney Griner Brand Identity</h2>
+
+      <div class="team-row row-1">
+        <div class="team-media">
+          <iframe src="https://www.youtube.com/embed/WBOUF5WI37Y" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="team-media">
+          <img src="assets/brittney-griner-2.png" alt="Brittney Griner Project 2">
+        </div>
+      </div>
+
+      <div class="team-row row-2-spill">
+        <div class="team-text pt-mono-text">
+          I was lucky enough to work on the brand identity for WNBA legend Brittney Griner. I contributed the logo and design tone to her YouTube series &ldquo;Outside the Paint&rdquo; which was featured on Unrivaled&rsquo;s YouTube Channel.
+        </div>
+        <div class="team-media spill-media">
+          <img src="assets/brittney-griner-4.png" alt="Brittney Griner Project 4">
+        </div>
+      </div>
+
+      <div class="team-row row-3-grid">
+        <div class="row-3-col">
+          <div class="team-media">
+            <img src="assets/brittney-griner-6.png" alt="Brittney Griner Project 6">
+          </div>
+          <div class="team-media">
+            <img src="assets/brittney-griner-7.png" alt="Brittney Griner Project 7">
+          </div>
+          <div class="team-media">
+            <img src="assets/brittney-griner-5.png" alt="Brittney Griner Project 5">
+          </div>
+        </div>
+        <div class="row-3-col row-3-gifs">
+          <div class="team-media">
+            <img src="assets/1.gif" alt="Brittney Griner animation 1">
+          </div>
+          <div class="team-media">
+            <img src="assets/2.gif" alt="Brittney Griner animation 2">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section gemini-coachella">
+      <h2 class="section-title">Gemini X Coachella</h2>
+
+      <div class="team-row row-1-triple">
+        <div class="team-media media-natural">
+          <img src="assets/gemini-coachella-2.jpg" alt="Gemini X Coachella">
+        </div>
+        <div class="team-media">
+          <video src="assets/gemini-coachella-1.mp4" muted loop playsinline autoplay></video>
+        </div>
+        <div class="team-media">
+          <video src="assets/gemini-coachella-2.mp4" muted loop playsinline autoplay></video>
+        </div>
+      </div>
+
+      <div class="team-row row-2-tall">
+        <div class="team-media media-natural">
+          <img src="assets/gemini-coachella-1.png" alt="Gemini X Coachella">
+        </div>
+        <div class="team-text pt-mono-text">
+          I worked on the 2026 Gemini activation at Coachella. This included booth design, photo booth filter concepting, promotional materials, signage, photo strips, and socials.
+        </div>
+      </div>
+    </div>
+
+    <div class="section gemini-io">
+      <h2 class="section-title">Gemini X Google IO</h2>
+
+      <div class="team-row gemini-io-row">
+        <div class="team-col">
+          <div class="team-text pt-mono-text">
+            Animation and Layout design for Google IO X Gemini socials.
+          </div>
+          <div class="team-media">
+            <img src="assets/2.png" alt="Gemini X Google IO 2">
+          </div>
+        </div>
+        <div class="team-col">
+          <div class="team-media">
+            <video src="assets/gemini-io-1.mp4" muted loop playsinline autoplay></video>
+          </div>
+        </div>
+        <div class="team-col">
+          <div class="team-media">
+            <img src="assets/1.png" alt="Gemini X Google IO 1">
+          </div>
+          <div class="team-media">
+            <img src="assets/3.png" alt="Gemini X Google IO 3">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section dirty-soda">
+      <h2 class="section-title">Taco Bell Dirty Soda</h2>
+
+      <div class="team-row dirty-soda-row">
+        <div class="team-media ds-video">
+          <video src="assets/dirty-soda-video.mp4" muted loop playsinline autoplay></video>
+        </div>
+        <div class="team-col ds-center">
+          <div class="team-media ds-soda-4">
+            <img src="assets/dirty-soda-4.png" alt="Dirty Soda 4">
+          </div>
+          <div class="team-media ds-soda-3 rotate-left">
+            <img src="assets/dirty-soda-3.png" alt="Dirty Soda 3">
+          </div>
+        </div>
+        <div class="team-col ds-right">
+          <div class="ds-tilted-pair">
+            <div class="team-media ds-soda-1 rotate-left">
+              <img src="assets/dirty-soda-1.png" alt="Dirty Soda 1">
+            </div>
+            <div class="team-media ds-soda-2 rotate-right">
+              <img src="assets/dirty-soda-2.png" alt="Dirty Soda 2">
+            </div>
+          </div>
+          <div class="team-text pt-mono-text">
+            In honor of the Dirty Soda becoming a permanent fixture on the Taco Bell Menu we worked with Secret Lives of Mormon Wive&rsquo;s stars Macyi and Mikayla. I designed the socials.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <img class="lightbox-image" id="lightboxImage" src="" alt="" style="display: none;">
+      <video class="lightbox-video" id="lightboxVideo" style="display: none;" autoplay muted loop playsinline>
+        <source id="lightboxVideoSource" src="" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <button class="lightbox-nav lightbox-prev" id="prevBtn">&lsaquo;</button>
+      <button class="lightbox-nav lightbox-next" id="nextBtn">&rsaquo;</button>
+    </div>
+  </div>
+
+  <script>
+    // Hamburger Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+    });
+
+    // Close mobile menu when clicking on links
+    const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+    });
+
+    // Lightbox slideshow for team media images and videos
+    const lightboxTriggers = Array.from(document.querySelectorAll('.team-media img, .team-media video'));
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxVideo = document.getElementById('lightboxVideo');
+    const lightboxVideoSource = document.getElementById('lightboxVideoSource');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let currentIndex = 0;
+    const totalMedia = lightboxTriggers.length;
+
+    let startX = 0;
+    let endX = 0;
+    let startY = 0;
+    let endY = 0;
+
+    const mediaSources = lightboxTriggers.map(el => {
+      if (el.tagName === 'VIDEO') {
+        return { src: el.querySelector('source') ? el.querySelector('source').src : el.src, type: 'video' };
+      }
+      return { src: el.src, type: 'image' };
+    });
+
+    function showMedia(index) {
+      const media = mediaSources[index];
+
+      if (media.type === 'video') {
+        lightboxImage.style.display = 'none';
+        lightboxVideo.style.display = 'block';
+        lightboxVideoSource.src = media.src;
+        lightboxVideo.load();
+      } else {
+        lightboxVideo.style.display = 'none';
+        lightboxImage.style.display = 'block';
+        lightboxImage.src = media.src;
+      }
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      showMedia(currentIndex);
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = 'auto';
+      if (lightboxVideo.style.display === 'block') {
+        lightboxVideo.pause();
+      }
+    }
+
+    function showPrevious() {
+      currentIndex = (currentIndex - 1 + totalMedia) % totalMedia;
+      showMedia(currentIndex);
+    }
+
+    function showNext() {
+      currentIndex = (currentIndex + 1) % totalMedia;
+      showMedia(currentIndex);
+    }
+
+    lightboxTriggers.forEach((el, index) => {
+      el.addEventListener('click', () => {
+        openLightbox(index);
+      });
+    });
+
+    prevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showPrevious();
+    });
+
+    nextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showNext();
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === prevBtn || e.target === nextBtn || e.target === lightboxImage || e.target === lightboxVideo) {
+        return;
+      }
+      closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('active')) {
+        switch (e.key) {
+          case 'Escape':
+            closeLightbox();
+            break;
+          case 'ArrowLeft':
+            showPrevious();
+            break;
+          case 'ArrowRight':
+            showNext();
+            break;
+        }
+      }
+    });
+
+    lightbox.addEventListener('touchstart', (e) => {
+      if (lightbox.classList.contains('active')) {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }
+    });
+
+    lightbox.addEventListener('touchend', (e) => {
+      if (lightbox.classList.contains('active')) {
+        endX = e.changedTouches[0].clientX;
+        endY = e.changedTouches[0].clientY;
+
+        const deltaX = endX - startX;
+        const deltaY = endY - startY;
+
+        if (Math.abs(deltaX) > Math.abs(deltaY)) {
+          if (Math.abs(deltaX) > 50) {
+            if (deltaX > 0) {
+              showPrevious();
+            } else {
+              showNext();
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

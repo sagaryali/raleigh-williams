@@ -6,7 +6,7 @@
   <title>Illustrations - Raleigh Williams</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
   <style>
     body {
       margin: 0;
@@ -106,7 +106,7 @@
       align-items: center;
       text-decoration: none;
       color: #fff;
-      font-family: 'Pixelify Sans', sans-serif;
+      font-family: 'PT Mono', monospace;
       font-size: 18px;
     }
 
@@ -124,7 +124,7 @@
       position: fixed;
       top: 20px;
       right: 40px;
-      font-family: 'Pixelify Sans', sans-serif;
+      font-family: 'PT Mono', monospace;
       font-weight: 400;
       font-size: clamp(18px, 3vw, 24px);
       color: #000000;
@@ -145,7 +145,7 @@
 
     /* Heading - updated to match home page spacing */
     h1 {
-      font-family: 'Pixelify Sans', sans-serif;
+      font-family: 'PT Mono', monospace;
       font-weight: 400;
       font-size: clamp(32px, 5vw, 40px);
       margin: 0 0 clamp(40px, 6vw, 60px) 0;
@@ -268,7 +268,7 @@
       background: none;
       border: none;
       cursor: pointer;
-      font-family: 'Pixelify Sans', monospace;
+      font-family: 'PT Mono', monospace;
       font-size: 48px;
       font-weight: bold;
       color: #ffffff;
@@ -454,30 +454,6 @@
         font-size: 32px;
       }
     }
-    /* Existing styles will be above this */
-    .grid-item-video {
-      width: 100%;
-      aspect-ratio: 1 / 1; /* Forces the container into a perfect square */
-      object-fit: contain;  /* Shows the entire video without zooming or cropping */
-      display: block;
-      background-color: transparent;
-      transition: transform 0.3s ease; /* For the hover effect */
-    }
-
-    /* Ensures the hover scale effect works on the video container */
-    .illustration-item:hover .grid-item-video {
-      transform: scale(1.05);
-    }
-
-    /* Ensure the video has a smooth transition even when mouse leaves */
-    .grid-item-video {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      display: block;
-      border-radius: 4px;
-      transition: transform 0.3s ease; /* Adds the smooth movement */
-    }
   </style>
 </head>
 <body>
@@ -584,19 +560,11 @@
       <!-- Row 5 -->
       <div class="illustration-row">
         <div class="illustration-item" data-index="12" data-type="video">
-          <video autoplay loop muted playsinline poster="assets/illustration13.png" class="grid-item-video">
+          <video autoplay muted loop playsinline>
             <source src="assets/illustration13.mp4" type="video/mp4">
-            <source src="assets/illustration13.webm" type="video/webm">
             Your browser does not support the video tag.
           </video>
         </div>
-        <!-- <div class="illustration-item" data-index="12">
-          <video autoplay muted loop playsinline>
-            <source src="assets/illustration13.mp4" type="video/mp4">
-            <source src="assets/illustration13.webm" type="video/webm">
-            Your browser does not support the video tag.
-          </video>
-        </div> -->
         <div class="illustration-item" data-index="13" data-type="video">
           <video autoplay muted loop playsinline>
             <source src="assets/illustration14.mp4" type="video/mp4">

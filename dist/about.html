@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Raleigh Williams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=PT+Mono&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background-image: url('/assets/background-DtOkREa0.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    /* Hide content initially to prevent FOUC */
+    .content-wrapper {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .content-wrapper.loaded {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 80px 32px 150px;
+      box-sizing: border-box;
+    }
+
+    .content-wrapper {
+      display: flex;
+      width: 100%;
+      max-width: 1200px;
+      position: relative;
+    }
+
+    .left-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .right-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      position: relative;
+    }
+
+    /* Position rectangles with staggered layout */
+    .rectangle-1, .rectangle-2, .rectangle-3, .rectangle-4, .rectangle-5, .rectangle-6, .rectangle-7, .rectangle-8, .rectangle-9, .rectangle-10, .rectangle-11 {
+      position: absolute;
+      top: 0;
+    }
+
+    /* Initial positioning to prevent layout shift */
+    .rectangle-1 { top: 200px; }
+    .rectangle-2 { top: 200px; }
+    .rectangle-3 { top: 300px; }
+    .rectangle-4 { top: 400px; }
+    .rectangle-5 { top: 500px; }
+    .rectangle-6 { top: 700px; }
+    .rectangle-7 { top: 800px; }
+    .rectangle-8 { top: 900px; }
+    .rectangle-9 { top: 1000px; }
+    .rectangle-10 { top: 1100px; }
+    .rectangle-11 { top: 1200px; }
+
+    /* Desktop Navigation positioned at top left */
+    .top-nav {
+      position: fixed;
+      top: 20px;
+      left: 40px;
+      display: flex;
+      gap: 20px;
+      z-index: 1000;
+    }
+
+    .nav-icon {
+      width: auto;
+      height: 40px;
+      cursor: pointer;
+    }
+
+    .nav-icon:hover {
+      transform: scale(1.1);
+    }
+
+    /* Mobile Hamburger Menu */
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1001;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background-color: #000;
+      margin: 5px 0;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(8px, -8px);
+    }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      padding: 80px 20px 20px 20px;
+      box-sizing: border-box;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .mobile-menu a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 18px;
+    }
+
+    .mobile-menu a:hover {
+      transform: scale(1.1);
+    }
+
+    .mobile-menu .nav-icon {
+      height: 50px;
+      margin-bottom: 10px;
+    }
+
+    /* Home Link positioned at top right */
+    .home-link {
+      position: fixed;
+      top: 20px;
+      right: 40px;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(18px, 3vw, 24px);
+      color: #000000;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .home-link:hover {
+      transform: scale(1.05);
+    }
+
+    /* Windows 98 Style Rectangle */
+    .win98-rectangle {
+      width: 100%;
+      max-width: 400px;
+      min-width: clamp(280px, 50vw, 450px);
+      min-height: auto;
+      background: white;
+      border: 2px solid #000000;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      box-shadow: 
+          inset 1px 1px 0px #808080,
+          inset -1px -1px 0px #dfdfdf,
+          inset 2px 2px 0px #000000,
+          inset -2px -2px 0px #ffffff,
+          inset 3px 3px 0px #404040,
+          inset -3px -3px 0px #c0c0c0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      position: relative;
+      padding: clamp(40px, 6vw, 52px) clamp(15px, 3vw, 20px) clamp(40px, 6vw, 52px) clamp(25px, 4vw, 35px);
+      box-sizing: border-box;
+    }
+
+    .win98-rectangle.blue {
+      background: #204FDA;
+    }
+
+    .win98-text {
+      font-family: 'PT Mono', monospace;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 400;
+      color: #000000;
+      text-align: left;
+      line-height: 1.2;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      max-width: 100%;
+    }
+
+    .win98-text .phone-number {
+      font-family: 'PT Mono', monospace;
+      font-weight: 600;
+    }
+
+    .win98-text.white {
+      color: #ffffff;
+    }
+
+    .contact-link {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .contact-link:hover {
+      color: #e0e0e0;
+    }
+
+    /* Raleigh image styling */
+    .raleigh-image {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      margin-top: 15px;
+      image-rendering: pixelated;
+      image-rendering: -moz-crisp-edges;
+      image-rendering: crisp-edges;
+    }
+
+    /* Additional Windows 98 styling touches */
+    .win98-rectangle::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      border: 1px solid #808080;
+      border-top: 1px solid #ffffff;
+      border-left: 1px solid #ffffff;
+      pointer-events: none;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 768px) {
+      .top-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .home-link {
+        right: 20px;
+        font-size: 18px;
+      }
+
+      .container {
+        padding: 180px 20px 100px;
+      }
+
+      .content-wrapper {
+        gap: 0;
+      }
+
+      .left-column, .right-column {
+        position: relative;
+      }
+
+      .win98-rectangle {
+        max-width: none;
+        min-width: clamp(250px, 80vw, 350px);
+        min-height: auto;
+      }
+
+      .raleigh-image {
+        max-width: 220px;
+      }
+
+      /* Mobile positioning */
+      .rectangle-1 { top: 50px; }
+      .rectangle-2 { top: 50px; }
+      .rectangle-3 { top: 150px; }
+      .rectangle-4 { top: 200px; }
+      .rectangle-5 { top: 250px; }
+      .rectangle-6 { top: 400px; }
+      .rectangle-7 { top: 450px; }
+      .rectangle-8 { top: 500px; }
+      .rectangle-9 { top: 550px; }
+      .rectangle-10 { top: 650px; }
+      .rectangle-11 { top: 700px; }
+    }
+
+    /* Extra small mobile */
+    @media (max-width: 480px) {
+      .hamburger {
+        left: 15px;
+        top: 15px;
+      }
+
+      .home-link {
+        right: 15px;
+        top: 15px;
+      }
+
+      .container {
+        padding: 140px 15px 80px;
+      }
+
+      .win98-rectangle {
+        min-width: clamp(220px, 85vw, 300px);
+      }
+
+      .raleigh-image {
+        max-width: 180px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Desktop Navigation positioned at top left -->
+  <nav class="top-nav">
+    <a href="about.html"><img src="/assets/icon1@3x-CSW84ztn.png" alt="About" class="nav-icon"></a>
+    <a href="illustration.html"><img src="/assets/icon2@3x-Crl_x9O7.png" alt="Illustrations" class="nav-icon"></a>
+    <a href="design.html"><img src="/assets/icon3@3x-fQBNmsqB.png" alt="Design" class="nav-icon"></a>
+    <a href="shop.html"><img src="/assets/icon4@3x-CiaI5xx1.png" alt="Shop" class="nav-icon"></a>
+    <a href="mailto:raleighfranceswilliams@gmail.com"><img src="/assets/icon5@3x-CMQgOlfq.png" alt="Email Contact" class="nav-icon"></a>
+  </nav>
+
+  <!-- Mobile Hamburger Menu -->
+  <button class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html">
+      <img src="/assets/icon1@3x-CSW84ztn.png" alt="About" class="nav-icon">
+      About
+    </a>
+    <a href="illustration.html">
+      <img src="/assets/icon2@3x-Crl_x9O7.png" alt="Illustrations" class="nav-icon">
+      Illustrations
+    </a>
+    <a href="design.html">
+      <img src="/assets/icon3@3x-fQBNmsqB.png" alt="Design" class="nav-icon">
+      Design
+    </a>
+    <a href="shop.html">
+      <img src="/assets/icon4@3x-CiaI5xx1.png" alt="Shop" class="nav-icon">
+      Shop
+    </a>
+    <a href="mailto:raleighfranceswilliams@gmail.com">
+      <img src="/assets/icon5@3x-CMQgOlfq.png" alt="Email Contact" class="nav-icon">
+      Contact
+    </a>
+  </div>
+
+  <!-- Top right home link -->
+  <a href="index.html" class="home-link">RALEIGH WILLIAMS</a>
+
+  <!-- Container for centering with padding -->
+  <div class="container">
+    <div class="content-wrapper">
+      <div class="left-column">
+        <!-- Rectangle 1 - White/Left -->
+        <div class="win98-rectangle rectangle-1">
+          <div class="win98-text">Who tf is this baby?????</div>
+        </div>
+        
+        <!-- Rectangle 3 - White/Left -->
+        <div class="win98-rectangle rectangle-3">
+          <div class="win98-text">ok but who is that?</div>
+        </div>
+        
+        <!-- Rectangle 6 - White/Left -->
+        <div class="win98-rectangle rectangle-6">
+          <div class="win98-text">do you take commissions?</div>
+        </div>
+
+        <!-- Rectangle 8 - White/Left -->
+        <div class="win98-rectangle rectangle-8">
+          <div class="win98-text">Wait! but i never got your info</div>
+        </div>
+
+        <!-- Rectangle 10 - White/Left -->
+        <div class="win98-rectangle rectangle-10">
+          <div class="win98-text">why is your email so long?</div>
+        </div>
+      </div>
+      
+      <div class="right-column">
+        <!-- Rectangle 2 - Blue/Right -->
+        <div class="win98-rectangle blue rectangle-2">
+          <div class="win98-text white">Dont worry its me!<br><br>Raleigh ---></div>
+          <img src="/assets/raleigh-CLb2Mcia.png" alt="Raleigh" class="raleigh-image" id="raleighImage">
+        </div>
+        
+        <!-- Rectangle 4 - Blue/Right -->
+        <div class="win98-rectangle blue rectangle-4">
+          <div class="win98-text white">I gotchu<br><br>heres a little about me:</div>
+        </div>
+        
+        <!-- Rectangle 5 - Blue/Right (NEW) -->
+        <div class="win98-rectangle blue rectangle-5">
+          <div class="win98-text white">I am an artist and designer born and raised in the Bay area. After living in on the East Coast for 6 years, I currently call Oakland home. You can usually find me doodling at my studio but if im not there i could be  losing at pool to a crust punk or hanging out with my mom</div>
+        </div>
+
+        <!-- Rectangle 7 - Blue/Right -->
+        <div class="win98-rectangle blue rectangle-7">
+          <div class="win98-text white">hell ya i do! I would love to make you some art. drop me a line.</div>
+        </div>
+
+        <!-- Rectangle 9 - Blue/Right -->
+        <div class="win98-rectangle blue rectangle-9">
+          <div class="win98-text white">Raleigh Williams<br><span class="phone-number">(510)501-2752</span><br><a href="mailto:raleighfranceswilliams@gmail.com" class="contact-link">raleighfranceswilliams@gmail.com</a><br><a href="#" onclick="openResumeInNewTab(); return false;" class="contact-link">Resume here</a></div>
+        </div>
+
+        <!-- Rectangle 11 - Blue/Right -->
+        <div class="win98-rectangle blue rectangle-11">
+          <div class="win98-text white">I made it as a child and my brain wasnt fully developed.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Force scroll to top on page load/refresh
+    window.addEventListener('beforeunload', function() {
+      window.scrollTo(0, 0);
+    });
+    
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        window.scrollTo(0, 0);
+      }, 0);
+    });
+    
+    // Also handle immediate scroll
+    if (history.scrollRestoration) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
+    // Resume Functions
+    function openResumeInNewTab() {
+      const resumeWindow = window.open('', '_blank');
+      resumeWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>Raleigh Williams - Resume</title>
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+          <style>
+            body {
+              margin: 0;
+              padding: 0;
+              background-image: url('assets/background.jpg');
+              background-size: cover;
+              background-position: center;
+              background-repeat: no-repeat;
+              background-attachment: fixed;
+              height: 100vh;
+              display: flex;
+              flex-direction: column;
+              font-family: 'Pixelify Sans', sans-serif;
+              image-rendering: pixelated;
+              image-rendering: -moz-crisp-edges;
+              image-rendering: crisp-edges;
+              overflow: hidden;
+            }
+            
+            .header {
+              background: rgba(255, 255, 255, 0.95);
+              padding: 15px 20px;
+              text-align: center;
+              border-bottom: 4px solid #000;
+              flex-shrink: 0;
+            }
+            
+            .header h1 {
+              margin: 0 0 10px 0;
+              font-size: clamp(20px, 4vw, 28px);
+              color: #000;
+              font-weight: 600;
+            }
+            
+            .download-btn {
+              font-family: 'Pixelify Sans', sans-serif;
+              font-size: clamp(14px, 2.5vw, 16px);
+              font-weight: 400;
+              padding: 10px 20px;
+              background: #204FDA;
+              color: #ffffff;
+              border: 2px solid #000000;
+              border-top: 2px solid #ffffff;
+              border-left: 2px solid #ffffff;
+              border-right: 2px solid #404040;
+              border-bottom: 2px solid #404040;
+              box-shadow: 
+                  inset 1px 1px 0px #808080,
+                  inset -1px -1px 0px #dfdfdf,
+                  inset 2px 2px 0px #000000,
+                  inset -2px -2px 0px #ffffff,
+                  inset 3px 3px 0px #404040,
+                  inset -3px -3px 0px #c0c0c0;
+              cursor: pointer;
+              text-decoration: none;
+              display: inline-block;
+              position: relative;
+              transition: all 0.2s ease;
+            }
+            
+            .download-btn::before {
+              content: '';
+              position: absolute;
+              top: -2px;
+              left: -2px;
+              right: -2px;
+              bottom: -2px;
+              border: 1px solid #808080;
+              border-top: 1px solid #ffffff;
+              border-left: 1px solid #ffffff;
+              pointer-events: none;
+            }
+            
+            .download-btn:hover {
+              transform: scale(1.05);
+            }
+            
+            .download-btn:active {
+              transform: scale(0.98);
+            }
+            
+            .resume-container {
+              flex: 1;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              padding: 15px;
+              min-height: 0;
+            }
+            
+            .resume-image {
+              max-width: 100%;
+              max-height: 100%;
+              width: auto;
+              height: auto;
+              border: 4px solid #000;
+              border-radius: 0;
+              background: #fff;
+              image-rendering: pixelated;
+              image-rendering: -moz-crisp-edges;
+              image-rendering: crisp-edges;
+              object-fit: contain;
+            }
+            
+            @media (max-width: 768px) {
+              .header {
+                padding: 12px 15px;
+              }
+              
+              .header h1 {
+                margin-bottom: 8px;
+              }
+              
+              .download-btn {
+                padding: 8px 16px;
+              }
+              
+              .resume-container {
+                padding: 10px;
+              }
+            }
+            
+            @media (max-width: 480px) {
+              .header {
+                padding: 10px;
+              }
+              
+              .download-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+              }
+              
+              .resume-container {
+                padding: 8px;
+              }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <h1>Raleigh Williams</h1>
+            <a href="assets/resume.png" download="Raleigh_Williams_Resume.png" class="download-btn">
+              ⬇ Download Resume
+            </a>
+          </div>
+          
+          <div class="resume-container">
+            <img src="assets/resume.png" alt="Raleigh Williams Resume" class="resume-image">
+          </div>
+        </body>
+        </html>
+      `);
+      resumeWindow.document.close();
+    }
+
+    // Hamburger Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+    });
+
+    // Close mobile menu when clicking on links
+    const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+    });
+
+    function positionRectangles() {
+      const isMobile = window.innerWidth <= 768;
+      
+      // Remove gaps for all screen sizes
+      const leftColumn = document.querySelector('.left-column');
+      const rightColumn = document.querySelector('.right-column');
+      leftColumn.style.gap = '0';
+      rightColumn.style.gap = '0';
+
+      // Get all rectangles in order
+      const rectangles = [
+        document.querySelector('.rectangle-1'),
+        document.querySelector('.rectangle-2'),
+        document.querySelector('.rectangle-3'),
+        document.querySelector('.rectangle-4'),
+        document.querySelector('.rectangle-5'),
+        document.querySelector('.rectangle-6'),
+        document.querySelector('.rectangle-7'),
+        document.querySelector('.rectangle-8'),
+        document.querySelector('.rectangle-9'),
+        document.querySelector('.rectangle-10'),
+        document.querySelector('.rectangle-11')
+      ];
+
+      // Set all to absolute positioning
+      rectangles.forEach(rect => {
+        rect.style.position = 'absolute';
+      });
+
+      // Start with rectangle 1 at appropriate distance from top
+      const startTop = isMobile ? 50 : 200;
+      rectangles[0].style.top = startTop + 'px';
+      
+      // Track the next position where a rectangle should start
+      let nextTop = startTop;
+
+      // Position each rectangle sequentially
+      for (let i = 0; i < rectangles.length; i++) {
+        const currentRect = rectangles[i];
+        
+        // Position this rectangle
+        currentRect.style.top = nextTop + 'px';
+        
+        // Update nextTop to where the next rectangle should start
+        nextTop += currentRect.offsetHeight;
+        
+        // Add spacing between rectangles - responsive spacing
+        const spacing = isMobile ? 15 : 24;
+        
+        // Add extra spacing between rectangle 4 and 5
+        if (i === 3) { // After rectangle 4 (index 3)
+          nextTop += spacing;
+        }
+        
+        // Add normal spacing between other rectangles
+        if (i < rectangles.length - 1) {
+          nextTop += spacing;
+        }
+        
+        // Force a reflow to ensure accurate measurements
+        currentRect.offsetHeight;
+      }
+      
+      // Add empty space after the last rectangle by setting container height
+      const lastRect = rectangles[rectangles.length - 1];
+      const bottomSpacing = isMobile ? 80 : 150;
+      const totalHeight = parseInt(lastRect.style.top) + lastRect.offsetHeight + bottomSpacing;
+      document.querySelector('.content-wrapper').style.minHeight = totalHeight + 'px';
+    }
+
+    // Track if all images are loaded
+    let imagesLoaded = false;
+    
+    function checkImagesAndPosition() {
+      const raleighImage = document.getElementById('raleighImage');
+      
+      // Check if the image is loaded
+      if (raleighImage.complete && raleighImage.naturalHeight !== 0) {
+        imagesLoaded = true;
+        positionRectangles();
+      } else {
+        // If not loaded, wait for load event
+        raleighImage.addEventListener('load', () => {
+          imagesLoaded = true;
+          positionRectangles();
+        });
+        
+        // Also handle error case
+        raleighImage.addEventListener('error', () => {
+          imagesLoaded = true;
+          positionRectangles();
+        });
+      }
+    }
+    
+    // Show content and position rectangles after DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      const contentWrapper = document.querySelector('.content-wrapper');
+      contentWrapper.classList.add('loaded');
+      
+      // Wait for images to load before positioning
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          checkImagesAndPosition();
+        });
+      });
+    });
+    
+    // Reposition on window resize with debounce
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        if (imagesLoaded) {
+          positionRectangles();
+        }
+      }, 150);
+    });
+  </script>
+
+</body>
+
+</html>

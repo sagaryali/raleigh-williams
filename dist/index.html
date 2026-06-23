@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raleigh Williams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/assets/illustration2-swCWgyne.png">
+  
+  <!-- Prefetch hints for other pages -->
+  <link rel="prefetch" href="/assets/illustration-K5_8_JYS.html">
+  <link rel="prefetch" href="/assets/design-JlpZiAJb.html">
+  <link rel="prefetch" href="/assets/personal-projects-CwF2eW35.html">
+  <link rel="prefetch" href="/assets/about-B0mqoSOZ.html">
+  <link rel="prefetch" href="/assets/shop-BsVF3HeE.html">
+  
+  <style>
+    /* Prevent flash of unstyled content */
+    html {
+      visibility: hidden;
+      opacity: 0;
+    }
+    
+    html.loaded {
+      visibility: visible;
+      opacity: 1;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background-image: url('/assets/background-DtOkREa0.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      overflow-x: auto;
+    }
+
+    /* Loading spinner */
+    .loader {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #333;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      z-index: 9999;
+    }
+
+    @keyframes spin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .content-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 180px 20px 40px 20px;
+      box-sizing: border-box;
+      /* Initially hidden until everything loads */
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease-out;
+    }
+
+    .content-wrapper.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1 {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(28px, 5vw, 40px);
+      margin: 0 0 clamp(40px, 6vw, 60px) 0; /* Reduced from clamp(80px, 12vw, 120px) */
+      color: #000000;
+      text-align: center;
+      white-space: nowrap;
+      overflow-wrap: break-word;
+      word-break: keep-all;
+      transform: translateY(-130px);
+      /* Smooth appearance */
+      opacity: 0;
+      transition: all 0.4s ease-out 0.2s;
+    }
+
+    .content-wrapper.show h1 {
+      opacity: 1;
+      transform: translateY(-130px);
+    }
+
+    .svg-container {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      min-width: 0;
+      transform: translateY(-100px);
+    }
+
+    .svg-icon {
+      width: auto;
+      height: clamp(90px, 15vw, 130px);
+      transition: opacity 0.4s ease-out;
+      cursor: pointer;
+      flex-shrink: 0;
+      /* Initially hidden */
+      opacity: 0;
+      transform: translateY(20px);
+      /* Ensure vertical alignment */
+      vertical-align: middle;
+    }
+
+    /* Staggered animation for icons */
+    .content-wrapper.show .svg-icon:nth-child(1) { 
+      transition-delay: 0.4s; 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+    .content-wrapper.show .svg-icon:nth-child(2) { 
+      transition-delay: 0.5s; 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+    .content-wrapper.show .svg-icon:nth-child(3) { 
+      transition-delay: 0.6s; 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+    .content-wrapper.show .svg-icon:nth-child(4) { 
+      transition-delay: 0.7s; 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+    .content-wrapper.show .svg-icon:nth-child(5) { 
+      transition-delay: 0.8s; 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+
+    .svg-icon:hover {
+      transform: scale(1.1) translateY(0);
+    }
+
+    /* Ensure hover effect works properly after animations complete */
+    .content-wrapper.show .svg-icon:hover {
+      transform: scale(1.1) translateY(0);
+    }
+
+    a {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Responsive styles */
+    @media (min-width: 1200px) {
+      .content-wrapper {
+        padding: 200px 40px 60px 40px;
+      }
+      
+      .svg-container {
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .content-wrapper {
+        padding: 160px 20px 40px 20px;
+      }
+      
+      h1 {
+        transform: translateY(-110px);
+        margin-bottom: clamp(30px, 5vw, 50px); /* Reduced from clamp(60px, 10vw, 100px) */
+      }
+      
+      .content-wrapper.show h1 {
+        transform: translateY(-110px);
+      }
+      
+      .svg-container {
+        gap: 25px;
+        transform: translateY(-90px);
+      }
+      
+      .svg-icon {
+        height: clamp(82px, 13.5vw, 105px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .content-wrapper {
+        padding: 140px 15px 30px 15px;
+      }
+      
+      h1 {
+        transform: translateY(-100px);
+        margin-bottom: clamp(25px, 4vw, 40px); /* Reduced from clamp(50px, 8vw, 80px) */
+      }
+      
+      .content-wrapper.show h1 {
+        transform: translateY(-100px);
+      }
+      
+      .svg-container {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+        transform: translateY(-85px);
+      }
+      
+      .svg-icon {
+        height: clamp(75px, 11vw, 90px);
+      }
+    }
+
+    @media (max-width: 320px) {
+      .content-wrapper {
+        padding: 120px 10px 20px 10px;
+      }
+      
+      h1 {
+        font-size: 24px;
+        transform: translateY(-90px);
+        margin-bottom: 30px; /* Reduced from 60px */
+      }
+      
+      .content-wrapper.show h1 {
+        transform: translateY(-90px);
+      }
+      
+      .svg-container {
+        gap: 15px;
+        transform: translateY(-80px);
+      }
+      
+      .svg-icon {
+        height: 67px;
+      }
+    }
+
+    @media (min-resolution: 2dppx) {
+      .svg-icon {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading spinner -->
+  <div class="loader" id="loader"></div>
+
+  <div class="content-wrapper" id="content">
+    <h1>RALEIGH WILLIAMS</h1>
+    <div class="svg-container">
+      <a href="about.html"><img src="/assets/icon1@3x-CSW84ztn.png" alt="About" class="svg-icon"></a>
+      <a href="illustration.html"><img src="/assets/icon2@3x-Crl_x9O7.png" alt="Illustrations" class="svg-icon"></a>
+      <a href="design.html"><img src="/assets/icon3@3x-fQBNmsqB.png" alt="Design" class="svg-icon"></a>
+      <a href="shop.html"><img src="/assets/icon4@3x-CiaI5xx1.png" alt="Shop" class="svg-icon"></a>
+      <a href="mailto:raleighfranceswilliams@gmail.com"><img src="/assets/icon5@3x-CMQgOlfq.png" alt="Email Contact" class="svg-icon"></a>
+    </div>
+  </div>
+
+  <script>
+    // Preload critical assets
+    function preloadAssets() {
+      const imagesToPreload = [
+        'assets/background.jpg',
+        'assets/icon1.svg',
+        'assets/icon2.svg',
+        'assets/icon3.svg',
+        'assets/icon4.svg',
+        'assets/icon5.svg'
+      ];
+
+      let loadedCount = 0;
+      const totalImages = imagesToPreload.length;
+
+      imagesToPreload.forEach(src => {
+        const img = new Image();
+        img.onload = img.onerror = () => {
+          loadedCount++;
+          if (loadedCount === totalImages) {
+            showContent();
+          }
+        };
+        img.src = src;
+      });
+    }
+
+    function showContent() {
+      // Hide loader
+      const loader = document.getElementById('loader');
+      loader.style.display = 'none';
+      
+      // Show content with animation
+      const content = document.getElementById('content');
+      content.classList.add('show');
+      
+      // Make HTML visible
+      document.documentElement.classList.add('loaded');
+      
+      // Start preloading other page images after main content is shown
+      setTimeout(preloadOtherPageImages, 1500);
+    }
+
+    // Preload images from all other pages
+    function preloadOtherPageImages() {
+      // Track loaded images to avoid duplicates
+      const loadedImages = new Set();
+      
+      // Illustration page images
+      const illustrationImages = [
+        'illustration1.png', 'illustration2.gif', 'illustration3.png',
+        'illustration4.png', 'illustration5.png', 'illustration6.gif',
+        'illustration7.gif', 'illustration8.png', 'illustration9.png',
+        'illustration10.png', 'illustration11.png', 'illustration12.png',
+        'illustration13.png', 'illustration14.gif', 'illustration15.png'
+      ];
+      
+      // Design/Portfolio page images (Wasserman projects)
+      const designImages = [
+        // Brittney Griner Brand Identity
+        'brittney-griner-1.png', 'brittney-griner-2.png', 'brittney-griner-3.png',
+        'brittney-griner-4.png', 'brittney-griner-5.png', 'brittney-griner-6.png',
+        'brittney-griner-7.png',
+        // Taco Bell
+        'taco-bell-1.mp4', 'taco-bell-2.mp4', 'taco-bell-3.png', 'taco-bell-4.png',
+        // Pinterest X Coachella
+        'pinterest-coachella-1.png', 'pinterest-coachella-2.png', 'pinterest-coachella-3.png',
+        // Weight Watchers
+        'weight-watchers-1.png', 'weight-watchers-2.png',
+        'weight-watchers-3.png', 'weight-watchers-4.png'
+      ];
+      
+      // Personal Projects page images
+      const projectImages = [
+        'project1.png', 'project2.png', 'project3.png',
+        'project4.png', 'project5.png', 'project6.png'
+      ];
+      
+      // Combine all images
+      const allImages = [
+        ...illustrationImages.map(img => 'assets/' + img),
+        ...designImages.map(img => 'assets/' + img),
+        ...projectImages.map(img => 'assets/' + img)
+      ];
+      
+      // Preload in batches to avoid overwhelming the browser
+      let index = 0;
+      const batchSize = 4;
+      let totalLoaded = 0;
+      const totalToLoad = allImages.length;
+      
+      // Optional: Show preload progress (you can display this if desired)
+      console.log('Starting background preload of', totalToLoad, 'images');
+      
+      function preloadBatch() {
+        const batch = allImages.slice(index, index + batchSize);
+        
+        batch.forEach(src => {
+          if (!loadedImages.has(src)) {
+            loadedImages.add(src);
+            
+            // Handle images
+            if (!src.endsWith('.mp4')) {
+              const img = new Image();
+              img.onload = img.onerror = () => {
+                totalLoaded++;
+                console.log(`Preloaded ${totalLoaded}/${totalToLoad}: ${src}`);
+              };
+              img.src = src;
+            } else {
+              // Handle videos
+              const video = document.createElement('video');
+              video.preload = 'auto';
+              video.muted = true;
+              video.onloadeddata = video.onerror = () => {
+                totalLoaded++;
+                console.log(`Preloaded video ${totalLoaded}/${totalToLoad}: ${src}`);
+              };
+              video.src = src;
+            }
+          }
+        });
+        
+        index += batchSize;
+        if (index < allImages.length) {
+          // Continue loading next batch
+          setTimeout(preloadBatch, 300);
+        } else {
+          console.log('Background preloading complete!');
+        }
+      }
+      
+      // Start preloading
+      preloadBatch();
+    }
+
+    // Start preloading when DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check if fonts are loaded
+      if (document.fonts) {
+        document.fonts.ready.then(() => {
+          preloadAssets();
+        });
+      } else {
+        // Fallback for browsers without Font Loading API
+        setTimeout(preloadAssets, 100);
+      }
+    });
+
+    // Fallback: show content after 3 seconds even if images haven't loaded
+    setTimeout(() => {
+      if (!document.documentElement.classList.contains('loaded')) {
+        showContent();
+      }
+    }, 3000);
+  </script>
+</body>
+</html>

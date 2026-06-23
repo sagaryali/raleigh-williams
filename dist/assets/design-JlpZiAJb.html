@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design - Raleigh Williams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&display=swap" rel="stylesheet">
+  <style>
+    /* Prevent flash of unstyled content */
+    html {
+      visibility: hidden;
+      opacity: 0;
+    }
+    
+    html.loaded {
+      visibility: visible;
+      opacity: 1;
+      transition: opacity 0.15s ease-out;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background-image: url('assets/background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: relative;
+      padding-bottom: 120px;
+    }
+
+    /* Faster loading spinner */
+    .loader {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #333;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      z-index: 9999;
+    }
+
+    @keyframes spin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Faster desktop navigation - reduced from 0.5s to 0.2s */
+    .top-nav {
+      position: fixed;
+      top: 20px;
+      left: 40px;
+      display: flex;
+      gap: 20px;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.2s ease-out;
+      will-change: transform, opacity;
+    }
+
+    .top-nav.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .nav-icon {
+      width: auto;
+      height: 40px;
+      cursor: pointer;
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+    }
+
+    .nav-icon:hover {
+      transform: scale(1.1);
+    }
+
+    /* Faster mobile hamburger menu */
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1001;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.2s ease-out;
+      will-change: transform, opacity;
+    }
+
+    .hamburger.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .hamburger span {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background-color: #000;
+      margin: 5px 0;
+      transition: all 0.15s ease-out;
+      will-change: transform, opacity;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(8px, -8px);
+    }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      padding: 80px 20px 20px 20px;
+      box-sizing: border-box;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .mobile-menu a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 18px;
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+    }
+
+    .mobile-menu a:hover {
+      transform: scale(1.1);
+    }
+
+    .mobile-menu .nav-icon {
+      height: 50px;
+      margin-bottom: 10px;
+    }
+
+    /* Faster home link transition */
+    .home-link {
+      position: fixed;
+      top: 20px;
+      right: 40px;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(18px, 3vw, 24px);
+      color: #000000;
+      text-decoration: none;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: all 0.2s ease-out;
+      will-change: transform, opacity;
+    }
+
+    .home-link.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .home-link:hover {
+      transform: scale(1.05) translateX(0);
+      transition: transform 0.15s ease-out;
+    }
+
+    /* Faster main content wrapper - reduced from 0.6s to 0.25s */
+    .content-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 359px 40px 150px 40px;
+      box-sizing: border-box;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.25s ease-out;
+      will-change: transform, opacity;
+    }
+
+    .content-wrapper.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Faster heading transition - reduced from 0.4s to 0.2s */
+    h1 {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(28px, 5vw, 40px);
+      margin: 0 0 clamp(40px, 6vw, 60px) 0;
+      color: #000000;
+      text-align: center;
+      white-space: nowrap;
+      transform: translateY(-130px);
+      opacity: 0;
+      transition: all 0.2s ease-out 0.1s;
+      will-change: transform, opacity;
+    }
+
+    .content-wrapper.show h1 {
+      opacity: 1;
+      transform: translateY(-130px);
+    }
+
+    /* Icon container */
+    .svg-container {
+      display: flex;
+      gap: clamp(20px, 5vw, 30px);
+      justify-content: center;
+      flex-wrap: wrap;
+      transform: translateY(-115px);
+    }
+
+    /* Faster icon wrapper transitions - reduced from 0.5s to 0.2s */
+    .icon-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(8px, 2vw, 10px);
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.2s ease-out;
+      will-change: transform, opacity;
+    }
+
+    /* Faster staggered animation for icon wrappers */
+    .content-wrapper.show .icon-wrapper:nth-child(1) {
+      transition-delay: 0.2s;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .content-wrapper.show .icon-wrapper:nth-child(2) {
+      transition-delay: 0.25s;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Faster main icons hover effect */
+    .main-icon {
+      width: auto;
+      height: clamp(90px, 15vw, 130px);
+      cursor: pointer;
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+    }
+
+    .main-icon:hover {
+      transform: scale(1.1);
+    }
+
+    .content-wrapper.show .icon-wrapper:hover .main-icon {
+      transform: scale(1.1);
+    }
+
+    .icon-label {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(16px, 3vw, 20px);
+      color: #000000;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Transparent logo strip */
+    .logo-strip {
+      position: fixed;
+      bottom: 40px;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      overflow: hidden;
+      background: transparent;
+      z-index: 500;
+    }
+
+    .logo-container {
+      display: flex;
+      animation: scroll-left 60s linear infinite;
+      height: 100%;
+      align-items: center;
+      width: calc(400% + 800px);
+      will-change: transform;
+    }
+
+    .logo-item {
+      height: 60px;
+      width: auto;
+      margin: 0 30px;
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Tablet breakpoint */
+    @media (max-width: 1024px) {
+      .svg-container {
+        gap: 25px;
+      }
+      
+      .main-icon {
+        height: clamp(82px, 13.5vw, 105px);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 768px) {
+      .top-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .home-link {
+        right: 20px;
+        font-size: 18px;
+      }
+
+      .content-wrapper {
+        padding: 295px 20px 100px 20px;
+      }
+
+      h1 {
+        transform: translateY(-110px);
+        margin-bottom: clamp(30px, 5vw, 50px);
+      }
+
+      .content-wrapper.show h1 {
+        transform: translateY(-110px);
+      }
+      
+      .svg-container {
+        gap: 20px;
+        transform: translateY(-105px);
+      }
+      
+      .main-icon {
+        height: clamp(75px, 11vw, 90px);
+      }
+
+      .icon-label {
+        font-size: 16px;
+      }
+
+      .logo-item {
+        height: 55px;
+        margin: 0 25px;
+      }
+    }
+
+    /* Small mobile breakpoint */
+    @media (max-width: 480px) {
+      .hamburger {
+        left: 15px;
+        top: 15px;
+      }
+
+      .home-link {
+        right: 15px;
+        top: 15px;
+      }
+
+      .content-wrapper {
+        padding: 263px 15px 80px 15px;
+      }
+
+      h1 {
+        font-size: 24px;
+        transform: translateY(-100px);
+        margin-bottom: clamp(25px, 4vw, 40px);
+      }
+
+      .content-wrapper.show h1 {
+        transform: translateY(-100px);
+      }
+      
+      .svg-container {
+        gap: 15px;
+        transform: translateY(-100px);
+      }
+      
+      .main-icon {
+        height: 67px;
+      }
+
+      .icon-label {
+        font-size: 14px;
+      }
+
+      .logo-item {
+        height: 50px;
+        margin: 0 20px;
+      }
+    }
+
+    /* Very small mobile breakpoint */
+    @media (max-width: 320px) {
+      .content-wrapper {
+        padding: 231px 10px 80px 10px;
+      }
+
+      h1 {
+        font-size: 24px;
+        transform: translateY(-90px);
+        margin-bottom: 30px;
+      }
+
+      .content-wrapper.show h1 {
+        transform: translateY(-90px);
+      }
+
+      .svg-container {
+        gap: 15px;
+        transform: translateY(-95px);
+      }
+
+      .main-icon {
+        height: 60px;
+      }
+
+      .icon-label {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading spinner -->
+  <div class="loader" id="loader"></div>
+
+  <!-- Desktop Navigation positioned at top left -->
+  <nav class="top-nav" id="topNav">
+    <a href="about.html"><img src="assets/icon1@3x.png" alt="About" class="nav-icon"></a>
+    <a href="illustration.html"><img src="assets/icon2@3x.png" alt="Illustrations" class="nav-icon"></a>
+    <a href="design.html"><img src="assets/icon3@3x.png" alt="Design" class="nav-icon"></a>
+    <a href="shop.html"><img src="assets/icon4@3x.png" alt="Shop" class="nav-icon"></a>
+    <a href="mailto:raleighfranceswilliams@gmail.com"><img src="assets/icon5@3x.png" alt="Email Contact" class="nav-icon"></a>
+  </nav>
+
+  <!-- Mobile Hamburger Menu -->
+  <button class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html">
+      <img src="assets/icon1@3x.png" alt="About" class="nav-icon">
+      About
+    </a>
+    <a href="illustration.html">
+      <img src="assets/icon2@3x.png" alt="Illustrations" class="nav-icon">
+      Illustrations
+    </a>
+    <a href="design.html">
+      <img src="assets/icon3@3x.png" alt="Design" class="nav-icon">
+      Design
+    </a>
+    <a href="shop.html">
+      <img src="assets/icon4@3x.png" alt="Shop" class="nav-icon">
+      Shop
+    </a>
+    <a href="mailto:raleighfranceswilliams@gmail.com">
+      <img src="assets/icon5@3x.png" alt="Email Contact" class="nav-icon">
+      Contact
+    </a>
+  </div>
+
+  <!-- Top right home link -->
+  <a href="index.html" class="home-link" id="homeLink">RALEIGH WILLIAMS</a>
+
+  <!-- Main content centered like homepage -->
+  <div class="content-wrapper" id="content">
+    <h1>Design</h1>
+    <div class="svg-container">
+      <a href="personal-projects.html" class="icon-wrapper">
+        <img src="assets/personalprojects.png" alt="Personal Projects" class="main-icon">
+        <span class="icon-label">Personal Projects</span>
+      </a>
+      <a href="the-team.html" class="icon-wrapper">
+        <img src="assets/the-team.svg" alt="The Team" class="main-icon">
+        <span class="icon-label">The Team</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Logo Strip -->
+  <div class="logo-strip" id="logoStrip">
+    <div class="logo-container">
+      <!-- First set of logos -->
+      <img src="assets/chivas.png" alt="Chivas logo" class="logo-item">
+      <img src="assets/coco.png" alt="Vita coco coconut logo" class="logo-item">
+      <img src="assets/fifa.png" alt="fifa logo" class="logo-item">
+      <img src="assets/spotify.svg" alt="Spotify logo" class="logo-item">
+      <img src="assets/fx.png" alt="FX logo" class="logo-item">
+      <img src="assets/gatorade.svg" alt="Gatorade logo" class="logo-item">
+      <img src="assets/nbc.png" alt="NBC logo" class="logo-item">
+      <img src="assets/linkedin.svg" alt="LinkedIn logo" class="logo-item">
+      <img src="assets/nba.svg" alt="NBA logo" class="logo-item">
+      <img src="assets/meta.svg" alt="Meta logo" class="logo-item">
+      <img src="assets/pinterest.png" alt="Pinterest logo" class="logo-item">
+      <img src="assets/tacobell.png" alt="Taco bell logo" class="logo-item">
+      <img src="assets/tiktok.svg" alt="TikTok logo" class="logo-item">
+      <img src="assets/tissot.png" alt="Tissot logo" class="logo-item">
+      <img src="assets/us-bank.svg" alt="US Bank logo" class="logo-item">
+      <img src="assets/ww.png" alt="WW logo" class="logo-item">
+      <!-- Second duplicate set for seamless loop -->
+      <img src="assets/chivas.png" alt="Chivas logo" class="logo-item">
+      <img src="assets/coco.png" alt="Vita coco coconut logo" class="logo-item">
+      <img src="assets/fifa.png" alt="fifa logo" class="logo-item">
+      <img src="assets/spotify.svg" alt="Spotify logo" class="logo-item">
+      <img src="assets/fx.png" alt="FX logo" class="logo-item">
+      <img src="assets/gatorade.svg" alt="Gatorade logo" class="logo-item">
+      <img src="assets/nbc.png" alt="NBC logo" class="logo-item">
+      <img src="assets/linkedin.svg" alt="LinkedIn logo" class="logo-item">
+      <img src="assets/nba.svg" alt="NBA logo" class="logo-item">
+      <img src="assets/meta.svg" alt="Meta logo" class="logo-item">
+      <img src="assets/pinterest.png" alt="Pinterest logo" class="logo-item">
+      <img src="assets/tacobell.png" alt="Taco bell logo" class="logo-item">
+      <img src="assets/tiktok.svg" alt="TikTok logo" class="logo-item">
+      <img src="assets/tissot.png" alt="Tissot logo" class="logo-item">
+      <img src="assets/us-bank.svg" alt="US Bank logo" class="logo-item">
+      <img src="assets/ww.png" alt="WW logo" class="logo-item">
+      <!-- Third duplicate set for perfect seamless loop -->
+      <img src="assets/chivas.png" alt="Chivas logo" class="logo-item">
+      <img src="assets/coco.png" alt="Vita coco coconut logo" class="logo-item">
+      <img src="assets/fifa.png" alt="fifa logo" class="logo-item">
+      <img src="assets/spotify.svg" alt="Spotify logo" class="logo-item">
+      <img src="assets/fx.png" alt="FX logo" class="logo-item">
+      <img src="assets/gatorade.svg" alt="Gatorade logo" class="logo-item">
+      <img src="assets/nbc.png" alt="NBC logo" class="logo-item">
+      <img src="assets/linkedin.svg" alt="LinkedIn logo" class="logo-item">
+      <img src="assets/nba.svg" alt="NBA logo" class="logo-item">
+      <img src="assets/meta.svg" alt="Meta logo" class="logo-item">
+      <img src="assets/pinterest.png" alt="Pinterest logo" class="logo-item">
+      <img src="assets/tacobell.png" alt="Taco bell logo" class="logo-item">
+      <img src="assets/tiktok.svg" alt="TikTok logo" class="logo-item">
+      <img src="assets/tissot.png" alt="Tissot logo" class="logo-item">
+      <img src="assets/us-bank.svg" alt="US Bank logo" class="logo-item">
+      <img src="assets/ww.png" alt="WW logo" class="logo-item">
+      <!-- Fourth duplicate set for perfect seamless loop -->
+      <img src="assets/chivas.png" alt="Chivas logo" class="logo-item">
+      <img src="assets/coco.png" alt="Vita coco coconut logo" class="logo-item">
+      <img src="assets/fifa.png" alt="fifa logo" class="logo-item">
+      <img src="assets/spotify.svg" alt="Spotify logo" class="logo-item">
+      <img src="assets/fx.png" alt="FX logo" class="logo-item">
+      <img src="assets/gatorade.svg" alt="Gatorade logo" class="logo-item">
+      <img src="assets/nbc.png" alt="NBC logo" class="logo-item">
+      <img src="assets/linkedin.svg" alt="LinkedIn logo" class="logo-item">
+      <img src="assets/nba.svg" alt="NBA logo" class="logo-item">
+      <img src="assets/meta.svg" alt="Meta logo" class="logo-item">
+      <img src="assets/pinterest.png" alt="Pinterest logo" class="logo-item">
+      <img src="assets/tacobell.png" alt="Taco bell logo" class="logo-item">
+      <img src="assets/tiktok.svg" alt="TikTok logo" class="logo-item">
+      <img src="assets/tissot.png" alt="Tissot logo" class="logo-item">
+      <img src="assets/us-bank.svg" alt="US Bank logo" class="logo-item">
+      <img src="assets/ww.png" alt="WW logo" class="logo-item">
+    </div>
+  </div>
+
+  <script>
+    // Optimized preloading with faster execution
+    function preloadAssets() {
+      const imagesToPreload = [
+        'assets/background.jpg',
+        'assets/icon1.svg',
+        'assets/icon2.svg',
+        'assets/icon3.svg',
+        'assets/icon4.svg',
+        'assets/icon5.svg',
+        'assets/personalprojects.svg',
+        'assets/the-team.svg'
+      ];
+
+      let loadedCount = 0;
+      const totalImages = imagesToPreload.length;
+
+      imagesToPreload.forEach(src => {
+        const img = new Image();
+        img.onload = img.onerror = () => {
+          loadedCount++;
+          if (loadedCount === totalImages) {
+            showContent();
+          }
+        };
+        img.src = src;
+      });
+    }
+
+    function showContent() {
+      // Hide loader immediately
+      const loader = document.getElementById('loader');
+      loader.style.display = 'none';
+      
+      // Show content with faster staggered animations
+      const content = document.getElementById('content');
+      const topNav = document.getElementById('topNav');
+      const hamburger = document.getElementById('hamburger');
+      const homeLink = document.getElementById('homeLink');
+      
+      // Reduced delay from 100ms to 50ms for faster appearance
+      setTimeout(() => {
+        content.classList.add('show');
+        topNav.classList.add('show');
+        hamburger.classList.add('show');
+        homeLink.classList.add('show');
+      }, 50);
+      
+      // Make HTML visible
+      document.documentElement.classList.add('loaded');
+    }
+
+    // Faster hamburger menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+    });
+
+    // Close mobile menu when clicking on links
+    const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+    });
+
+    // Optimized initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      // Faster font loading check
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          preloadAssets();
+        });
+      } else {
+        // Reduced fallback delay from 100ms to 50ms
+        setTimeout(preloadAssets, 50);
+      }
+    });
+
+    // Reduced fallback timeout from 3s to 2s
+    setTimeout(() => {
+      if (!document.documentElement.classList.contains('loaded')) {
+        showContent();
+      }
+    }, 2000);
+
+    // Force scroll to top on page load/reload
+window.addEventListener('beforeunload', () => {
+  window.scrollTo(0, 0);
+});
+
+// Also ensure we're at top when page loads
+window.addEventListener('load', () => {
+  window.scrollTo(0, 0);
+});
+
+// Fallback for immediate scroll to top
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+window.scrollTo(0, 0);
+  </script>
+</body>
+</html>

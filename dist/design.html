@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design - Raleigh Williams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&display=swap" rel="stylesheet">
+  <style>
+    /* Prevent flash of unstyled content */
+    html {
+      visibility: hidden;
+      opacity: 0;
+    }
+    
+    html.loaded {
+      visibility: visible;
+      opacity: 1;
+      transition: opacity 0.15s ease-out;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background-image: url('/assets/background-DtOkREa0.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: relative;
+      padding-bottom: 120px;
+    }
+
+    /* Faster loading spinner */
+    .loader {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #333;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      z-index: 9999;
+    }
+
+    @keyframes spin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Faster desktop navigation - reduced from 0.5s to 0.2s */
+    .top-nav {
+      position: fixed;
+      top: 20px;
+      left: 40px;
+      display: flex;
+      gap: 20px;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.2s ease-out;
+      will-change: transform, opacity;
+    }
+
+    .top-nav.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .nav-icon {
+      width: auto;
+      height: 40px;
+      cursor: pointer;
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+    }
+
+    .nav-icon:hover {
+      transform: scale(1.1);
+    }
+
+    /* Faster mobile hamburger menu */
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1001;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.2s ease-out;
+      will-change: transform, opacity;
+    }
+
+    .hamburger.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .hamburger span {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background-color: #000;
+      margin: 5px 0;
+      transition: all 0.15s ease-out;
+      will-change: transform, opacity;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(8px, -8px);
+    }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      padding: 80px 20px 20px 20px;
+      box-sizing: border-box;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .mobile-menu a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 18px;
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+    }
+
+    .mobile-menu a:hover {
+      transform: scale(1.1);
+    }
+
+    .mobile-menu .nav-icon {
+      height: 50px;
+      margin-bottom: 10px;
+    }
+
+    /* Faster home link transition */
+    .home-link {
+      position: fixed;
+      top: 20px;
+      right: 40px;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(18px, 3vw, 24px);
+      color: #000000;
+      text-decoration: none;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: all 0.2s ease-out;
+      will-change: transform, opacity;
+    }
+
+    .home-link.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .home-link:hover {
+      transform: scale(1.05) translateX(0);
+      transition: transform 0.15s ease-out;
+    }
+
+    /* Faster main content wrapper - reduced from 0.6s to 0.25s */
+    .content-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 359px 40px 150px 40px;
+      box-sizing: border-box;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.25s ease-out;
+      will-change: transform, opacity;
+    }
+
+    .content-wrapper.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Faster heading transition - reduced from 0.4s to 0.2s */
+    h1 {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(28px, 5vw, 40px);
+      margin: 0 0 clamp(40px, 6vw, 60px) 0;
+      color: #000000;
+      text-align: center;
+      white-space: nowrap;
+      transform: translateY(-130px);
+      opacity: 0;
+      transition: all 0.2s ease-out 0.1s;
+      will-change: transform, opacity;
+    }
+
+    .content-wrapper.show h1 {
+      opacity: 1;
+      transform: translateY(-130px);
+    }
+
+    /* Icon container */
+    .svg-container {
+      display: flex;
+      gap: clamp(20px, 5vw, 30px);
+      justify-content: center;
+      flex-wrap: wrap;
+      transform: translateY(-115px);
+    }
+
+    /* Faster icon wrapper transitions - reduced from 0.5s to 0.2s */
+    .icon-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(8px, 2vw, 10px);
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.2s ease-out;
+      will-change: transform, opacity;
+    }
+
+    /* Faster staggered animation for icon wrappers */
+    .content-wrapper.show .icon-wrapper:nth-child(1) {
+      transition-delay: 0.2s;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .content-wrapper.show .icon-wrapper:nth-child(2) {
+      transition-delay: 0.25s;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Faster main icons hover effect */
+    .main-icon {
+      width: auto;
+      height: clamp(90px, 15vw, 130px);
+      cursor: pointer;
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+    }
+
+    .main-icon:hover {
+      transform: scale(1.1);
+    }
+
+    .content-wrapper.show .icon-wrapper:hover .main-icon {
+      transform: scale(1.1);
+    }
+
+    .icon-label {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(16px, 3vw, 20px);
+      color: #000000;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Transparent logo strip */
+    .logo-strip {
+      position: fixed;
+      bottom: 40px;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      overflow: hidden;
+      background: transparent;
+      z-index: 500;
+    }
+
+    .logo-container {
+      display: flex;
+      animation: scroll-left 60s linear infinite;
+      height: 100%;
+      align-items: center;
+      width: calc(400% + 800px);
+      will-change: transform;
+    }
+
+    .logo-item {
+      height: 60px;
+      width: auto;
+      margin: 0 30px;
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Tablet breakpoint */
+    @media (max-width: 1024px) {
+      .svg-container {
+        gap: 25px;
+      }
+      
+      .main-icon {
+        height: clamp(82px, 13.5vw, 105px);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 768px) {
+      .top-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .home-link {
+        right: 20px;
+        font-size: 18px;
+      }
+
+      .content-wrapper {
+        padding: 295px 20px 100px 20px;
+      }
+
+      h1 {
+        transform: translateY(-110px);
+        margin-bottom: clamp(30px, 5vw, 50px);
+      }
+
+      .content-wrapper.show h1 {
+        transform: translateY(-110px);
+      }
+      
+      .svg-container {
+        gap: 20px;
+        transform: translateY(-105px);
+      }
+      
+      .main-icon {
+        height: clamp(75px, 11vw, 90px);
+      }
+
+      .icon-label {
+        font-size: 16px;
+      }
+
+      .logo-item {
+        height: 55px;
+        margin: 0 25px;
+      }
+    }
+
+    /* Small mobile breakpoint */
+    @media (max-width: 480px) {
+      .hamburger {
+        left: 15px;
+        top: 15px;
+      }
+
+      .home-link {
+        right: 15px;
+        top: 15px;
+      }
+
+      .content-wrapper {
+        padding: 263px 15px 80px 15px;
+      }
+
+      h1 {
+        font-size: 24px;
+        transform: translateY(-100px);
+        margin-bottom: clamp(25px, 4vw, 40px);
+      }
+
+      .content-wrapper.show h1 {
+        transform: translateY(-100px);
+      }
+      
+      .svg-container {
+        gap: 15px;
+        transform: translateY(-100px);
+      }
+      
+      .main-icon {
+        height: 67px;
+      }
+
+      .icon-label {
+        font-size: 14px;
+      }
+
+      .logo-item {
+        height: 50px;
+        margin: 0 20px;
+      }
+    }
+
+    /* Very small mobile breakpoint */
+    @media (max-width: 320px) {
+      .content-wrapper {
+        padding: 231px 10px 80px 10px;
+      }
+
+      h1 {
+        font-size: 24px;
+        transform: translateY(-90px);
+        margin-bottom: 30px;
+      }
+
+      .content-wrapper.show h1 {
+        transform: translateY(-90px);
+      }
+
+      .svg-container {
+        gap: 15px;
+        transform: translateY(-95px);
+      }
+
+      .main-icon {
+        height: 60px;
+      }
+
+      .icon-label {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading spinner -->
+  <div class="loader" id="loader"></div>
+
+  <!-- Desktop Navigation positioned at top left -->
+  <nav class="top-nav" id="topNav">
+    <a href="about.html"><img src="/assets/icon1@3x-CSW84ztn.png" alt="About" class="nav-icon"></a>
+    <a href="illustration.html"><img src="/assets/icon2@3x-Crl_x9O7.png" alt="Illustrations" class="nav-icon"></a>
+    <a href="design.html"><img src="/assets/icon3@3x-fQBNmsqB.png" alt="Design" class="nav-icon"></a>
+    <a href="shop.html"><img src="/assets/icon4@3x-CiaI5xx1.png" alt="Shop" class="nav-icon"></a>
+    <a href="mailto:raleighfranceswilliams@gmail.com"><img src="/assets/icon5@3x-CMQgOlfq.png" alt="Email Contact" class="nav-icon"></a>
+  </nav>
+
+  <!-- Mobile Hamburger Menu -->
+  <button class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html">
+      <img src="/assets/icon1@3x-CSW84ztn.png" alt="About" class="nav-icon">
+      About
+    </a>
+    <a href="illustration.html">
+      <img src="/assets/icon2@3x-Crl_x9O7.png" alt="Illustrations" class="nav-icon">
+      Illustrations
+    </a>
+    <a href="design.html">
+      <img src="/assets/icon3@3x-fQBNmsqB.png" alt="Design" class="nav-icon">
+      Design
+    </a>
+    <a href="shop.html">
+      <img src="/assets/icon4@3x-CiaI5xx1.png" alt="Shop" class="nav-icon">
+      Shop
+    </a>
+    <a href="mailto:raleighfranceswilliams@gmail.com">
+      <img src="/assets/icon5@3x-CMQgOlfq.png" alt="Email Contact" class="nav-icon">
+      Contact
+    </a>
+  </div>
+
+  <!-- Top right home link -->
+  <a href="index.html" class="home-link" id="homeLink">RALEIGH WILLIAMS</a>
+
+  <!-- Main content centered like homepage -->
+  <div class="content-wrapper" id="content">
+    <h1>Design</h1>
+    <div class="svg-container">
+      <a href="personal-projects.html" class="icon-wrapper">
+        <img src="/assets/personalprojects-12oQ8sjK.png" alt="Personal Projects" class="main-icon">
+        <span class="icon-label">Personal Projects</span>
+      </a>
+      <a href="the-team.html" class="icon-wrapper">
+        <img src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='UTF-8'?%3e%3csvg%20id='Layer_1'%20data-name='Layer%201'%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%20618.4%20575.63'%3e%3cdefs%3e%3cstyle%3e%20.cls-1%20{%20fill:%20none;%20}%20.cls-2%20{%20fill:%20gray;%20}%20.cls-3%20{%20fill:%20%230808a2;%20}%20.cls-4%20{%20fill:%20%234d4d4d;%20}%20.cls-5%20{%20fill:%20%23fefefe;%20}%20.cls-6%20{%20fill:%20%23cacaca;%20}%20%3c/style%3e%3c/defs%3e%3crect%20class='cls-1'%20x='235.03'%20y='200.73'%20width='190'%20height='166'/%3e%3cg%3e%3cpath%20class='cls-2'%20d='M583.77,39.86v493.06H39.69V39.86h544.08ZM74.16,74.33v63.44h474.63v-63.44H74.16ZM547.79,161.75H75.66v338.7h472.13V161.75Z'/%3e%3cg%3e%3crect%20class='cls-5'%20x='75.66'%20y='161.75'%20width='472.13'%20height='338.7'/%3e%3cg%3e%3cpath%20class='cls-3'%20d='M74.16,74.33h474.63v63.44H74.16v-63.44ZM401.41,83.82v44.5h135.89v-44.5h-135.89Z'/%3e%3cg%3e%3crect%20class='cls-4'%20x='484.34'%20y='83.82'%20width='52.96'%20height='44.5'/%3e%3crect%20class='cls-6'%20x='401.41'%20y='83.82'%20width='29.48'%20height='44.5'/%3e%3crect%20class='cls-6'%20x='454.87'%20y='83.82'%20width='29.48'%20height='44.5'/%3e%3crect%20class='cls-4'%20x='430.88'%20y='83.82'%20width='23.98'%20height='44.5'/%3e%3c/g%3e%3c/g%3e%3c/g%3e%3c/g%3e%3cimage%20width='418'%20height='260'%20transform='translate(138.76%20221.76)%20scale(.83)'%20xlink:href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaMAAAEFCAYAAABO0IgHAAAACXBIWXMAAA1hAAANYQE8JGIuAAAEaUlEQVR4nO3YwU3cUBhG0Z/IS0SgAzogHTDpiBLojKEDSqADIsSebCbrSMOMrmzOkZ7k5Se/xZU9AwAA8N1d1AM24vZw1uTPzLzUIzZgVw+AFXs9HE7kcWY+V3b2Z3gP31F9j46z5vM4Bz8GAGJiBEBOjADIiREAOTECICdGAOTECICcGAGQEyMAcmIEQE6MAMiJEQA5MQIgJ0YA5MQIgJwYAZATIwByYgRATowAyIkRADkxAiAnRgDkxAiAnBgBkBMjAHJiBEBOjADIiREAOTECICdGAOTECICcGAGQEyMAcmIEQE6MAMiJEQA5MQIgJ0YA5MQIgJwYAZBb6gGwcs/1gA24npm7esQR3P3Xvf57ECP4ml09YAN2M/NUjzjCrh6wJX7TAZATIwByYgRATowAyIkRADkxAiAnRgDkxAiAnBgBkBMjAHJiBEBOjADIiREAOTECICdGAOTECICcGAGQEyMAcmIEQE6MAMiJEQA5MQIgJ0YA5MQIgJwYAZATIwByYgRATowAyIkRADkxAiAnRgDkxAiAnBgBkBMjAHJiBEBOjADIiREAOTECICdGAOTECICcGAGQEyMAcmIEQE6MAMiJEQA5MQIgJ0YA5MQIgJwYAZATIwByYgRATowAyIkRADkxAiAnRgDkxAiA3FIPgHO6ubr8rDecwO+39499PQLOyZcRADkxAiAnRgDkxAiAnBgBkBMjAHJiBEBOjADIiREAOTECICdGAOTECICcGAGQEyMAcmIEQE6MAMiJEQA5MQIgJ0YA5MQIgJwYAZATIwByYgRATowAyIkRADkxAiAnRgDkxAiAnBgBkBMjAHJiBEBOjADIiREAOTECICdGAOTECICcGAGQEyMAcmIEQE6MAMiJEQA5MQIgJ0YA5MQIgJwYAZATIwByYgRATowAyIkRADkxAiC31APgnN7ePy7qDcD/+TICICdGAOTECICcGAGQEyMAcmIEQE6MAMiJEQA5MQIgJ0YA5MQIgJwYAZATIwByYgRATowAyIkRADkxAiAnRgDkxAiAnBgBkBMjAHJiBEBOjADIiREAOTECICdGAOTECICcGAGQEyMAcmIEQE6MAMiJEQA5MQIgJ0YA5MQIgJwYAZATIwByYgRATowAyIkRADkxAiAnRgDkxAiAnBgBkBMjAHJiBEBOjADIiREAOTECICdGAOTECICcGAGQEyMAcmIEQE6MAMiJEQA5MQIgJ0YA5MQIgJwYAZATIwByYgRATowAyC0zs69HbMBtPeAIv8bdn8LDzLzUI2Dtlpm5r0eQ+Dnu/hSu6wGwBX7TAZATIwByYgRATowAyIkRADkxAiAnRgDkxAiAnBgBkBMjAHJiBEBOjADIiREAOTECICdGAOTECICcGAGQEyMAcmIEQE6MAMiJEQA5MQIgJ0YA5MQIgJwYAZATIwByYgRATowAyIkRADkxAiAnRgDkxAiAnBgBkBMjAHJiBEBOjADIiREAOTECICdGAOTECAAAAAByfwGjihKCaG7MpgAAAABJRU5ErkJggg=='/%3e%3c/svg%3e" alt="The Team" class="main-icon">
+        <span class="icon-label">The Team</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Logo Strip -->
+  <div class="logo-strip" id="logoStrip">
+    <div class="logo-container">
+      <!-- First set of logos -->
+      <img src="/assets/chivas-CeUeRYn1.png" alt="Chivas logo" class="logo-item">
+      <img src="/assets/coco-BKKDlFzI.png" alt="Vita coco coconut logo" class="logo-item">
+      <img src="/assets/fifa-uLb5Ss-P.png" alt="fifa logo" class="logo-item">
+      <img src="/assets/spotify-CPl1ySpe.svg" alt="Spotify logo" class="logo-item">
+      <img src="/assets/fx-D2-8PLmi.png" alt="FX logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20width='719'%20height='809'%20viewBox='0%200%20719%20809'%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%3e%3ctitle%3egatorade%3c/title%3e%3cdefs%3e%3cpath%20id='a'%20d='M54.9482%2016.0952l-20.3194%207.9954L.287%2076.3777l75.4703-28.886%208.4422-21.3666%209.8472-24.8537z'/%3e%3cpath%20id='c'%20d='M54.9482%2016.0952l-20.3194%207.9954L.287%2076.3777l75.4703-28.886%208.4422-21.3666%209.8472-24.8537z'/%3e%3cpath%20id='e'%20d='M81.3144%2022.4599L68.5067%2038.8514%201.2821%20119.994l35.6085-12.3133%2026.6963-9.193L150.4952.2395z'/%3e%3cpath%20id='g'%20d='M81.3144%2022.4599L68.5067%2038.8514%201.2821%20119.994l35.6085-12.3133%2026.6963-9.193L150.4952.2395z'/%3e%3cpath%20id='i'%20d='M318.2464%2030.3033l-20.568%2020.8169L63.914%20292.4146l-22.4153%2022.139L.6664%20417.5447%20405.7735%200z'/%3e%3cpath%20id='k'%20d='M318.2464%2030.3033l-20.568%2020.8169L63.914%20292.4146l-22.4153%2022.139L.6664%20417.5447%20405.7735%200z'/%3e%3c/defs%3e%3cg%20fill='none'%20fill-rule='evenodd'%3e%3cg%20fill-rule='nonzero'%3e%3cpath%20d='M497.7901%20362.7034L359.0815%20504.9146H515.84v109.2883c-29.5862%2012.5113-48.9797%2017.0472-79.6653%2017.0472-49.8502%200-94.9205-15.7559-130.1343-43.2185%200%200-10.592-7.4733-20.9444-17.8333-10.3524-10.3601-15.7742-18.0315-15.7742-18.0315-27.7021-38.1252-45.9225-92.1705-45.9225-147.3766%200-120.6342%2081.9148-209.3958%20194.5643-209.3958%2028.0783%200%2053.729%203.9954%2078.7609%2013.4234l31.9124%2012.1382-11.2092%2043.7175h63.0649l8.6326-3.7113h110.228V5.5364H578.908v37.7121c-48.1182-18.4798-101.0564-27.656-159.7635-27.656-240.1182%200-413.144%20167.2906-413.144%20401.709%200%20227.6254%20166.1974%20385.8104%20405.141%20385.8104%20112.6848%200%20213.9485-30.741%20301.583-91.0388l-.0445-349.3697H497.7901z'%20stroke='%23231F20'%20stroke-width='11'%20fill='%23FEFEFE'/%3e%3cpath%20fill='%23F8A350'%20d='M392.5898%20266.2776l184.0507-60.9612-66.9559%2080.5252%2072.4683-24.9597-294.8867%20303.957%2083.9309-211.61-47.8772%2018.274z'/%3e%3cpath%20d='M382.879%20341.6974l-77.2223%20194.6948L558.145%20276.1388l-68.6465%2023.6438%2067.2952-80.932-159.9463%2052.978-56.7431%2086.1958%2042.7746-16.327zm-114.0054%20251.587l90.641-228.5222-52.978%2020.2196L388.333%20260.727l208.155-68.9458-66.618%2080.1182%2076.2917-26.2756-337.2882%20347.6606z'%20fill='%23F8A350'/%3e%3c/g%3e%3cg%20transform='translate(286.998%20327.1048)'%3e%3cmask%20id='b'%20fill='%23fff'%3e%3cuse%20xlink:href='%23a'/%3e%3c/mask%3e%3cpath%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23b)'%20d='M94.0468%201.2723L54.9466%2016.0946l-18.6241%2028.304%2047.8756-18.274z'/%3e%3c/g%3e%3cg%20transform='translate(286.998%20327.1048)'%3e%3cmask%20id='d'%20fill='%23fff'%3e%3cuse%20xlink:href='%23c'/%3e%3c/mask%3e%3cpath%20d='M59.2903%2021.5145l-6.1896%209.4065%2026.0253-9.9332%203.2614-8.2288-23.0971%208.7555zM19.5436%2057.8753L50.604%2010.6738l55.1033-20.8875L89.271%2031.2619%2019.5436%2057.8753z'%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23d)'/%3e%3c/g%3e%3cg%20transform='translate(472.7946%20178.1605)'%3e%3cmask%20id='f'%20fill='%23fff'%3e%3cuse%20xlink:href='%23e'/%3e%3c/mask%3e%3cpath%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23f)'%20d='M1.2821%20119.9946l35.607-12.3148%2066.9573-80.5236-35.3397%2011.696z'/%3e%3c/g%3e%3cg%20transform='translate(472.7946%20178.1605)'%3e%3cmask%20id='h'%20fill='%23fff'%3e%3cuse%20xlink:href='%23g'/%3e%3c/mask%3e%3cpath%20d='M72.3848%2044.529l-50.9574%2061.5079%2011.5609-3.9985L84.004%2040.6825%2072.3848%2044.529zm-91.2476%2089.4234L64.6289%2033.1739l59.0588-19.5455-82.896%2099.6944-59.6545%2020.6296z'%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23h)'/%3e%3c/g%3e%3cg%3e%3cg%20transform='translate(242.4683%20224.2257)'%3e%3cmask%20id='j'%20fill='%23fff'%3e%3cuse%20xlink:href='%23i'/%3e%3c/mask%3e%3cpath%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23j)'%20d='M63.8675%20292.4499L297.6778%2051.1202l42.007-14.4645L44.798%20340.6127z'/%3e%3c/g%3e%3cg%20transform='translate(242.4683%20224.2257)'%3e%3cmask%20id='l'%20fill='%23fff'%3e%3cuse%20xlink:href='%23k'/%3e%3c/mask%3e%3cpath%20d='M69.5275%20296.1043l-6.3739%2016.0982L315.6788%2051.9108l-14.3555%204.9428L69.5275%20296.1043zm-43.0863%2072.9182l31.7666-80.2273L294.0312%2045.3864l69.6599-23.9846-337.25%20347.6207z'%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23l)'/%3e%3c/g%3e%3c/g%3e%3cpath%20d='M323.3202%20371.5034l47.8772-18.274-83.931%20211.61%20294.8868-303.9571-72.4683%2024.9582%2066.9559-80.5236L392.59%20266.278l-69.2699%20105.2253zm-80.1858%20270.2664c13.2115-33.6245%20103.498-261.018%20103.498-261.018l-59.4841%2022.7639%2097.3957-148.1996%20247.0434-82.0054-66.3002%2079.9094%2082.9543-28.995-405.107%20417.5447z'%20fill='%23231F20'%20fill-rule='nonzero'/%3e%3c/g%3e%3c/svg%3e" alt="Gatorade logo" class="logo-item">
+      <img src="/assets/nbc-PaHhIHhQ.png" alt="NBC logo" class="logo-item">
+      <img src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='UTF-8'%20standalone='no'?%3e%3csvg%20xmlns:dc='http://purl.org/dc/elements/1.1/'%20xmlns:cc='http://creativecommons.org/ns%23'%20xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns%23'%20xmlns:svg='http://www.w3.org/2000/svg'%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20267.504%2065.326'%20version='1.1'%20id='svg20'%3e%3cmetadata%20id='metadata26'%3e%3crdf:RDF%3e%3ccc:Work%20rdf:about=''%3e%3cdc:format%3eimage/svg+xml%3c/dc:format%3e%3cdc:type%20rdf:resource='http://purl.org/dc/dcmitype/StillImage'%20/%3e%3cdc:title%3e%3c/dc:title%3e%3c/cc:Work%3e%3c/rdf:RDF%3e%3c/metadata%3e%3cdefs%20id='defs24'%20/%3e%3cpath%20id='path18'%20style='fill:%230a66c2;fill-opacity:1'%20d='m%20263.043,56.411%20a%204.418,4.418%200%201%200%200.085,0%20h%20-0.085%20m%200,8.33%20a%203.874,3.874%200%201%201%203.809,-3.938%20v%200.065%20a%203.791,3.791%200%200%201%20-3.708,3.871%20h%20-0.1%20m%20-16.96,-9.535%20h%20-9.6%20V%2040.17%20c%200,-3.585%20-0.064,-8.2%20-4.993,-8.2%20-5,0%20-5.765,3.906%20-5.765,7.939%20v%2015.294%20h%20-9.6%20V%2024.287%20h%209.216%20v%204.225%20h%200.129%20a%2010.1,10.1%200%200%201%209.093,-4.994%20c%209.73,0%2011.524,6.4%2011.524,14.726%20z%20m%20-40.79,-35.143%20a%205.571,5.571%200%201%201%205.57,-5.572%205.571,5.571%200%200%201%20-5.57,5.572%20m%204.8,35.143%20h%20-9.61%20V%2024.287%20h%209.61%20z%20m%2040.776,-55.2%20h%20-55.21%20a%204.728,4.728%200%200%200%20-4.781,4.67%20v%2055.439%20a%204.731,4.731%200%200%200%204.781,4.675%20h%2055.21%20a%204.741,4.741%200%200%200%204.8,-4.675%20V%204.67%20A%204.738,4.738%200%200%200%20250.87,0%20m%20-86.12,31.749%20c%20-4.8,0%20-7.68,3.205%20-7.68,7.875%200,4.67%202.879,7.878%207.68,7.878%204.801,0%207.687,-3.2%207.687,-7.878%200,-4.678%20-2.881,-7.875%20-7.687,-7.875%20m%2016.525,23.437%20h%20-8.838%20v%20-4.1%20h%20-0.131%20a%2012.071,12.071%200%200%201%20-9.544,4.868%20c%20-9.224,0%20-15.3,-6.657%20-15.3,-16.071%200,-8.646%205.377,-16.585%2014.216,-16.585%203.973,0%207.684,1.087%209.861,4.1%20h%200.126%20V%209.577%20h%209.609%20z%20M%20135.136,36.138%20a%205.756,5.756%200%200%200%20-5.894,-5.89%206.406,6.406%200%200%200%20-6.784,5.89%20z%20m%208.132,13.7%20a%2016.909,16.909%200%200%201%20-13.128,6.151%20c%20-9.6,0%20-17.286,-6.408%20-17.286,-16.331%200,-9.923%207.685,-16.328%2017.286,-16.328%208.973,0%2014.6,6.4%2014.6,16.328%20v%203.01%20h%20-22.282%20a%207.171,7.171%200%200%200%207.235,6.019%208.193,8.193%200%200%200%206.851,-3.778%20z%20M%2047.834,24.279%20h%209.219%20v%204.225%20h%200.131%20a%2010.085,10.085%200%200%201%209.09,-4.994%20c%209.735,0%2011.527,6.405%2011.527,14.726%20V%2055.19%20h%20-9.6%20V%2040.159%20c%200,-3.588%20-0.066,-8.2%20-5,-8.2%20-4.99,0%20-5.76,3.907%20-5.76,7.939%20v%2015.288%20h%20-9.6%20z%20M%2082.669,9.58%20h%209.6%20v%2027.265%20l%2010.88,-12.583%20h%2011.77%20l%20-12.6,14.313%2012.335,16.63%20H%20102.588%20L%2092.397,39.923%20h%20-0.126%20v%2015.28%20h%20-9.6%20z%20M%2032.911,24.276%20h%209.6%20v%2030.916%20h%20-9.6%20z%20m%204.8,-15.37%20a%205.569,5.569%200%201%201%20-5.57,5.569%205.569,5.569%200%200%201%205.57,-5.569%20M%200,9.587%20h%209.993%20v%2036.4%20h%2018.5%20v%209.222%20H%200%20Z%20m%20263.744,51.522%20a%201.2,1.2%200%200%200%201.21,-1.269%20c%200,-0.9%20-0.543,-1.33%20-1.657,-1.33%20h%20-1.8%20v%204.712%20h%200.677%20v%20-2.054%20h%200.832%20l%200.019,0.025%201.291,2.029%20h%200.724%20l%20-1.389,-2.1%20z%20m%20-0.783,-0.472%20h%20-0.785%20v%20-1.593%20h%200.995%20c%200.514,0%201.1,0.084%201.1,0.757%200,0.774%20-0.593,0.836%20-1.314,0.836'%20/%3e%3c/svg%3e" alt="LinkedIn logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20height='30'%20viewBox='0%200%2051%2030'%20width='51'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20fill='none'%20fill-rule='evenodd'%3e%3cpath%20d='m20.09%2029.196h-3.35v-28.466h5.184l3.468%2023.482c-.518-5.581-1.196-14.592-1.196-19.336v-4.146h3.349v28.466h-4.745l-3.19-22.806c.28%205.103.479%2011.203.479%2014.632v8.173m9.37.001v-28.466h4.744c3.15%200%205.103%201.714%205.103%205.701v4.186c0%202.592-.798%203.907-1.914%204.585%201.116.718%201.914%201.993%201.914%204.186v4.146c0%203.907-2.073%205.662-5.103%205.662zm3.827-24.878v9.409h.478c1.356%200%201.715-.518%201.715-2.073v-5.422c0-1.316-.399-1.914-1.555-1.914zm0%2012.519v8.77h.638c1.196%200%201.555-.677%201.555-2.033v-4.824c0-1.395-.44-1.913-1.715-1.913zm13.192%207.016h-2.392l-.32%205.343h-3.866l2.79-28.466h5.422l2.712%2028.466h-4.027l-.32-5.343zm-2.233-3.229h2.034l-.32-5.223c-.119-2.073-.438-8.651-.677-12.2h-.16l-.558%2012.2zm-34.14-20.624h-7.007a3.1%203.1%200%200%200%20-3.098%203.098v23.728a3.103%203.103%200%200%200%203.098%203.102h7.002a3.109%203.109%200%200%200%203.105-3.102v-23.728a3.103%203.103%200%200%200%20-3.1-3.098'%20fill='%23fffffe'/%3e%3cpath%20d='m8.367%205.486.007.102c.214.124.322.226.538.364.571.36%201.275%201%201.186%203.203.16.48.231%201.424.38%201.727.297.59.496.974.583%201.531%200%200%20.085.867.197.93.591.134.42.192.507.293.092.119.433.113.433.431.118.158.206.323.272.494v-11.463a2.37%202.37%200%200%200%20-2.365-2.368h-2.264c.364.13.57.282.689.524.292.025.64.68.098%201.649.24.16.053.398-.119.675-.05.089-.105.247-.266.236-.205.433-.454.852-.641.878-.057.07-.098.256-.013.344.276.123.612.293.778.45m4.103%2010.628a2.11%202.11%200%200%201%20-1.965%201.33%202.11%202.11%200%200%201%20-2.111-2.11c0-.995.684-1.83%201.613-2.053-.243-.61-.757-1.597-.91-1.92-.144-.322-.492-2.33-.567-2.727-.017-.087-.911.519-.913.556-.052.05-.67%201.666-.696%201.753-.013.055-.014.27-.014.27s.304.038.479.569c.173.53.7%202.463.7%202.463s-.142.148-.148.14c.667%202.232.434%203.193.733%203.848.376.922.478.801.8%201.577.232.565.49%202.788.576%202.886.36.457.554.813.554%201.07%200%20.26-.305%201.025-.194%201.471.068.263.103.85.225.962%200%200%20.112.221.057.32-.016.033-.048.084-.033.125.198.7.84%201.896-.199%202.522h.022a2.353%202.353%200%200%200%201.991-2.34z'%20fill='%23b52532'/%3e%3cpath%20d='m9.804%2026.371c-.38-.34-.126-.483-.142-.617-.25-1.037-1.074-1.664-.648-2.006-.105-.342-.319-.772-.311-.771-1.283-.737-2.376-1.934-2.561-2.11-.225-.244-.609-.49-.68-.688-.309-.283-1.821-2.428-2.173-3.218l-.614-.087c-.28-1.14-1.212-2.097-1.235-3.24-.008-.433.196-1.359.272-1.543.075-.188.432-.495.432-.495v-.306c-1.339.038-.954-.099-1.184-.62-.162-.36-.046-.44.012-.69.18-.737.777-1.875%201.023-2.392.076-.261.334-.89.334-.89.998-2.032%201.371-1.883%202.556-1.998l.058-.084c1.188-.052.993-.141%201.16-1.285-.172.074-.224-.359-.224-.359-.094-.65.18-.527.31-.54.029-1.07.138-1.408.91-1.703h-4a2.369%202.369%200%200%200%20-2.369%202.371v23.727c0%201.309%201.06%202.37%202.37%202.37h7.005c-.802-.434-.328-1.259-.301-2.825'%20fill='%23253b73'/%3e%3c/g%3e%3c/svg%3e" alt="NBA logo" class="logo-item">
+      <img src="/assets/meta-DqCx8mxu.svg" alt="Meta logo" class="logo-item">
+      <img src="/assets/pinterest-CZ4wAEy7.png" alt="Pinterest logo" class="logo-item">
+      <img src="/assets/tacobell-BPo0o0Yx.png" alt="Taco bell logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20viewBox='0%200%20296.96%2080.12982445231711'%20xmlns='http://www.w3.org/2000/svg'%20width='2500'%20height='675'%3e%3cpath%20d='M56.17%2013.47c-2.73-2.66-4.55-6.22-5.23-10.13-.09-.52-.16-1.05-.21-1.57V0h-13.8v54.77c-.02%206.38-5.21%2011.55-11.6%2011.55-1.88%200-3.65-.45-5.22-1.24a11.585%2011.585%200%200%201-6.38-10.36c0-6.4%205.19-11.6%2011.6-11.6%201.23%200%202.41.19%203.52.54V29.64c-1.15-.16-2.32-.24-3.48-.24C11.35%2029.43%200%2040.78%200%2054.77c0%208.78%204.46%2016.51%2011.24%2021.06a25.22%2025.22%200%200%200%2014.12%204.29c14.01%200%2025.36-11.35%2025.36-25.35V26.78a32.785%2032.785%200%200%200%2019.12%206.12V19.19c-2.11%200-4.2-.34-6.18-1.01-1.39-.47-4.02-1.31-7.5-4.71z'/%3e%3cg%20fill-rule='evenodd'%3e%3cpath%20d='M88.2%2023.03v9.64h11.29v36.72h11.29V32.93h9.19l3.15-9.9zm92.43%200v9.64h11.29v36.72h11.29V32.93h9.19l3.15-9.9zm-55.4%205.47c0-3.02%202.46-5.47%205.51-5.47s5.52%202.45%205.52%205.47-2.47%205.47-5.52%205.47-5.51-2.45-5.51-5.47zm0%209.38h11.02v31.51h-11.02zm15.75-14.85v46.36h11.03V57.41l3.41-3.13%2010.76%2015.37H178l-15.49-22.4%2013.92-13.55h-13.39l-11.03%2010.94V23.02h-11.03zm118.95%200v46.36h11.03V57.41l3.41-3.13%2010.77%2015.37h11.82l-15.49-22.4%2013.92-13.55H282l-11.03%2010.94V23.02h-11.03zM234.19%2069.65c10.59%200%2019.17-8.51%2019.17-19.01s-8.58-19.01-19.17-19.01h-.26c-10.59%200-19.17%208.51-19.17%2019.01s8.58%2019.01%2019.17%2019.01zm-9.45-19.01c0-5.11%204.18-9.24%209.32-9.24s9.32%204.14%209.32%209.24-4.18%209.25-9.32%209.25c-5.15%200-9.32-4.14-9.32-9.25z'/%3e%3c/g%3e%3c/svg%3e" alt="TikTok logo" class="logo-item">
+      <img src="/assets/tissot-RYwnEq3q.png" alt="Tissot logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20version='1.1'%20id='USBNavigation__Logo'%20xmlns:x='ns_extend;'%20xmlns:i='ns_ai;'%20xmlns:graph='ns_graphs;'%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20x='0px'%20y='0px'%20viewBox='0%200%20400.4%20100'%20style='enable-background:new%200%200%20400.4%20100;'%20xml:space='preserve'%3e%3cstyle%20type='text/css'%3e%20.st0{fill:%23D62A43;}%20.st1{fill:%23FFFFFF;}%20.st2{fill:%231B3281;}%20%3c/style%3e%3cmetadata%3e%3csfw%20xmlns='ns_sfw;'%3e%3cslices%3e%3c/slices%3e%3csliceSourceBounds%20bottomLeftOrigin='true'%20height='100'%20width='400.4'%20x='-174.5'%20y='1.9'%3e%3c/sliceSourceBounds%3e%3c/sfw%3e%3c/metadata%3e%3cg%3e%3cpath%20class='st0'%20d='M0,0v77.7L65.9,100l65.7-22.3V0H0z'%3e%3c/path%3e%3cpath%20class='st1'%20d='M65.7,75.2H45.6v-7h-0.2c-3.9,5.6-9.5,8.3-17.8,8.3C17.8,76.5,9,70.6,9,58V20.5h20.8v28.7%20c0,6.3,0.7,10.8,6.8,10.8c3.6,0,8.3-1.8,8.3-10.6V20.5h20.8V75.2z%20M104.7,36.4c-0.2-1.8-1.1-3.2-2.5-4.1c-1.3-1.1-2.9-1.6-4.7-1.6%20c-2.9,0-6.3,0.7-6.3,4.1c0,1.6,1.3,2.3,2.5,2.9c3.4,1.4,11.3,2,18.3,4.1c7,2.2,13.1,6.3,13.1,15.3c0,15.3-14.5,19.2-27.8,19.2%20c-12.9,0-26.9-5.2-27.3-19.2h19.9c0.2,2,0.9,3.4,2.5,4.8c1.1,0.9,3.1,1.6,5.6,1.6c2.7,0,7-1.1,7-4.1c0-3.2-1.8-4.1-11.5-5.7%20C77.6,51,71.3,46,71.3,36.4C71.3,22.6,86.2,19,97.1,19c11.8,0,26,3.2,26.6,17.2h-19V36.4z'%3e%3c/path%3e%3cpath%20class='st2'%20d='M139.1,0H160v26.6h0.2c3.2-4.7,8.8-7.4,14.9-7.4c18.3,0,23.3,15.6,23.3,28.4c0,13.6-7.5,28.9-23,28.9%20c-10.2,0-13.5-3.9-16-7.4h-0.2V75h-20.1V0z%20M168.4,34.3c-7.5,0-9.2,7-9.2,13.5s1.6,13.6,9.2,13.6s9.2-7,9.2-13.6%20C177.6,41.5,175.8,34.3,168.4,34.3z%20M256.6,63c0,4.1,0.2,8.8,2.5,12.2h-21.4c-0.5-1.4-0.9-3.8-0.7-5.2h-0.2%20c-4.5,5-10.8,6.5-17.6,6.5c-10.6,0-19.2-5-19.2-16.5c0-17.2,20.3-16.7,30.9-18.7c2.9-0.5,5.7-1.4,5.7-4.8c0-3.8-3.4-5-6.8-5%20c-6.5,0-7.7,3.2-7.7,5.6h-19.4c0.7-15.4,15.3-18,28.2-18c26.2,0,25.9,10.8,25.9,21.4V63L256.6,63z%20M236.6,50.6%20c-2.5,1.3-5.4,2-8.3,2.7c-4.7,1.1-7,2.2-7,5.9c0,2.5,2.7,5,6.5,5c4.7,0,8.4-2.9,8.8-8.6L236.6,50.6L236.6,50.6z%20M264.1,20.5h20.1v7%20h0.2c3.9-5.6,9.5-8.3,17.8-8.3c9.9,0,18.9,5.9,18.9,18.5v37.5h-21V46.5c0-6.3-0.7-10.8-6.8-10.8c-3.6,0-8.3,1.8-8.3,10.6v28.9%20h-20.8V20.5z%20M328.4,0h20.8v36.3l13.3-15.8H386l-19.6,20.6L389,75.2h-25.1l-11.1-19.7l-3.8,3.9v15.8h-20.8V0H328.4z%20M398.4,67.7%20c0.7,0.7,1.3,1.8,1.3,2.9s-0.4,2.2-1.3,2.9c-0.7,0.7-1.8,1.3-2.9,1.3s-2.2-0.4-2.9-1.3c-0.7-0.7-1.3-1.8-1.3-2.9s0.4-2.2,1.3-2.9%20c0.7-0.7,1.8-1.3,2.9-1.3C396.6,66.6,397.7,67,398.4,67.7z%20M398.9,67.3c-0.9-0.9-2-1.4-3.4-1.4c-1.3,0-2.3,0.5-3.4,1.4%20c-0.9,0.9-1.4,2-1.4,3.4c0,1.3,0.5,2.5,1.4,3.4c0.9,0.9,2,1.4,3.4,1.4c1.3,0,2.3-0.5,3.4-1.4c0.9-0.9,1.4-2,1.4-3.4%20C400.2,69.3,399.8,68.2,398.9,67.3z%20M396.2,70.4c-0.2,0-0.5,0.2-0.9,0.2h-0.9v-1.8h0.7c0.5,0,0.9,0,1.1,0.2%20c0.2,0.2,0.4,0.4,0.4,0.7C396.8,70,396.6,70.2,396.2,70.4z%20M393.5,73.2h0.9v-2h0.7c0.5,0,0.9,0,1.1,0.2c0.4,0.2,0.5,0.5,0.5,1.3%20v0.5h0.9v-1.1c0-0.2-0.2-0.5-0.4-0.7c-0.2-0.4-0.5-0.4-0.9-0.5c0.4,0,0.5-0.2,0.7-0.2c0.4-0.2,0.5-0.5,0.5-1.1%20c0-0.7-0.2-1.1-0.7-1.3c-0.4-0.2-0.7-0.2-1.4-0.2h-1.8v5H393.5z'%3e%3c/path%3e%3c/g%3e%3c/svg%3e" alt="US Bank logo" class="logo-item">
+      <img src="/assets/ww-fBxO9yQV.png" alt="WW logo" class="logo-item">
+      <!-- Second duplicate set for seamless loop -->
+      <img src="/assets/chivas-CeUeRYn1.png" alt="Chivas logo" class="logo-item">
+      <img src="/assets/coco-BKKDlFzI.png" alt="Vita coco coconut logo" class="logo-item">
+      <img src="/assets/fifa-uLb5Ss-P.png" alt="fifa logo" class="logo-item">
+      <img src="/assets/spotify-CPl1ySpe.svg" alt="Spotify logo" class="logo-item">
+      <img src="/assets/fx-D2-8PLmi.png" alt="FX logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20width='719'%20height='809'%20viewBox='0%200%20719%20809'%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%3e%3ctitle%3egatorade%3c/title%3e%3cdefs%3e%3cpath%20id='a'%20d='M54.9482%2016.0952l-20.3194%207.9954L.287%2076.3777l75.4703-28.886%208.4422-21.3666%209.8472-24.8537z'/%3e%3cpath%20id='c'%20d='M54.9482%2016.0952l-20.3194%207.9954L.287%2076.3777l75.4703-28.886%208.4422-21.3666%209.8472-24.8537z'/%3e%3cpath%20id='e'%20d='M81.3144%2022.4599L68.5067%2038.8514%201.2821%20119.994l35.6085-12.3133%2026.6963-9.193L150.4952.2395z'/%3e%3cpath%20id='g'%20d='M81.3144%2022.4599L68.5067%2038.8514%201.2821%20119.994l35.6085-12.3133%2026.6963-9.193L150.4952.2395z'/%3e%3cpath%20id='i'%20d='M318.2464%2030.3033l-20.568%2020.8169L63.914%20292.4146l-22.4153%2022.139L.6664%20417.5447%20405.7735%200z'/%3e%3cpath%20id='k'%20d='M318.2464%2030.3033l-20.568%2020.8169L63.914%20292.4146l-22.4153%2022.139L.6664%20417.5447%20405.7735%200z'/%3e%3c/defs%3e%3cg%20fill='none'%20fill-rule='evenodd'%3e%3cg%20fill-rule='nonzero'%3e%3cpath%20d='M497.7901%20362.7034L359.0815%20504.9146H515.84v109.2883c-29.5862%2012.5113-48.9797%2017.0472-79.6653%2017.0472-49.8502%200-94.9205-15.7559-130.1343-43.2185%200%200-10.592-7.4733-20.9444-17.8333-10.3524-10.3601-15.7742-18.0315-15.7742-18.0315-27.7021-38.1252-45.9225-92.1705-45.9225-147.3766%200-120.6342%2081.9148-209.3958%20194.5643-209.3958%2028.0783%200%2053.729%203.9954%2078.7609%2013.4234l31.9124%2012.1382-11.2092%2043.7175h63.0649l8.6326-3.7113h110.228V5.5364H578.908v37.7121c-48.1182-18.4798-101.0564-27.656-159.7635-27.656-240.1182%200-413.144%20167.2906-413.144%20401.709%200%20227.6254%20166.1974%20385.8104%20405.141%20385.8104%20112.6848%200%20213.9485-30.741%20301.583-91.0388l-.0445-349.3697H497.7901z'%20stroke='%23231F20'%20stroke-width='11'%20fill='%23FEFEFE'/%3e%3cpath%20fill='%23F8A350'%20d='M392.5898%20266.2776l184.0507-60.9612-66.9559%2080.5252%2072.4683-24.9597-294.8867%20303.957%2083.9309-211.61-47.8772%2018.274z'/%3e%3cpath%20d='M382.879%20341.6974l-77.2223%20194.6948L558.145%20276.1388l-68.6465%2023.6438%2067.2952-80.932-159.9463%2052.978-56.7431%2086.1958%2042.7746-16.327zm-114.0054%20251.587l90.641-228.5222-52.978%2020.2196L388.333%20260.727l208.155-68.9458-66.618%2080.1182%2076.2917-26.2756-337.2882%20347.6606z'%20fill='%23F8A350'/%3e%3c/g%3e%3cg%20transform='translate(286.998%20327.1048)'%3e%3cmask%20id='b'%20fill='%23fff'%3e%3cuse%20xlink:href='%23a'/%3e%3c/mask%3e%3cpath%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23b)'%20d='M94.0468%201.2723L54.9466%2016.0946l-18.6241%2028.304%2047.8756-18.274z'/%3e%3c/g%3e%3cg%20transform='translate(286.998%20327.1048)'%3e%3cmask%20id='d'%20fill='%23fff'%3e%3cuse%20xlink:href='%23c'/%3e%3c/mask%3e%3cpath%20d='M59.2903%2021.5145l-6.1896%209.4065%2026.0253-9.9332%203.2614-8.2288-23.0971%208.7555zM19.5436%2057.8753L50.604%2010.6738l55.1033-20.8875L89.271%2031.2619%2019.5436%2057.8753z'%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23d)'/%3e%3c/g%3e%3cg%20transform='translate(472.7946%20178.1605)'%3e%3cmask%20id='f'%20fill='%23fff'%3e%3cuse%20xlink:href='%23e'/%3e%3c/mask%3e%3cpath%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23f)'%20d='M1.2821%20119.9946l35.607-12.3148%2066.9573-80.5236-35.3397%2011.696z'/%3e%3c/g%3e%3cg%20transform='translate(472.7946%20178.1605)'%3e%3cmask%20id='h'%20fill='%23fff'%3e%3cuse%20xlink:href='%23g'/%3e%3c/mask%3e%3cpath%20d='M72.3848%2044.529l-50.9574%2061.5079%2011.5609-3.9985L84.004%2040.6825%2072.3848%2044.529zm-91.2476%2089.4234L64.6289%2033.1739l59.0588-19.5455-82.896%2099.6944-59.6545%2020.6296z'%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23h)'/%3e%3c/g%3e%3cg%3e%3cg%20transform='translate(242.4683%20224.2257)'%3e%3cmask%20id='j'%20fill='%23fff'%3e%3cuse%20xlink:href='%23i'/%3e%3c/mask%3e%3cpath%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23j)'%20d='M63.8675%20292.4499L297.6778%2051.1202l42.007-14.4645L44.798%20340.6127z'/%3e%3c/g%3e%3cg%20transform='translate(242.4683%20224.2257)'%3e%3cmask%20id='l'%20fill='%23fff'%3e%3cuse%20xlink:href='%23k'/%3e%3c/mask%3e%3cpath%20d='M69.5275%20296.1043l-6.3739%2016.0982L315.6788%2051.9108l-14.3555%204.9428L69.5275%20296.1043zm-43.0863%2072.9182l31.7666-80.2273L294.0312%2045.3864l69.6599-23.9846-337.25%20347.6207z'%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23l)'/%3e%3c/g%3e%3c/g%3e%3cpath%20d='M323.3202%20371.5034l47.8772-18.274-83.931%20211.61%20294.8868-303.9571-72.4683%2024.9582%2066.9559-80.5236L392.59%20266.278l-69.2699%20105.2253zm-80.1858%20270.2664c13.2115-33.6245%20103.498-261.018%20103.498-261.018l-59.4841%2022.7639%2097.3957-148.1996%20247.0434-82.0054-66.3002%2079.9094%2082.9543-28.995-405.107%20417.5447z'%20fill='%23231F20'%20fill-rule='nonzero'/%3e%3c/g%3e%3c/svg%3e" alt="Gatorade logo" class="logo-item">
+      <img src="/assets/nbc-PaHhIHhQ.png" alt="NBC logo" class="logo-item">
+      <img src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='UTF-8'%20standalone='no'?%3e%3csvg%20xmlns:dc='http://purl.org/dc/elements/1.1/'%20xmlns:cc='http://creativecommons.org/ns%23'%20xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns%23'%20xmlns:svg='http://www.w3.org/2000/svg'%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20267.504%2065.326'%20version='1.1'%20id='svg20'%3e%3cmetadata%20id='metadata26'%3e%3crdf:RDF%3e%3ccc:Work%20rdf:about=''%3e%3cdc:format%3eimage/svg+xml%3c/dc:format%3e%3cdc:type%20rdf:resource='http://purl.org/dc/dcmitype/StillImage'%20/%3e%3cdc:title%3e%3c/dc:title%3e%3c/cc:Work%3e%3c/rdf:RDF%3e%3c/metadata%3e%3cdefs%20id='defs24'%20/%3e%3cpath%20id='path18'%20style='fill:%230a66c2;fill-opacity:1'%20d='m%20263.043,56.411%20a%204.418,4.418%200%201%200%200.085,0%20h%20-0.085%20m%200,8.33%20a%203.874,3.874%200%201%201%203.809,-3.938%20v%200.065%20a%203.791,3.791%200%200%201%20-3.708,3.871%20h%20-0.1%20m%20-16.96,-9.535%20h%20-9.6%20V%2040.17%20c%200,-3.585%20-0.064,-8.2%20-4.993,-8.2%20-5,0%20-5.765,3.906%20-5.765,7.939%20v%2015.294%20h%20-9.6%20V%2024.287%20h%209.216%20v%204.225%20h%200.129%20a%2010.1,10.1%200%200%201%209.093,-4.994%20c%209.73,0%2011.524,6.4%2011.524,14.726%20z%20m%20-40.79,-35.143%20a%205.571,5.571%200%201%201%205.57,-5.572%205.571,5.571%200%200%201%20-5.57,5.572%20m%204.8,35.143%20h%20-9.61%20V%2024.287%20h%209.61%20z%20m%2040.776,-55.2%20h%20-55.21%20a%204.728,4.728%200%200%200%20-4.781,4.67%20v%2055.439%20a%204.731,4.731%200%200%200%204.781,4.675%20h%2055.21%20a%204.741,4.741%200%200%200%204.8,-4.675%20V%204.67%20A%204.738,4.738%200%200%200%20250.87,0%20m%20-86.12,31.749%20c%20-4.8,0%20-7.68,3.205%20-7.68,7.875%200,4.67%202.879,7.878%207.68,7.878%204.801,0%207.687,-3.2%207.687,-7.878%200,-4.678%20-2.881,-7.875%20-7.687,-7.875%20m%2016.525,23.437%20h%20-8.838%20v%20-4.1%20h%20-0.131%20a%2012.071,12.071%200%200%201%20-9.544,4.868%20c%20-9.224,0%20-15.3,-6.657%20-15.3,-16.071%200,-8.646%205.377,-16.585%2014.216,-16.585%203.973,0%207.684,1.087%209.861,4.1%20h%200.126%20V%209.577%20h%209.609%20z%20M%20135.136,36.138%20a%205.756,5.756%200%200%200%20-5.894,-5.89%206.406,6.406%200%200%200%20-6.784,5.89%20z%20m%208.132,13.7%20a%2016.909,16.909%200%200%201%20-13.128,6.151%20c%20-9.6,0%20-17.286,-6.408%20-17.286,-16.331%200,-9.923%207.685,-16.328%2017.286,-16.328%208.973,0%2014.6,6.4%2014.6,16.328%20v%203.01%20h%20-22.282%20a%207.171,7.171%200%200%200%207.235,6.019%208.193,8.193%200%200%200%206.851,-3.778%20z%20M%2047.834,24.279%20h%209.219%20v%204.225%20h%200.131%20a%2010.085,10.085%200%200%201%209.09,-4.994%20c%209.735,0%2011.527,6.405%2011.527,14.726%20V%2055.19%20h%20-9.6%20V%2040.159%20c%200,-3.588%20-0.066,-8.2%20-5,-8.2%20-4.99,0%20-5.76,3.907%20-5.76,7.939%20v%2015.288%20h%20-9.6%20z%20M%2082.669,9.58%20h%209.6%20v%2027.265%20l%2010.88,-12.583%20h%2011.77%20l%20-12.6,14.313%2012.335,16.63%20H%20102.588%20L%2092.397,39.923%20h%20-0.126%20v%2015.28%20h%20-9.6%20z%20M%2032.911,24.276%20h%209.6%20v%2030.916%20h%20-9.6%20z%20m%204.8,-15.37%20a%205.569,5.569%200%201%201%20-5.57,5.569%205.569,5.569%200%200%201%205.57,-5.569%20M%200,9.587%20h%209.993%20v%2036.4%20h%2018.5%20v%209.222%20H%200%20Z%20m%20263.744,51.522%20a%201.2,1.2%200%200%200%201.21,-1.269%20c%200,-0.9%20-0.543,-1.33%20-1.657,-1.33%20h%20-1.8%20v%204.712%20h%200.677%20v%20-2.054%20h%200.832%20l%200.019,0.025%201.291,2.029%20h%200.724%20l%20-1.389,-2.1%20z%20m%20-0.783,-0.472%20h%20-0.785%20v%20-1.593%20h%200.995%20c%200.514,0%201.1,0.084%201.1,0.757%200,0.774%20-0.593,0.836%20-1.314,0.836'%20/%3e%3c/svg%3e" alt="LinkedIn logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20height='30'%20viewBox='0%200%2051%2030'%20width='51'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20fill='none'%20fill-rule='evenodd'%3e%3cpath%20d='m20.09%2029.196h-3.35v-28.466h5.184l3.468%2023.482c-.518-5.581-1.196-14.592-1.196-19.336v-4.146h3.349v28.466h-4.745l-3.19-22.806c.28%205.103.479%2011.203.479%2014.632v8.173m9.37.001v-28.466h4.744c3.15%200%205.103%201.714%205.103%205.701v4.186c0%202.592-.798%203.907-1.914%204.585%201.116.718%201.914%201.993%201.914%204.186v4.146c0%203.907-2.073%205.662-5.103%205.662zm3.827-24.878v9.409h.478c1.356%200%201.715-.518%201.715-2.073v-5.422c0-1.316-.399-1.914-1.555-1.914zm0%2012.519v8.77h.638c1.196%200%201.555-.677%201.555-2.033v-4.824c0-1.395-.44-1.913-1.715-1.913zm13.192%207.016h-2.392l-.32%205.343h-3.866l2.79-28.466h5.422l2.712%2028.466h-4.027l-.32-5.343zm-2.233-3.229h2.034l-.32-5.223c-.119-2.073-.438-8.651-.677-12.2h-.16l-.558%2012.2zm-34.14-20.624h-7.007a3.1%203.1%200%200%200%20-3.098%203.098v23.728a3.103%203.103%200%200%200%203.098%203.102h7.002a3.109%203.109%200%200%200%203.105-3.102v-23.728a3.103%203.103%200%200%200%20-3.1-3.098'%20fill='%23fffffe'/%3e%3cpath%20d='m8.367%205.486.007.102c.214.124.322.226.538.364.571.36%201.275%201%201.186%203.203.16.48.231%201.424.38%201.727.297.59.496.974.583%201.531%200%200%20.085.867.197.93.591.134.42.192.507.293.092.119.433.113.433.431.118.158.206.323.272.494v-11.463a2.37%202.37%200%200%200%20-2.365-2.368h-2.264c.364.13.57.282.689.524.292.025.64.68.098%201.649.24.16.053.398-.119.675-.05.089-.105.247-.266.236-.205.433-.454.852-.641.878-.057.07-.098.256-.013.344.276.123.612.293.778.45m4.103%2010.628a2.11%202.11%200%200%201%20-1.965%201.33%202.11%202.11%200%200%201%20-2.111-2.11c0-.995.684-1.83%201.613-2.053-.243-.61-.757-1.597-.91-1.92-.144-.322-.492-2.33-.567-2.727-.017-.087-.911.519-.913.556-.052.05-.67%201.666-.696%201.753-.013.055-.014.27-.014.27s.304.038.479.569c.173.53.7%202.463.7%202.463s-.142.148-.148.14c.667%202.232.434%203.193.733%203.848.376.922.478.801.8%201.577.232.565.49%202.788.576%202.886.36.457.554.813.554%201.07%200%20.26-.305%201.025-.194%201.471.068.263.103.85.225.962%200%200%20.112.221.057.32-.016.033-.048.084-.033.125.198.7.84%201.896-.199%202.522h.022a2.353%202.353%200%200%200%201.991-2.34z'%20fill='%23b52532'/%3e%3cpath%20d='m9.804%2026.371c-.38-.34-.126-.483-.142-.617-.25-1.037-1.074-1.664-.648-2.006-.105-.342-.319-.772-.311-.771-1.283-.737-2.376-1.934-2.561-2.11-.225-.244-.609-.49-.68-.688-.309-.283-1.821-2.428-2.173-3.218l-.614-.087c-.28-1.14-1.212-2.097-1.235-3.24-.008-.433.196-1.359.272-1.543.075-.188.432-.495.432-.495v-.306c-1.339.038-.954-.099-1.184-.62-.162-.36-.046-.44.012-.69.18-.737.777-1.875%201.023-2.392.076-.261.334-.89.334-.89.998-2.032%201.371-1.883%202.556-1.998l.058-.084c1.188-.052.993-.141%201.16-1.285-.172.074-.224-.359-.224-.359-.094-.65.18-.527.31-.54.029-1.07.138-1.408.91-1.703h-4a2.369%202.369%200%200%200%20-2.369%202.371v23.727c0%201.309%201.06%202.37%202.37%202.37h7.005c-.802-.434-.328-1.259-.301-2.825'%20fill='%23253b73'/%3e%3c/g%3e%3c/svg%3e" alt="NBA logo" class="logo-item">
+      <img src="/assets/meta-DqCx8mxu.svg" alt="Meta logo" class="logo-item">
+      <img src="/assets/pinterest-CZ4wAEy7.png" alt="Pinterest logo" class="logo-item">
+      <img src="/assets/tacobell-BPo0o0Yx.png" alt="Taco bell logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20viewBox='0%200%20296.96%2080.12982445231711'%20xmlns='http://www.w3.org/2000/svg'%20width='2500'%20height='675'%3e%3cpath%20d='M56.17%2013.47c-2.73-2.66-4.55-6.22-5.23-10.13-.09-.52-.16-1.05-.21-1.57V0h-13.8v54.77c-.02%206.38-5.21%2011.55-11.6%2011.55-1.88%200-3.65-.45-5.22-1.24a11.585%2011.585%200%200%201-6.38-10.36c0-6.4%205.19-11.6%2011.6-11.6%201.23%200%202.41.19%203.52.54V29.64c-1.15-.16-2.32-.24-3.48-.24C11.35%2029.43%200%2040.78%200%2054.77c0%208.78%204.46%2016.51%2011.24%2021.06a25.22%2025.22%200%200%200%2014.12%204.29c14.01%200%2025.36-11.35%2025.36-25.35V26.78a32.785%2032.785%200%200%200%2019.12%206.12V19.19c-2.11%200-4.2-.34-6.18-1.01-1.39-.47-4.02-1.31-7.5-4.71z'/%3e%3cg%20fill-rule='evenodd'%3e%3cpath%20d='M88.2%2023.03v9.64h11.29v36.72h11.29V32.93h9.19l3.15-9.9zm92.43%200v9.64h11.29v36.72h11.29V32.93h9.19l3.15-9.9zm-55.4%205.47c0-3.02%202.46-5.47%205.51-5.47s5.52%202.45%205.52%205.47-2.47%205.47-5.52%205.47-5.51-2.45-5.51-5.47zm0%209.38h11.02v31.51h-11.02zm15.75-14.85v46.36h11.03V57.41l3.41-3.13%2010.76%2015.37H178l-15.49-22.4%2013.92-13.55h-13.39l-11.03%2010.94V23.02h-11.03zm118.95%200v46.36h11.03V57.41l3.41-3.13%2010.77%2015.37h11.82l-15.49-22.4%2013.92-13.55H282l-11.03%2010.94V23.02h-11.03zM234.19%2069.65c10.59%200%2019.17-8.51%2019.17-19.01s-8.58-19.01-19.17-19.01h-.26c-10.59%200-19.17%208.51-19.17%2019.01s8.58%2019.01%2019.17%2019.01zm-9.45-19.01c0-5.11%204.18-9.24%209.32-9.24s9.32%204.14%209.32%209.24-4.18%209.25-9.32%209.25c-5.15%200-9.32-4.14-9.32-9.25z'/%3e%3c/g%3e%3c/svg%3e" alt="TikTok logo" class="logo-item">
+      <img src="/assets/tissot-RYwnEq3q.png" alt="Tissot logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20version='1.1'%20id='USBNavigation__Logo'%20xmlns:x='ns_extend;'%20xmlns:i='ns_ai;'%20xmlns:graph='ns_graphs;'%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20x='0px'%20y='0px'%20viewBox='0%200%20400.4%20100'%20style='enable-background:new%200%200%20400.4%20100;'%20xml:space='preserve'%3e%3cstyle%20type='text/css'%3e%20.st0{fill:%23D62A43;}%20.st1{fill:%23FFFFFF;}%20.st2{fill:%231B3281;}%20%3c/style%3e%3cmetadata%3e%3csfw%20xmlns='ns_sfw;'%3e%3cslices%3e%3c/slices%3e%3csliceSourceBounds%20bottomLeftOrigin='true'%20height='100'%20width='400.4'%20x='-174.5'%20y='1.9'%3e%3c/sliceSourceBounds%3e%3c/sfw%3e%3c/metadata%3e%3cg%3e%3cpath%20class='st0'%20d='M0,0v77.7L65.9,100l65.7-22.3V0H0z'%3e%3c/path%3e%3cpath%20class='st1'%20d='M65.7,75.2H45.6v-7h-0.2c-3.9,5.6-9.5,8.3-17.8,8.3C17.8,76.5,9,70.6,9,58V20.5h20.8v28.7%20c0,6.3,0.7,10.8,6.8,10.8c3.6,0,8.3-1.8,8.3-10.6V20.5h20.8V75.2z%20M104.7,36.4c-0.2-1.8-1.1-3.2-2.5-4.1c-1.3-1.1-2.9-1.6-4.7-1.6%20c-2.9,0-6.3,0.7-6.3,4.1c0,1.6,1.3,2.3,2.5,2.9c3.4,1.4,11.3,2,18.3,4.1c7,2.2,13.1,6.3,13.1,15.3c0,15.3-14.5,19.2-27.8,19.2%20c-12.9,0-26.9-5.2-27.3-19.2h19.9c0.2,2,0.9,3.4,2.5,4.8c1.1,0.9,3.1,1.6,5.6,1.6c2.7,0,7-1.1,7-4.1c0-3.2-1.8-4.1-11.5-5.7%20C77.6,51,71.3,46,71.3,36.4C71.3,22.6,86.2,19,97.1,19c11.8,0,26,3.2,26.6,17.2h-19V36.4z'%3e%3c/path%3e%3cpath%20class='st2'%20d='M139.1,0H160v26.6h0.2c3.2-4.7,8.8-7.4,14.9-7.4c18.3,0,23.3,15.6,23.3,28.4c0,13.6-7.5,28.9-23,28.9%20c-10.2,0-13.5-3.9-16-7.4h-0.2V75h-20.1V0z%20M168.4,34.3c-7.5,0-9.2,7-9.2,13.5s1.6,13.6,9.2,13.6s9.2-7,9.2-13.6%20C177.6,41.5,175.8,34.3,168.4,34.3z%20M256.6,63c0,4.1,0.2,8.8,2.5,12.2h-21.4c-0.5-1.4-0.9-3.8-0.7-5.2h-0.2%20c-4.5,5-10.8,6.5-17.6,6.5c-10.6,0-19.2-5-19.2-16.5c0-17.2,20.3-16.7,30.9-18.7c2.9-0.5,5.7-1.4,5.7-4.8c0-3.8-3.4-5-6.8-5%20c-6.5,0-7.7,3.2-7.7,5.6h-19.4c0.7-15.4,15.3-18,28.2-18c26.2,0,25.9,10.8,25.9,21.4V63L256.6,63z%20M236.6,50.6%20c-2.5,1.3-5.4,2-8.3,2.7c-4.7,1.1-7,2.2-7,5.9c0,2.5,2.7,5,6.5,5c4.7,0,8.4-2.9,8.8-8.6L236.6,50.6L236.6,50.6z%20M264.1,20.5h20.1v7%20h0.2c3.9-5.6,9.5-8.3,17.8-8.3c9.9,0,18.9,5.9,18.9,18.5v37.5h-21V46.5c0-6.3-0.7-10.8-6.8-10.8c-3.6,0-8.3,1.8-8.3,10.6v28.9%20h-20.8V20.5z%20M328.4,0h20.8v36.3l13.3-15.8H386l-19.6,20.6L389,75.2h-25.1l-11.1-19.7l-3.8,3.9v15.8h-20.8V0H328.4z%20M398.4,67.7%20c0.7,0.7,1.3,1.8,1.3,2.9s-0.4,2.2-1.3,2.9c-0.7,0.7-1.8,1.3-2.9,1.3s-2.2-0.4-2.9-1.3c-0.7-0.7-1.3-1.8-1.3-2.9s0.4-2.2,1.3-2.9%20c0.7-0.7,1.8-1.3,2.9-1.3C396.6,66.6,397.7,67,398.4,67.7z%20M398.9,67.3c-0.9-0.9-2-1.4-3.4-1.4c-1.3,0-2.3,0.5-3.4,1.4%20c-0.9,0.9-1.4,2-1.4,3.4c0,1.3,0.5,2.5,1.4,3.4c0.9,0.9,2,1.4,3.4,1.4c1.3,0,2.3-0.5,3.4-1.4c0.9-0.9,1.4-2,1.4-3.4%20C400.2,69.3,399.8,68.2,398.9,67.3z%20M396.2,70.4c-0.2,0-0.5,0.2-0.9,0.2h-0.9v-1.8h0.7c0.5,0,0.9,0,1.1,0.2%20c0.2,0.2,0.4,0.4,0.4,0.7C396.8,70,396.6,70.2,396.2,70.4z%20M393.5,73.2h0.9v-2h0.7c0.5,0,0.9,0,1.1,0.2c0.4,0.2,0.5,0.5,0.5,1.3%20v0.5h0.9v-1.1c0-0.2-0.2-0.5-0.4-0.7c-0.2-0.4-0.5-0.4-0.9-0.5c0.4,0,0.5-0.2,0.7-0.2c0.4-0.2,0.5-0.5,0.5-1.1%20c0-0.7-0.2-1.1-0.7-1.3c-0.4-0.2-0.7-0.2-1.4-0.2h-1.8v5H393.5z'%3e%3c/path%3e%3c/g%3e%3c/svg%3e" alt="US Bank logo" class="logo-item">
+      <img src="/assets/ww-fBxO9yQV.png" alt="WW logo" class="logo-item">
+      <!-- Third duplicate set for perfect seamless loop -->
+      <img src="/assets/chivas-CeUeRYn1.png" alt="Chivas logo" class="logo-item">
+      <img src="/assets/coco-BKKDlFzI.png" alt="Vita coco coconut logo" class="logo-item">
+      <img src="/assets/fifa-uLb5Ss-P.png" alt="fifa logo" class="logo-item">
+      <img src="/assets/spotify-CPl1ySpe.svg" alt="Spotify logo" class="logo-item">
+      <img src="/assets/fx-D2-8PLmi.png" alt="FX logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20width='719'%20height='809'%20viewBox='0%200%20719%20809'%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%3e%3ctitle%3egatorade%3c/title%3e%3cdefs%3e%3cpath%20id='a'%20d='M54.9482%2016.0952l-20.3194%207.9954L.287%2076.3777l75.4703-28.886%208.4422-21.3666%209.8472-24.8537z'/%3e%3cpath%20id='c'%20d='M54.9482%2016.0952l-20.3194%207.9954L.287%2076.3777l75.4703-28.886%208.4422-21.3666%209.8472-24.8537z'/%3e%3cpath%20id='e'%20d='M81.3144%2022.4599L68.5067%2038.8514%201.2821%20119.994l35.6085-12.3133%2026.6963-9.193L150.4952.2395z'/%3e%3cpath%20id='g'%20d='M81.3144%2022.4599L68.5067%2038.8514%201.2821%20119.994l35.6085-12.3133%2026.6963-9.193L150.4952.2395z'/%3e%3cpath%20id='i'%20d='M318.2464%2030.3033l-20.568%2020.8169L63.914%20292.4146l-22.4153%2022.139L.6664%20417.5447%20405.7735%200z'/%3e%3cpath%20id='k'%20d='M318.2464%2030.3033l-20.568%2020.8169L63.914%20292.4146l-22.4153%2022.139L.6664%20417.5447%20405.7735%200z'/%3e%3c/defs%3e%3cg%20fill='none'%20fill-rule='evenodd'%3e%3cg%20fill-rule='nonzero'%3e%3cpath%20d='M497.7901%20362.7034L359.0815%20504.9146H515.84v109.2883c-29.5862%2012.5113-48.9797%2017.0472-79.6653%2017.0472-49.8502%200-94.9205-15.7559-130.1343-43.2185%200%200-10.592-7.4733-20.9444-17.8333-10.3524-10.3601-15.7742-18.0315-15.7742-18.0315-27.7021-38.1252-45.9225-92.1705-45.9225-147.3766%200-120.6342%2081.9148-209.3958%20194.5643-209.3958%2028.0783%200%2053.729%203.9954%2078.7609%2013.4234l31.9124%2012.1382-11.2092%2043.7175h63.0649l8.6326-3.7113h110.228V5.5364H578.908v37.7121c-48.1182-18.4798-101.0564-27.656-159.7635-27.656-240.1182%200-413.144%20167.2906-413.144%20401.709%200%20227.6254%20166.1974%20385.8104%20405.141%20385.8104%20112.6848%200%20213.9485-30.741%20301.583-91.0388l-.0445-349.3697H497.7901z'%20stroke='%23231F20'%20stroke-width='11'%20fill='%23FEFEFE'/%3e%3cpath%20fill='%23F8A350'%20d='M392.5898%20266.2776l184.0507-60.9612-66.9559%2080.5252%2072.4683-24.9597-294.8867%20303.957%2083.9309-211.61-47.8772%2018.274z'/%3e%3cpath%20d='M382.879%20341.6974l-77.2223%20194.6948L558.145%20276.1388l-68.6465%2023.6438%2067.2952-80.932-159.9463%2052.978-56.7431%2086.1958%2042.7746-16.327zm-114.0054%20251.587l90.641-228.5222-52.978%2020.2196L388.333%20260.727l208.155-68.9458-66.618%2080.1182%2076.2917-26.2756-337.2882%20347.6606z'%20fill='%23F8A350'/%3e%3c/g%3e%3cg%20transform='translate(286.998%20327.1048)'%3e%3cmask%20id='b'%20fill='%23fff'%3e%3cuse%20xlink:href='%23a'/%3e%3c/mask%3e%3cpath%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23b)'%20d='M94.0468%201.2723L54.9466%2016.0946l-18.6241%2028.304%2047.8756-18.274z'/%3e%3c/g%3e%3cg%20transform='translate(286.998%20327.1048)'%3e%3cmask%20id='d'%20fill='%23fff'%3e%3cuse%20xlink:href='%23c'/%3e%3c/mask%3e%3cpath%20d='M59.2903%2021.5145l-6.1896%209.4065%2026.0253-9.9332%203.2614-8.2288-23.0971%208.7555zM19.5436%2057.8753L50.604%2010.6738l55.1033-20.8875L89.271%2031.2619%2019.5436%2057.8753z'%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23d)'/%3e%3c/g%3e%3cg%20transform='translate(472.7946%20178.1605)'%3e%3cmask%20id='f'%20fill='%23fff'%3e%3cuse%20xlink:href='%23e'/%3e%3c/mask%3e%3cpath%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23f)'%20d='M1.2821%20119.9946l35.607-12.3148%2066.9573-80.5236-35.3397%2011.696z'/%3e%3c/g%3e%3cg%20transform='translate(472.7946%20178.1605)'%3e%3cmask%20id='h'%20fill='%23fff'%3e%3cuse%20xlink:href='%23g'/%3e%3c/mask%3e%3cpath%20d='M72.3848%2044.529l-50.9574%2061.5079%2011.5609-3.9985L84.004%2040.6825%2072.3848%2044.529zm-91.2476%2089.4234L64.6289%2033.1739l59.0588-19.5455-82.896%2099.6944-59.6545%2020.6296z'%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23h)'/%3e%3c/g%3e%3cg%3e%3cg%20transform='translate(242.4683%20224.2257)'%3e%3cmask%20id='j'%20fill='%23fff'%3e%3cuse%20xlink:href='%23i'/%3e%3c/mask%3e%3cpath%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23j)'%20d='M63.8675%20292.4499L297.6778%2051.1202l42.007-14.4645L44.798%20340.6127z'/%3e%3c/g%3e%3cg%20transform='translate(242.4683%20224.2257)'%3e%3cmask%20id='l'%20fill='%23fff'%3e%3cuse%20xlink:href='%23k'/%3e%3c/mask%3e%3cpath%20d='M69.5275%20296.1043l-6.3739%2016.0982L315.6788%2051.9108l-14.3555%204.9428L69.5275%20296.1043zm-43.0863%2072.9182l31.7666-80.2273L294.0312%2045.3864l69.6599-23.9846-337.25%20347.6207z'%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23l)'/%3e%3c/g%3e%3c/g%3e%3cpath%20d='M323.3202%20371.5034l47.8772-18.274-83.931%20211.61%20294.8868-303.9571-72.4683%2024.9582%2066.9559-80.5236L392.59%20266.278l-69.2699%20105.2253zm-80.1858%20270.2664c13.2115-33.6245%20103.498-261.018%20103.498-261.018l-59.4841%2022.7639%2097.3957-148.1996%20247.0434-82.0054-66.3002%2079.9094%2082.9543-28.995-405.107%20417.5447z'%20fill='%23231F20'%20fill-rule='nonzero'/%3e%3c/g%3e%3c/svg%3e" alt="Gatorade logo" class="logo-item">
+      <img src="/assets/nbc-PaHhIHhQ.png" alt="NBC logo" class="logo-item">
+      <img src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='UTF-8'%20standalone='no'?%3e%3csvg%20xmlns:dc='http://purl.org/dc/elements/1.1/'%20xmlns:cc='http://creativecommons.org/ns%23'%20xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns%23'%20xmlns:svg='http://www.w3.org/2000/svg'%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20267.504%2065.326'%20version='1.1'%20id='svg20'%3e%3cmetadata%20id='metadata26'%3e%3crdf:RDF%3e%3ccc:Work%20rdf:about=''%3e%3cdc:format%3eimage/svg+xml%3c/dc:format%3e%3cdc:type%20rdf:resource='http://purl.org/dc/dcmitype/StillImage'%20/%3e%3cdc:title%3e%3c/dc:title%3e%3c/cc:Work%3e%3c/rdf:RDF%3e%3c/metadata%3e%3cdefs%20id='defs24'%20/%3e%3cpath%20id='path18'%20style='fill:%230a66c2;fill-opacity:1'%20d='m%20263.043,56.411%20a%204.418,4.418%200%201%200%200.085,0%20h%20-0.085%20m%200,8.33%20a%203.874,3.874%200%201%201%203.809,-3.938%20v%200.065%20a%203.791,3.791%200%200%201%20-3.708,3.871%20h%20-0.1%20m%20-16.96,-9.535%20h%20-9.6%20V%2040.17%20c%200,-3.585%20-0.064,-8.2%20-4.993,-8.2%20-5,0%20-5.765,3.906%20-5.765,7.939%20v%2015.294%20h%20-9.6%20V%2024.287%20h%209.216%20v%204.225%20h%200.129%20a%2010.1,10.1%200%200%201%209.093,-4.994%20c%209.73,0%2011.524,6.4%2011.524,14.726%20z%20m%20-40.79,-35.143%20a%205.571,5.571%200%201%201%205.57,-5.572%205.571,5.571%200%200%201%20-5.57,5.572%20m%204.8,35.143%20h%20-9.61%20V%2024.287%20h%209.61%20z%20m%2040.776,-55.2%20h%20-55.21%20a%204.728,4.728%200%200%200%20-4.781,4.67%20v%2055.439%20a%204.731,4.731%200%200%200%204.781,4.675%20h%2055.21%20a%204.741,4.741%200%200%200%204.8,-4.675%20V%204.67%20A%204.738,4.738%200%200%200%20250.87,0%20m%20-86.12,31.749%20c%20-4.8,0%20-7.68,3.205%20-7.68,7.875%200,4.67%202.879,7.878%207.68,7.878%204.801,0%207.687,-3.2%207.687,-7.878%200,-4.678%20-2.881,-7.875%20-7.687,-7.875%20m%2016.525,23.437%20h%20-8.838%20v%20-4.1%20h%20-0.131%20a%2012.071,12.071%200%200%201%20-9.544,4.868%20c%20-9.224,0%20-15.3,-6.657%20-15.3,-16.071%200,-8.646%205.377,-16.585%2014.216,-16.585%203.973,0%207.684,1.087%209.861,4.1%20h%200.126%20V%209.577%20h%209.609%20z%20M%20135.136,36.138%20a%205.756,5.756%200%200%200%20-5.894,-5.89%206.406,6.406%200%200%200%20-6.784,5.89%20z%20m%208.132,13.7%20a%2016.909,16.909%200%200%201%20-13.128,6.151%20c%20-9.6,0%20-17.286,-6.408%20-17.286,-16.331%200,-9.923%207.685,-16.328%2017.286,-16.328%208.973,0%2014.6,6.4%2014.6,16.328%20v%203.01%20h%20-22.282%20a%207.171,7.171%200%200%200%207.235,6.019%208.193,8.193%200%200%200%206.851,-3.778%20z%20M%2047.834,24.279%20h%209.219%20v%204.225%20h%200.131%20a%2010.085,10.085%200%200%201%209.09,-4.994%20c%209.735,0%2011.527,6.405%2011.527,14.726%20V%2055.19%20h%20-9.6%20V%2040.159%20c%200,-3.588%20-0.066,-8.2%20-5,-8.2%20-4.99,0%20-5.76,3.907%20-5.76,7.939%20v%2015.288%20h%20-9.6%20z%20M%2082.669,9.58%20h%209.6%20v%2027.265%20l%2010.88,-12.583%20h%2011.77%20l%20-12.6,14.313%2012.335,16.63%20H%20102.588%20L%2092.397,39.923%20h%20-0.126%20v%2015.28%20h%20-9.6%20z%20M%2032.911,24.276%20h%209.6%20v%2030.916%20h%20-9.6%20z%20m%204.8,-15.37%20a%205.569,5.569%200%201%201%20-5.57,5.569%205.569,5.569%200%200%201%205.57,-5.569%20M%200,9.587%20h%209.993%20v%2036.4%20h%2018.5%20v%209.222%20H%200%20Z%20m%20263.744,51.522%20a%201.2,1.2%200%200%200%201.21,-1.269%20c%200,-0.9%20-0.543,-1.33%20-1.657,-1.33%20h%20-1.8%20v%204.712%20h%200.677%20v%20-2.054%20h%200.832%20l%200.019,0.025%201.291,2.029%20h%200.724%20l%20-1.389,-2.1%20z%20m%20-0.783,-0.472%20h%20-0.785%20v%20-1.593%20h%200.995%20c%200.514,0%201.1,0.084%201.1,0.757%200,0.774%20-0.593,0.836%20-1.314,0.836'%20/%3e%3c/svg%3e" alt="LinkedIn logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20height='30'%20viewBox='0%200%2051%2030'%20width='51'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20fill='none'%20fill-rule='evenodd'%3e%3cpath%20d='m20.09%2029.196h-3.35v-28.466h5.184l3.468%2023.482c-.518-5.581-1.196-14.592-1.196-19.336v-4.146h3.349v28.466h-4.745l-3.19-22.806c.28%205.103.479%2011.203.479%2014.632v8.173m9.37.001v-28.466h4.744c3.15%200%205.103%201.714%205.103%205.701v4.186c0%202.592-.798%203.907-1.914%204.585%201.116.718%201.914%201.993%201.914%204.186v4.146c0%203.907-2.073%205.662-5.103%205.662zm3.827-24.878v9.409h.478c1.356%200%201.715-.518%201.715-2.073v-5.422c0-1.316-.399-1.914-1.555-1.914zm0%2012.519v8.77h.638c1.196%200%201.555-.677%201.555-2.033v-4.824c0-1.395-.44-1.913-1.715-1.913zm13.192%207.016h-2.392l-.32%205.343h-3.866l2.79-28.466h5.422l2.712%2028.466h-4.027l-.32-5.343zm-2.233-3.229h2.034l-.32-5.223c-.119-2.073-.438-8.651-.677-12.2h-.16l-.558%2012.2zm-34.14-20.624h-7.007a3.1%203.1%200%200%200%20-3.098%203.098v23.728a3.103%203.103%200%200%200%203.098%203.102h7.002a3.109%203.109%200%200%200%203.105-3.102v-23.728a3.103%203.103%200%200%200%20-3.1-3.098'%20fill='%23fffffe'/%3e%3cpath%20d='m8.367%205.486.007.102c.214.124.322.226.538.364.571.36%201.275%201%201.186%203.203.16.48.231%201.424.38%201.727.297.59.496.974.583%201.531%200%200%20.085.867.197.93.591.134.42.192.507.293.092.119.433.113.433.431.118.158.206.323.272.494v-11.463a2.37%202.37%200%200%200%20-2.365-2.368h-2.264c.364.13.57.282.689.524.292.025.64.68.098%201.649.24.16.053.398-.119.675-.05.089-.105.247-.266.236-.205.433-.454.852-.641.878-.057.07-.098.256-.013.344.276.123.612.293.778.45m4.103%2010.628a2.11%202.11%200%200%201%20-1.965%201.33%202.11%202.11%200%200%201%20-2.111-2.11c0-.995.684-1.83%201.613-2.053-.243-.61-.757-1.597-.91-1.92-.144-.322-.492-2.33-.567-2.727-.017-.087-.911.519-.913.556-.052.05-.67%201.666-.696%201.753-.013.055-.014.27-.014.27s.304.038.479.569c.173.53.7%202.463.7%202.463s-.142.148-.148.14c.667%202.232.434%203.193.733%203.848.376.922.478.801.8%201.577.232.565.49%202.788.576%202.886.36.457.554.813.554%201.07%200%20.26-.305%201.025-.194%201.471.068.263.103.85.225.962%200%200%20.112.221.057.32-.016.033-.048.084-.033.125.198.7.84%201.896-.199%202.522h.022a2.353%202.353%200%200%200%201.991-2.34z'%20fill='%23b52532'/%3e%3cpath%20d='m9.804%2026.371c-.38-.34-.126-.483-.142-.617-.25-1.037-1.074-1.664-.648-2.006-.105-.342-.319-.772-.311-.771-1.283-.737-2.376-1.934-2.561-2.11-.225-.244-.609-.49-.68-.688-.309-.283-1.821-2.428-2.173-3.218l-.614-.087c-.28-1.14-1.212-2.097-1.235-3.24-.008-.433.196-1.359.272-1.543.075-.188.432-.495.432-.495v-.306c-1.339.038-.954-.099-1.184-.62-.162-.36-.046-.44.012-.69.18-.737.777-1.875%201.023-2.392.076-.261.334-.89.334-.89.998-2.032%201.371-1.883%202.556-1.998l.058-.084c1.188-.052.993-.141%201.16-1.285-.172.074-.224-.359-.224-.359-.094-.65.18-.527.31-.54.029-1.07.138-1.408.91-1.703h-4a2.369%202.369%200%200%200%20-2.369%202.371v23.727c0%201.309%201.06%202.37%202.37%202.37h7.005c-.802-.434-.328-1.259-.301-2.825'%20fill='%23253b73'/%3e%3c/g%3e%3c/svg%3e" alt="NBA logo" class="logo-item">
+      <img src="/assets/meta-DqCx8mxu.svg" alt="Meta logo" class="logo-item">
+      <img src="/assets/pinterest-CZ4wAEy7.png" alt="Pinterest logo" class="logo-item">
+      <img src="/assets/tacobell-BPo0o0Yx.png" alt="Taco bell logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20viewBox='0%200%20296.96%2080.12982445231711'%20xmlns='http://www.w3.org/2000/svg'%20width='2500'%20height='675'%3e%3cpath%20d='M56.17%2013.47c-2.73-2.66-4.55-6.22-5.23-10.13-.09-.52-.16-1.05-.21-1.57V0h-13.8v54.77c-.02%206.38-5.21%2011.55-11.6%2011.55-1.88%200-3.65-.45-5.22-1.24a11.585%2011.585%200%200%201-6.38-10.36c0-6.4%205.19-11.6%2011.6-11.6%201.23%200%202.41.19%203.52.54V29.64c-1.15-.16-2.32-.24-3.48-.24C11.35%2029.43%200%2040.78%200%2054.77c0%208.78%204.46%2016.51%2011.24%2021.06a25.22%2025.22%200%200%200%2014.12%204.29c14.01%200%2025.36-11.35%2025.36-25.35V26.78a32.785%2032.785%200%200%200%2019.12%206.12V19.19c-2.11%200-4.2-.34-6.18-1.01-1.39-.47-4.02-1.31-7.5-4.71z'/%3e%3cg%20fill-rule='evenodd'%3e%3cpath%20d='M88.2%2023.03v9.64h11.29v36.72h11.29V32.93h9.19l3.15-9.9zm92.43%200v9.64h11.29v36.72h11.29V32.93h9.19l3.15-9.9zm-55.4%205.47c0-3.02%202.46-5.47%205.51-5.47s5.52%202.45%205.52%205.47-2.47%205.47-5.52%205.47-5.51-2.45-5.51-5.47zm0%209.38h11.02v31.51h-11.02zm15.75-14.85v46.36h11.03V57.41l3.41-3.13%2010.76%2015.37H178l-15.49-22.4%2013.92-13.55h-13.39l-11.03%2010.94V23.02h-11.03zm118.95%200v46.36h11.03V57.41l3.41-3.13%2010.77%2015.37h11.82l-15.49-22.4%2013.92-13.55H282l-11.03%2010.94V23.02h-11.03zM234.19%2069.65c10.59%200%2019.17-8.51%2019.17-19.01s-8.58-19.01-19.17-19.01h-.26c-10.59%200-19.17%208.51-19.17%2019.01s8.58%2019.01%2019.17%2019.01zm-9.45-19.01c0-5.11%204.18-9.24%209.32-9.24s9.32%204.14%209.32%209.24-4.18%209.25-9.32%209.25c-5.15%200-9.32-4.14-9.32-9.25z'/%3e%3c/g%3e%3c/svg%3e" alt="TikTok logo" class="logo-item">
+      <img src="/assets/tissot-RYwnEq3q.png" alt="Tissot logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20version='1.1'%20id='USBNavigation__Logo'%20xmlns:x='ns_extend;'%20xmlns:i='ns_ai;'%20xmlns:graph='ns_graphs;'%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20x='0px'%20y='0px'%20viewBox='0%200%20400.4%20100'%20style='enable-background:new%200%200%20400.4%20100;'%20xml:space='preserve'%3e%3cstyle%20type='text/css'%3e%20.st0{fill:%23D62A43;}%20.st1{fill:%23FFFFFF;}%20.st2{fill:%231B3281;}%20%3c/style%3e%3cmetadata%3e%3csfw%20xmlns='ns_sfw;'%3e%3cslices%3e%3c/slices%3e%3csliceSourceBounds%20bottomLeftOrigin='true'%20height='100'%20width='400.4'%20x='-174.5'%20y='1.9'%3e%3c/sliceSourceBounds%3e%3c/sfw%3e%3c/metadata%3e%3cg%3e%3cpath%20class='st0'%20d='M0,0v77.7L65.9,100l65.7-22.3V0H0z'%3e%3c/path%3e%3cpath%20class='st1'%20d='M65.7,75.2H45.6v-7h-0.2c-3.9,5.6-9.5,8.3-17.8,8.3C17.8,76.5,9,70.6,9,58V20.5h20.8v28.7%20c0,6.3,0.7,10.8,6.8,10.8c3.6,0,8.3-1.8,8.3-10.6V20.5h20.8V75.2z%20M104.7,36.4c-0.2-1.8-1.1-3.2-2.5-4.1c-1.3-1.1-2.9-1.6-4.7-1.6%20c-2.9,0-6.3,0.7-6.3,4.1c0,1.6,1.3,2.3,2.5,2.9c3.4,1.4,11.3,2,18.3,4.1c7,2.2,13.1,6.3,13.1,15.3c0,15.3-14.5,19.2-27.8,19.2%20c-12.9,0-26.9-5.2-27.3-19.2h19.9c0.2,2,0.9,3.4,2.5,4.8c1.1,0.9,3.1,1.6,5.6,1.6c2.7,0,7-1.1,7-4.1c0-3.2-1.8-4.1-11.5-5.7%20C77.6,51,71.3,46,71.3,36.4C71.3,22.6,86.2,19,97.1,19c11.8,0,26,3.2,26.6,17.2h-19V36.4z'%3e%3c/path%3e%3cpath%20class='st2'%20d='M139.1,0H160v26.6h0.2c3.2-4.7,8.8-7.4,14.9-7.4c18.3,0,23.3,15.6,23.3,28.4c0,13.6-7.5,28.9-23,28.9%20c-10.2,0-13.5-3.9-16-7.4h-0.2V75h-20.1V0z%20M168.4,34.3c-7.5,0-9.2,7-9.2,13.5s1.6,13.6,9.2,13.6s9.2-7,9.2-13.6%20C177.6,41.5,175.8,34.3,168.4,34.3z%20M256.6,63c0,4.1,0.2,8.8,2.5,12.2h-21.4c-0.5-1.4-0.9-3.8-0.7-5.2h-0.2%20c-4.5,5-10.8,6.5-17.6,6.5c-10.6,0-19.2-5-19.2-16.5c0-17.2,20.3-16.7,30.9-18.7c2.9-0.5,5.7-1.4,5.7-4.8c0-3.8-3.4-5-6.8-5%20c-6.5,0-7.7,3.2-7.7,5.6h-19.4c0.7-15.4,15.3-18,28.2-18c26.2,0,25.9,10.8,25.9,21.4V63L256.6,63z%20M236.6,50.6%20c-2.5,1.3-5.4,2-8.3,2.7c-4.7,1.1-7,2.2-7,5.9c0,2.5,2.7,5,6.5,5c4.7,0,8.4-2.9,8.8-8.6L236.6,50.6L236.6,50.6z%20M264.1,20.5h20.1v7%20h0.2c3.9-5.6,9.5-8.3,17.8-8.3c9.9,0,18.9,5.9,18.9,18.5v37.5h-21V46.5c0-6.3-0.7-10.8-6.8-10.8c-3.6,0-8.3,1.8-8.3,10.6v28.9%20h-20.8V20.5z%20M328.4,0h20.8v36.3l13.3-15.8H386l-19.6,20.6L389,75.2h-25.1l-11.1-19.7l-3.8,3.9v15.8h-20.8V0H328.4z%20M398.4,67.7%20c0.7,0.7,1.3,1.8,1.3,2.9s-0.4,2.2-1.3,2.9c-0.7,0.7-1.8,1.3-2.9,1.3s-2.2-0.4-2.9-1.3c-0.7-0.7-1.3-1.8-1.3-2.9s0.4-2.2,1.3-2.9%20c0.7-0.7,1.8-1.3,2.9-1.3C396.6,66.6,397.7,67,398.4,67.7z%20M398.9,67.3c-0.9-0.9-2-1.4-3.4-1.4c-1.3,0-2.3,0.5-3.4,1.4%20c-0.9,0.9-1.4,2-1.4,3.4c0,1.3,0.5,2.5,1.4,3.4c0.9,0.9,2,1.4,3.4,1.4c1.3,0,2.3-0.5,3.4-1.4c0.9-0.9,1.4-2,1.4-3.4%20C400.2,69.3,399.8,68.2,398.9,67.3z%20M396.2,70.4c-0.2,0-0.5,0.2-0.9,0.2h-0.9v-1.8h0.7c0.5,0,0.9,0,1.1,0.2%20c0.2,0.2,0.4,0.4,0.4,0.7C396.8,70,396.6,70.2,396.2,70.4z%20M393.5,73.2h0.9v-2h0.7c0.5,0,0.9,0,1.1,0.2c0.4,0.2,0.5,0.5,0.5,1.3%20v0.5h0.9v-1.1c0-0.2-0.2-0.5-0.4-0.7c-0.2-0.4-0.5-0.4-0.9-0.5c0.4,0,0.5-0.2,0.7-0.2c0.4-0.2,0.5-0.5,0.5-1.1%20c0-0.7-0.2-1.1-0.7-1.3c-0.4-0.2-0.7-0.2-1.4-0.2h-1.8v5H393.5z'%3e%3c/path%3e%3c/g%3e%3c/svg%3e" alt="US Bank logo" class="logo-item">
+      <img src="/assets/ww-fBxO9yQV.png" alt="WW logo" class="logo-item">
+      <!-- Fourth duplicate set for perfect seamless loop -->
+      <img src="/assets/chivas-CeUeRYn1.png" alt="Chivas logo" class="logo-item">
+      <img src="/assets/coco-BKKDlFzI.png" alt="Vita coco coconut logo" class="logo-item">
+      <img src="/assets/fifa-uLb5Ss-P.png" alt="fifa logo" class="logo-item">
+      <img src="/assets/spotify-CPl1ySpe.svg" alt="Spotify logo" class="logo-item">
+      <img src="/assets/fx-D2-8PLmi.png" alt="FX logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20width='719'%20height='809'%20viewBox='0%200%20719%20809'%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%3e%3ctitle%3egatorade%3c/title%3e%3cdefs%3e%3cpath%20id='a'%20d='M54.9482%2016.0952l-20.3194%207.9954L.287%2076.3777l75.4703-28.886%208.4422-21.3666%209.8472-24.8537z'/%3e%3cpath%20id='c'%20d='M54.9482%2016.0952l-20.3194%207.9954L.287%2076.3777l75.4703-28.886%208.4422-21.3666%209.8472-24.8537z'/%3e%3cpath%20id='e'%20d='M81.3144%2022.4599L68.5067%2038.8514%201.2821%20119.994l35.6085-12.3133%2026.6963-9.193L150.4952.2395z'/%3e%3cpath%20id='g'%20d='M81.3144%2022.4599L68.5067%2038.8514%201.2821%20119.994l35.6085-12.3133%2026.6963-9.193L150.4952.2395z'/%3e%3cpath%20id='i'%20d='M318.2464%2030.3033l-20.568%2020.8169L63.914%20292.4146l-22.4153%2022.139L.6664%20417.5447%20405.7735%200z'/%3e%3cpath%20id='k'%20d='M318.2464%2030.3033l-20.568%2020.8169L63.914%20292.4146l-22.4153%2022.139L.6664%20417.5447%20405.7735%200z'/%3e%3c/defs%3e%3cg%20fill='none'%20fill-rule='evenodd'%3e%3cg%20fill-rule='nonzero'%3e%3cpath%20d='M497.7901%20362.7034L359.0815%20504.9146H515.84v109.2883c-29.5862%2012.5113-48.9797%2017.0472-79.6653%2017.0472-49.8502%200-94.9205-15.7559-130.1343-43.2185%200%200-10.592-7.4733-20.9444-17.8333-10.3524-10.3601-15.7742-18.0315-15.7742-18.0315-27.7021-38.1252-45.9225-92.1705-45.9225-147.3766%200-120.6342%2081.9148-209.3958%20194.5643-209.3958%2028.0783%200%2053.729%203.9954%2078.7609%2013.4234l31.9124%2012.1382-11.2092%2043.7175h63.0649l8.6326-3.7113h110.228V5.5364H578.908v37.7121c-48.1182-18.4798-101.0564-27.656-159.7635-27.656-240.1182%200-413.144%20167.2906-413.144%20401.709%200%20227.6254%20166.1974%20385.8104%20405.141%20385.8104%20112.6848%200%20213.9485-30.741%20301.583-91.0388l-.0445-349.3697H497.7901z'%20stroke='%23231F20'%20stroke-width='11'%20fill='%23FEFEFE'/%3e%3cpath%20fill='%23F8A350'%20d='M392.5898%20266.2776l184.0507-60.9612-66.9559%2080.5252%2072.4683-24.9597-294.8867%20303.957%2083.9309-211.61-47.8772%2018.274z'/%3e%3cpath%20d='M382.879%20341.6974l-77.2223%20194.6948L558.145%20276.1388l-68.6465%2023.6438%2067.2952-80.932-159.9463%2052.978-56.7431%2086.1958%2042.7746-16.327zm-114.0054%20251.587l90.641-228.5222-52.978%2020.2196L388.333%20260.727l208.155-68.9458-66.618%2080.1182%2076.2917-26.2756-337.2882%20347.6606z'%20fill='%23F8A350'/%3e%3c/g%3e%3cg%20transform='translate(286.998%20327.1048)'%3e%3cmask%20id='b'%20fill='%23fff'%3e%3cuse%20xlink:href='%23a'/%3e%3c/mask%3e%3cpath%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23b)'%20d='M94.0468%201.2723L54.9466%2016.0946l-18.6241%2028.304%2047.8756-18.274z'/%3e%3c/g%3e%3cg%20transform='translate(286.998%20327.1048)'%3e%3cmask%20id='d'%20fill='%23fff'%3e%3cuse%20xlink:href='%23c'/%3e%3c/mask%3e%3cpath%20d='M59.2903%2021.5145l-6.1896%209.4065%2026.0253-9.9332%203.2614-8.2288-23.0971%208.7555zM19.5436%2057.8753L50.604%2010.6738l55.1033-20.8875L89.271%2031.2619%2019.5436%2057.8753z'%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23d)'/%3e%3c/g%3e%3cg%20transform='translate(472.7946%20178.1605)'%3e%3cmask%20id='f'%20fill='%23fff'%3e%3cuse%20xlink:href='%23e'/%3e%3c/mask%3e%3cpath%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23f)'%20d='M1.2821%20119.9946l35.607-12.3148%2066.9573-80.5236-35.3397%2011.696z'/%3e%3c/g%3e%3cg%20transform='translate(472.7946%20178.1605)'%3e%3cmask%20id='h'%20fill='%23fff'%3e%3cuse%20xlink:href='%23g'/%3e%3c/mask%3e%3cpath%20d='M72.3848%2044.529l-50.9574%2061.5079%2011.5609-3.9985L84.004%2040.6825%2072.3848%2044.529zm-91.2476%2089.4234L64.6289%2033.1739l59.0588-19.5455-82.896%2099.6944-59.6545%2020.6296z'%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23h)'/%3e%3c/g%3e%3cg%3e%3cg%20transform='translate(242.4683%20224.2257)'%3e%3cmask%20id='j'%20fill='%23fff'%3e%3cuse%20xlink:href='%23i'/%3e%3c/mask%3e%3cpath%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23j)'%20d='M63.8675%20292.4499L297.6778%2051.1202l42.007-14.4645L44.798%20340.6127z'/%3e%3c/g%3e%3cg%20transform='translate(242.4683%20224.2257)'%3e%3cmask%20id='l'%20fill='%23fff'%3e%3cuse%20xlink:href='%23k'/%3e%3c/mask%3e%3cpath%20d='M69.5275%20296.1043l-6.3739%2016.0982L315.6788%2051.9108l-14.3555%204.9428L69.5275%20296.1043zm-43.0863%2072.9182l31.7666-80.2273L294.0312%2045.3864l69.6599-23.9846-337.25%20347.6207z'%20fill='%23EE3D42'%20fill-rule='nonzero'%20mask='url(%23l)'/%3e%3c/g%3e%3c/g%3e%3cpath%20d='M323.3202%20371.5034l47.8772-18.274-83.931%20211.61%20294.8868-303.9571-72.4683%2024.9582%2066.9559-80.5236L392.59%20266.278l-69.2699%20105.2253zm-80.1858%20270.2664c13.2115-33.6245%20103.498-261.018%20103.498-261.018l-59.4841%2022.7639%2097.3957-148.1996%20247.0434-82.0054-66.3002%2079.9094%2082.9543-28.995-405.107%20417.5447z'%20fill='%23231F20'%20fill-rule='nonzero'/%3e%3c/g%3e%3c/svg%3e" alt="Gatorade logo" class="logo-item">
+      <img src="/assets/nbc-PaHhIHhQ.png" alt="NBC logo" class="logo-item">
+      <img src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='UTF-8'%20standalone='no'?%3e%3csvg%20xmlns:dc='http://purl.org/dc/elements/1.1/'%20xmlns:cc='http://creativecommons.org/ns%23'%20xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns%23'%20xmlns:svg='http://www.w3.org/2000/svg'%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20267.504%2065.326'%20version='1.1'%20id='svg20'%3e%3cmetadata%20id='metadata26'%3e%3crdf:RDF%3e%3ccc:Work%20rdf:about=''%3e%3cdc:format%3eimage/svg+xml%3c/dc:format%3e%3cdc:type%20rdf:resource='http://purl.org/dc/dcmitype/StillImage'%20/%3e%3cdc:title%3e%3c/dc:title%3e%3c/cc:Work%3e%3c/rdf:RDF%3e%3c/metadata%3e%3cdefs%20id='defs24'%20/%3e%3cpath%20id='path18'%20style='fill:%230a66c2;fill-opacity:1'%20d='m%20263.043,56.411%20a%204.418,4.418%200%201%200%200.085,0%20h%20-0.085%20m%200,8.33%20a%203.874,3.874%200%201%201%203.809,-3.938%20v%200.065%20a%203.791,3.791%200%200%201%20-3.708,3.871%20h%20-0.1%20m%20-16.96,-9.535%20h%20-9.6%20V%2040.17%20c%200,-3.585%20-0.064,-8.2%20-4.993,-8.2%20-5,0%20-5.765,3.906%20-5.765,7.939%20v%2015.294%20h%20-9.6%20V%2024.287%20h%209.216%20v%204.225%20h%200.129%20a%2010.1,10.1%200%200%201%209.093,-4.994%20c%209.73,0%2011.524,6.4%2011.524,14.726%20z%20m%20-40.79,-35.143%20a%205.571,5.571%200%201%201%205.57,-5.572%205.571,5.571%200%200%201%20-5.57,5.572%20m%204.8,35.143%20h%20-9.61%20V%2024.287%20h%209.61%20z%20m%2040.776,-55.2%20h%20-55.21%20a%204.728,4.728%200%200%200%20-4.781,4.67%20v%2055.439%20a%204.731,4.731%200%200%200%204.781,4.675%20h%2055.21%20a%204.741,4.741%200%200%200%204.8,-4.675%20V%204.67%20A%204.738,4.738%200%200%200%20250.87,0%20m%20-86.12,31.749%20c%20-4.8,0%20-7.68,3.205%20-7.68,7.875%200,4.67%202.879,7.878%207.68,7.878%204.801,0%207.687,-3.2%207.687,-7.878%200,-4.678%20-2.881,-7.875%20-7.687,-7.875%20m%2016.525,23.437%20h%20-8.838%20v%20-4.1%20h%20-0.131%20a%2012.071,12.071%200%200%201%20-9.544,4.868%20c%20-9.224,0%20-15.3,-6.657%20-15.3,-16.071%200,-8.646%205.377,-16.585%2014.216,-16.585%203.973,0%207.684,1.087%209.861,4.1%20h%200.126%20V%209.577%20h%209.609%20z%20M%20135.136,36.138%20a%205.756,5.756%200%200%200%20-5.894,-5.89%206.406,6.406%200%200%200%20-6.784,5.89%20z%20m%208.132,13.7%20a%2016.909,16.909%200%200%201%20-13.128,6.151%20c%20-9.6,0%20-17.286,-6.408%20-17.286,-16.331%200,-9.923%207.685,-16.328%2017.286,-16.328%208.973,0%2014.6,6.4%2014.6,16.328%20v%203.01%20h%20-22.282%20a%207.171,7.171%200%200%200%207.235,6.019%208.193,8.193%200%200%200%206.851,-3.778%20z%20M%2047.834,24.279%20h%209.219%20v%204.225%20h%200.131%20a%2010.085,10.085%200%200%201%209.09,-4.994%20c%209.735,0%2011.527,6.405%2011.527,14.726%20V%2055.19%20h%20-9.6%20V%2040.159%20c%200,-3.588%20-0.066,-8.2%20-5,-8.2%20-4.99,0%20-5.76,3.907%20-5.76,7.939%20v%2015.288%20h%20-9.6%20z%20M%2082.669,9.58%20h%209.6%20v%2027.265%20l%2010.88,-12.583%20h%2011.77%20l%20-12.6,14.313%2012.335,16.63%20H%20102.588%20L%2092.397,39.923%20h%20-0.126%20v%2015.28%20h%20-9.6%20z%20M%2032.911,24.276%20h%209.6%20v%2030.916%20h%20-9.6%20z%20m%204.8,-15.37%20a%205.569,5.569%200%201%201%20-5.57,5.569%205.569,5.569%200%200%201%205.57,-5.569%20M%200,9.587%20h%209.993%20v%2036.4%20h%2018.5%20v%209.222%20H%200%20Z%20m%20263.744,51.522%20a%201.2,1.2%200%200%200%201.21,-1.269%20c%200,-0.9%20-0.543,-1.33%20-1.657,-1.33%20h%20-1.8%20v%204.712%20h%200.677%20v%20-2.054%20h%200.832%20l%200.019,0.025%201.291,2.029%20h%200.724%20l%20-1.389,-2.1%20z%20m%20-0.783,-0.472%20h%20-0.785%20v%20-1.593%20h%200.995%20c%200.514,0%201.1,0.084%201.1,0.757%200,0.774%20-0.593,0.836%20-1.314,0.836'%20/%3e%3c/svg%3e" alt="LinkedIn logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20height='30'%20viewBox='0%200%2051%2030'%20width='51'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20fill='none'%20fill-rule='evenodd'%3e%3cpath%20d='m20.09%2029.196h-3.35v-28.466h5.184l3.468%2023.482c-.518-5.581-1.196-14.592-1.196-19.336v-4.146h3.349v28.466h-4.745l-3.19-22.806c.28%205.103.479%2011.203.479%2014.632v8.173m9.37.001v-28.466h4.744c3.15%200%205.103%201.714%205.103%205.701v4.186c0%202.592-.798%203.907-1.914%204.585%201.116.718%201.914%201.993%201.914%204.186v4.146c0%203.907-2.073%205.662-5.103%205.662zm3.827-24.878v9.409h.478c1.356%200%201.715-.518%201.715-2.073v-5.422c0-1.316-.399-1.914-1.555-1.914zm0%2012.519v8.77h.638c1.196%200%201.555-.677%201.555-2.033v-4.824c0-1.395-.44-1.913-1.715-1.913zm13.192%207.016h-2.392l-.32%205.343h-3.866l2.79-28.466h5.422l2.712%2028.466h-4.027l-.32-5.343zm-2.233-3.229h2.034l-.32-5.223c-.119-2.073-.438-8.651-.677-12.2h-.16l-.558%2012.2zm-34.14-20.624h-7.007a3.1%203.1%200%200%200%20-3.098%203.098v23.728a3.103%203.103%200%200%200%203.098%203.102h7.002a3.109%203.109%200%200%200%203.105-3.102v-23.728a3.103%203.103%200%200%200%20-3.1-3.098'%20fill='%23fffffe'/%3e%3cpath%20d='m8.367%205.486.007.102c.214.124.322.226.538.364.571.36%201.275%201%201.186%203.203.16.48.231%201.424.38%201.727.297.59.496.974.583%201.531%200%200%20.085.867.197.93.591.134.42.192.507.293.092.119.433.113.433.431.118.158.206.323.272.494v-11.463a2.37%202.37%200%200%200%20-2.365-2.368h-2.264c.364.13.57.282.689.524.292.025.64.68.098%201.649.24.16.053.398-.119.675-.05.089-.105.247-.266.236-.205.433-.454.852-.641.878-.057.07-.098.256-.013.344.276.123.612.293.778.45m4.103%2010.628a2.11%202.11%200%200%201%20-1.965%201.33%202.11%202.11%200%200%201%20-2.111-2.11c0-.995.684-1.83%201.613-2.053-.243-.61-.757-1.597-.91-1.92-.144-.322-.492-2.33-.567-2.727-.017-.087-.911.519-.913.556-.052.05-.67%201.666-.696%201.753-.013.055-.014.27-.014.27s.304.038.479.569c.173.53.7%202.463.7%202.463s-.142.148-.148.14c.667%202.232.434%203.193.733%203.848.376.922.478.801.8%201.577.232.565.49%202.788.576%202.886.36.457.554.813.554%201.07%200%20.26-.305%201.025-.194%201.471.068.263.103.85.225.962%200%200%20.112.221.057.32-.016.033-.048.084-.033.125.198.7.84%201.896-.199%202.522h.022a2.353%202.353%200%200%200%201.991-2.34z'%20fill='%23b52532'/%3e%3cpath%20d='m9.804%2026.371c-.38-.34-.126-.483-.142-.617-.25-1.037-1.074-1.664-.648-2.006-.105-.342-.319-.772-.311-.771-1.283-.737-2.376-1.934-2.561-2.11-.225-.244-.609-.49-.68-.688-.309-.283-1.821-2.428-2.173-3.218l-.614-.087c-.28-1.14-1.212-2.097-1.235-3.24-.008-.433.196-1.359.272-1.543.075-.188.432-.495.432-.495v-.306c-1.339.038-.954-.099-1.184-.62-.162-.36-.046-.44.012-.69.18-.737.777-1.875%201.023-2.392.076-.261.334-.89.334-.89.998-2.032%201.371-1.883%202.556-1.998l.058-.084c1.188-.052.993-.141%201.16-1.285-.172.074-.224-.359-.224-.359-.094-.65.18-.527.31-.54.029-1.07.138-1.408.91-1.703h-4a2.369%202.369%200%200%200%20-2.369%202.371v23.727c0%201.309%201.06%202.37%202.37%202.37h7.005c-.802-.434-.328-1.259-.301-2.825'%20fill='%23253b73'/%3e%3c/g%3e%3c/svg%3e" alt="NBA logo" class="logo-item">
+      <img src="/assets/meta-DqCx8mxu.svg" alt="Meta logo" class="logo-item">
+      <img src="/assets/pinterest-CZ4wAEy7.png" alt="Pinterest logo" class="logo-item">
+      <img src="/assets/tacobell-BPo0o0Yx.png" alt="Taco bell logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20viewBox='0%200%20296.96%2080.12982445231711'%20xmlns='http://www.w3.org/2000/svg'%20width='2500'%20height='675'%3e%3cpath%20d='M56.17%2013.47c-2.73-2.66-4.55-6.22-5.23-10.13-.09-.52-.16-1.05-.21-1.57V0h-13.8v54.77c-.02%206.38-5.21%2011.55-11.6%2011.55-1.88%200-3.65-.45-5.22-1.24a11.585%2011.585%200%200%201-6.38-10.36c0-6.4%205.19-11.6%2011.6-11.6%201.23%200%202.41.19%203.52.54V29.64c-1.15-.16-2.32-.24-3.48-.24C11.35%2029.43%200%2040.78%200%2054.77c0%208.78%204.46%2016.51%2011.24%2021.06a25.22%2025.22%200%200%200%2014.12%204.29c14.01%200%2025.36-11.35%2025.36-25.35V26.78a32.785%2032.785%200%200%200%2019.12%206.12V19.19c-2.11%200-4.2-.34-6.18-1.01-1.39-.47-4.02-1.31-7.5-4.71z'/%3e%3cg%20fill-rule='evenodd'%3e%3cpath%20d='M88.2%2023.03v9.64h11.29v36.72h11.29V32.93h9.19l3.15-9.9zm92.43%200v9.64h11.29v36.72h11.29V32.93h9.19l3.15-9.9zm-55.4%205.47c0-3.02%202.46-5.47%205.51-5.47s5.52%202.45%205.52%205.47-2.47%205.47-5.52%205.47-5.51-2.45-5.51-5.47zm0%209.38h11.02v31.51h-11.02zm15.75-14.85v46.36h11.03V57.41l3.41-3.13%2010.76%2015.37H178l-15.49-22.4%2013.92-13.55h-13.39l-11.03%2010.94V23.02h-11.03zm118.95%200v46.36h11.03V57.41l3.41-3.13%2010.77%2015.37h11.82l-15.49-22.4%2013.92-13.55H282l-11.03%2010.94V23.02h-11.03zM234.19%2069.65c10.59%200%2019.17-8.51%2019.17-19.01s-8.58-19.01-19.17-19.01h-.26c-10.59%200-19.17%208.51-19.17%2019.01s8.58%2019.01%2019.17%2019.01zm-9.45-19.01c0-5.11%204.18-9.24%209.32-9.24s9.32%204.14%209.32%209.24-4.18%209.25-9.32%209.25c-5.15%200-9.32-4.14-9.32-9.25z'/%3e%3c/g%3e%3c/svg%3e" alt="TikTok logo" class="logo-item">
+      <img src="/assets/tissot-RYwnEq3q.png" alt="Tissot logo" class="logo-item">
+      <img src="data:image/svg+xml,%3csvg%20version='1.1'%20id='USBNavigation__Logo'%20xmlns:x='ns_extend;'%20xmlns:i='ns_ai;'%20xmlns:graph='ns_graphs;'%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20x='0px'%20y='0px'%20viewBox='0%200%20400.4%20100'%20style='enable-background:new%200%200%20400.4%20100;'%20xml:space='preserve'%3e%3cstyle%20type='text/css'%3e%20.st0{fill:%23D62A43;}%20.st1{fill:%23FFFFFF;}%20.st2{fill:%231B3281;}%20%3c/style%3e%3cmetadata%3e%3csfw%20xmlns='ns_sfw;'%3e%3cslices%3e%3c/slices%3e%3csliceSourceBounds%20bottomLeftOrigin='true'%20height='100'%20width='400.4'%20x='-174.5'%20y='1.9'%3e%3c/sliceSourceBounds%3e%3c/sfw%3e%3c/metadata%3e%3cg%3e%3cpath%20class='st0'%20d='M0,0v77.7L65.9,100l65.7-22.3V0H0z'%3e%3c/path%3e%3cpath%20class='st1'%20d='M65.7,75.2H45.6v-7h-0.2c-3.9,5.6-9.5,8.3-17.8,8.3C17.8,76.5,9,70.6,9,58V20.5h20.8v28.7%20c0,6.3,0.7,10.8,6.8,10.8c3.6,0,8.3-1.8,8.3-10.6V20.5h20.8V75.2z%20M104.7,36.4c-0.2-1.8-1.1-3.2-2.5-4.1c-1.3-1.1-2.9-1.6-4.7-1.6%20c-2.9,0-6.3,0.7-6.3,4.1c0,1.6,1.3,2.3,2.5,2.9c3.4,1.4,11.3,2,18.3,4.1c7,2.2,13.1,6.3,13.1,15.3c0,15.3-14.5,19.2-27.8,19.2%20c-12.9,0-26.9-5.2-27.3-19.2h19.9c0.2,2,0.9,3.4,2.5,4.8c1.1,0.9,3.1,1.6,5.6,1.6c2.7,0,7-1.1,7-4.1c0-3.2-1.8-4.1-11.5-5.7%20C77.6,51,71.3,46,71.3,36.4C71.3,22.6,86.2,19,97.1,19c11.8,0,26,3.2,26.6,17.2h-19V36.4z'%3e%3c/path%3e%3cpath%20class='st2'%20d='M139.1,0H160v26.6h0.2c3.2-4.7,8.8-7.4,14.9-7.4c18.3,0,23.3,15.6,23.3,28.4c0,13.6-7.5,28.9-23,28.9%20c-10.2,0-13.5-3.9-16-7.4h-0.2V75h-20.1V0z%20M168.4,34.3c-7.5,0-9.2,7-9.2,13.5s1.6,13.6,9.2,13.6s9.2-7,9.2-13.6%20C177.6,41.5,175.8,34.3,168.4,34.3z%20M256.6,63c0,4.1,0.2,8.8,2.5,12.2h-21.4c-0.5-1.4-0.9-3.8-0.7-5.2h-0.2%20c-4.5,5-10.8,6.5-17.6,6.5c-10.6,0-19.2-5-19.2-16.5c0-17.2,20.3-16.7,30.9-18.7c2.9-0.5,5.7-1.4,5.7-4.8c0-3.8-3.4-5-6.8-5%20c-6.5,0-7.7,3.2-7.7,5.6h-19.4c0.7-15.4,15.3-18,28.2-18c26.2,0,25.9,10.8,25.9,21.4V63L256.6,63z%20M236.6,50.6%20c-2.5,1.3-5.4,2-8.3,2.7c-4.7,1.1-7,2.2-7,5.9c0,2.5,2.7,5,6.5,5c4.7,0,8.4-2.9,8.8-8.6L236.6,50.6L236.6,50.6z%20M264.1,20.5h20.1v7%20h0.2c3.9-5.6,9.5-8.3,17.8-8.3c9.9,0,18.9,5.9,18.9,18.5v37.5h-21V46.5c0-6.3-0.7-10.8-6.8-10.8c-3.6,0-8.3,1.8-8.3,10.6v28.9%20h-20.8V20.5z%20M328.4,0h20.8v36.3l13.3-15.8H386l-19.6,20.6L389,75.2h-25.1l-11.1-19.7l-3.8,3.9v15.8h-20.8V0H328.4z%20M398.4,67.7%20c0.7,0.7,1.3,1.8,1.3,2.9s-0.4,2.2-1.3,2.9c-0.7,0.7-1.8,1.3-2.9,1.3s-2.2-0.4-2.9-1.3c-0.7-0.7-1.3-1.8-1.3-2.9s0.4-2.2,1.3-2.9%20c0.7-0.7,1.8-1.3,2.9-1.3C396.6,66.6,397.7,67,398.4,67.7z%20M398.9,67.3c-0.9-0.9-2-1.4-3.4-1.4c-1.3,0-2.3,0.5-3.4,1.4%20c-0.9,0.9-1.4,2-1.4,3.4c0,1.3,0.5,2.5,1.4,3.4c0.9,0.9,2,1.4,3.4,1.4c1.3,0,2.3-0.5,3.4-1.4c0.9-0.9,1.4-2,1.4-3.4%20C400.2,69.3,399.8,68.2,398.9,67.3z%20M396.2,70.4c-0.2,0-0.5,0.2-0.9,0.2h-0.9v-1.8h0.7c0.5,0,0.9,0,1.1,0.2%20c0.2,0.2,0.4,0.4,0.4,0.7C396.8,70,396.6,70.2,396.2,70.4z%20M393.5,73.2h0.9v-2h0.7c0.5,0,0.9,0,1.1,0.2c0.4,0.2,0.5,0.5,0.5,1.3%20v0.5h0.9v-1.1c0-0.2-0.2-0.5-0.4-0.7c-0.2-0.4-0.5-0.4-0.9-0.5c0.4,0,0.5-0.2,0.7-0.2c0.4-0.2,0.5-0.5,0.5-1.1%20c0-0.7-0.2-1.1-0.7-1.3c-0.4-0.2-0.7-0.2-1.4-0.2h-1.8v5H393.5z'%3e%3c/path%3e%3c/g%3e%3c/svg%3e" alt="US Bank logo" class="logo-item">
+      <img src="/assets/ww-fBxO9yQV.png" alt="WW logo" class="logo-item">
+    </div>
+  </div>
+
+  <script>
+    // Optimized preloading with faster execution
+    function preloadAssets() {
+      const imagesToPreload = [
+        'assets/background.jpg',
+        'assets/icon1.svg',
+        'assets/icon2.svg',
+        'assets/icon3.svg',
+        'assets/icon4.svg',
+        'assets/icon5.svg',
+        'assets/personalprojects.svg',
+        'assets/the-team.svg'
+      ];
+
+      let loadedCount = 0;
+      const totalImages = imagesToPreload.length;
+
+      imagesToPreload.forEach(src => {
+        const img = new Image();
+        img.onload = img.onerror = () => {
+          loadedCount++;
+          if (loadedCount === totalImages) {
+            showContent();
+          }
+        };
+        img.src = src;
+      });
+    }
+
+    function showContent() {
+      // Hide loader immediately
+      const loader = document.getElementById('loader');
+      loader.style.display = 'none';
+      
+      // Show content with faster staggered animations
+      const content = document.getElementById('content');
+      const topNav = document.getElementById('topNav');
+      const hamburger = document.getElementById('hamburger');
+      const homeLink = document.getElementById('homeLink');
+      
+      // Reduced delay from 100ms to 50ms for faster appearance
+      setTimeout(() => {
+        content.classList.add('show');
+        topNav.classList.add('show');
+        hamburger.classList.add('show');
+        homeLink.classList.add('show');
+      }, 50);
+      
+      // Make HTML visible
+      document.documentElement.classList.add('loaded');
+    }
+
+    // Faster hamburger menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+    });
+
+    // Close mobile menu when clicking on links
+    const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+    });
+
+    // Optimized initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      // Faster font loading check
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          preloadAssets();
+        });
+      } else {
+        // Reduced fallback delay from 100ms to 50ms
+        setTimeout(preloadAssets, 50);
+      }
+    });
+
+    // Reduced fallback timeout from 3s to 2s
+    setTimeout(() => {
+      if (!document.documentElement.classList.contains('loaded')) {
+        showContent();
+      }
+    }, 2000);
+
+    // Force scroll to top on page load/reload
+window.addEventListener('beforeunload', () => {
+  window.scrollTo(0, 0);
+});
+
+// Also ensure we're at top when page loads
+window.addEventListener('load', () => {
+  window.scrollTo(0, 0);
+});
+
+// Fallback for immediate scroll to top
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+window.scrollTo(0, 0);
+  </script>
+</body>
+</html>

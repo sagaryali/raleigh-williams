@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - Raleigh Williams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&display=swap" rel="stylesheet">
+  <style>
+    /* Page initially hidden until assets load */
+    body {
+      visibility: hidden;
+    }
+
+    body.loaded {
+      visibility: visible;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background-image: url('/assets/background-DtOkREa0.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    /* Desktop Navigation positioned at top left */
+    .top-nav {
+      position: fixed;
+      top: 20px;
+      left: 40px;
+      display: flex;
+      gap: 20px;
+      z-index: 1000;
+    }
+
+    .nav-icon {
+      width: auto;
+      height: 40px;
+      cursor: pointer;
+    }
+
+    .nav-icon:hover {
+      transform: scale(1.1);
+    }
+
+    /* Mobile Hamburger Menu */
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1001;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background-color: #000;
+      margin: 5px 0;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(8px, -8px);
+    }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      padding: 80px 20px 20px 20px;
+      box-sizing: border-box;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .mobile-menu a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 18px;
+    }
+
+    .mobile-menu a:hover {
+      transform: scale(1.1);
+    }
+
+    .mobile-menu .nav-icon {
+      height: 50px;
+      margin-bottom: 10px;
+    }
+
+    /* Home Link positioned at top right */
+    .home-link {
+      position: fixed;
+      top: 20px;
+      right: 40px;
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(18px, 3vw, 24px);
+      color: #000000;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .home-link:hover {
+      transform: scale(1.05);
+    }
+
+    /* Main content container */
+    .content-container {
+      padding: 288px 40px 150px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Heading */
+    h1 {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(32px, 5vw, 40px);
+      margin: 0 0 clamp(60px, 8vw, 100px) 0;
+      color: #000000;
+      display: none;
+    }
+
+    /* Under construction message */
+    .construction-message {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(18px, 3vw, 24px);
+      color: #000000;
+      margin-bottom: clamp(30px, 5vw, 40px);
+    }
+
+    /* Construction image container */
+    .construction-image {
+      max-width: clamp(150px, 25vw, 300px);
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .construction-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 768px) {
+      .top-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .home-link {
+        right: 20px;
+        font-size: 18px;
+      }
+
+      .content-container {
+        padding: 180px 20px 100px 20px;
+      }
+    }
+
+    /* Extra small mobile */
+    @media (max-width: 480px) {
+      .hamburger {
+        left: 15px;
+        top: 15px;
+      }
+
+      .home-link {
+        right: 15px;
+        top: 15px;
+      }
+
+      .content-container {
+        padding: 140px 15px 80px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+    <!-- Desktop Navigation positioned at top left -->
+    <nav class="top-nav">
+      <a href="about.html"><img src="/assets/icon1@3x-CSW84ztn.png" alt="About" class="nav-icon"></a>
+      <a href="illustration.html"><img src="/assets/icon2@3x-Crl_x9O7.png" alt="Illustrations" class="nav-icon"></a>
+      <a href="design.html"><img src="/assets/icon3@3x-fQBNmsqB.png" alt="Design" class="nav-icon"></a>
+      <a href="shop.html"><img src="/assets/icon4@3x-CiaI5xx1.png" alt="Shop" class="nav-icon"></a>
+      <a href="mailto:raleighfranceswilliams@gmail.com"><img src="/assets/icon5@3x-CMQgOlfq.png" alt="Email Contact" class="nav-icon"></a>
+    </nav>
+
+    <!-- Mobile Hamburger Menu -->
+    <button class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="about.html">
+        <img src="/assets/icon1@3x-CSW84ztn.png" alt="About" class="nav-icon">
+        About
+      </a>
+      <a href="illustration.html">
+        <img src="/assets/icon2@3x-Crl_x9O7.png" alt="Illustrations" class="nav-icon">
+        Illustrations
+      </a>
+      <a href="design.html">
+        <img src="/assets/icon3@3x-fQBNmsqB.png" alt="Design" class="nav-icon">
+        Design
+      </a>
+      <a href="shop.html">
+        <img src="/assets/icon4@3x-CiaI5xx1.png" alt="Shop" class="nav-icon">
+        Shop
+      </a>
+      <a href="mailto:raleighfranceswilliams@gmail.com">
+        <img src="/assets/icon5@3x-CMQgOlfq.png" alt="Email Contact" class="nav-icon">
+        Contact
+      </a>
+    </div>
+
+    <!-- Top right home link -->
+    <a href="index.html" class="home-link">RALEIGH WILLIAMS</a>
+
+    <!-- Main content -->
+    <div class="content-container">
+      <h1>Shop</h1>
+      
+      <div class="construction-message">
+        Oops! Looks like this page is under construction
+      </div>
+      
+      <div class="construction-image">
+        <img src="/assets/construction-CiUgGVES.gif" alt="Under Construction">
+      </div>
+  </div>
+
+  <script>
+    // Asset loading functionality
+    function preloadAssets() {
+      const assetsToLoad = [
+        'assets/background.jpg',
+        'assets/icon1.svg',
+        'assets/icon2.svg',
+        'assets/icon3.svg',
+        'assets/icon4.svg',
+        'assets/icon5.svg',
+        'assets/construction.png'
+      ];
+
+      let loadedCount = 0;
+      const totalAssets = assetsToLoad.length;
+
+      function checkAllLoaded() {
+        loadedCount++;
+        if (loadedCount === totalAssets) {
+          // All assets loaded, show the page
+          document.body.classList.add('loaded');
+        }
+      }
+
+      // Preload each asset
+      assetsToLoad.forEach(src => {
+        const img = new Image();
+        img.onload = checkAllLoaded;
+        img.onerror = checkAllLoaded; // Still proceed even if an asset fails
+        img.src = src;
+      });
+    }
+
+    // Check if fonts are loaded
+    function checkFontsLoaded() {
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          preloadAssets();
+        });
+      } else {
+        // Fallback for older browsers
+        setTimeout(() => {
+          preloadAssets();
+        }, 1000);
+      }
+    }
+
+    // Start loading process when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', checkFontsLoaded);
+    } else {
+      checkFontsLoaded();
+    }
+
+    // Hamburger Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+    });
+
+    // Close mobile menu when clicking on links
+    const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+    });
+  </script>
+</body>
+</html>
