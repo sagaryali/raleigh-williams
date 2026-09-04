@@ -750,6 +750,39 @@
       margin-top: calc(clamp(250px, 30vw, 450px) * 0.2 - 10px);
     }
 
+    /* Mexican Pizza section - 3 images in a row, then text (col 1) + video (cols 2-3) below */
+    .mexican-pizza-grid {
+      margin-top: 24px;
+    }
+
+    .mp-images-row {
+      display: flex;
+      gap: 40px;
+    }
+
+    .mp-images-row .team-media {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mp-bottom-row {
+      display: flex;
+      gap: 40px;
+      margin-top: 24px;
+      align-items: center;
+    }
+
+    .mp-text {
+      flex: 1;
+      min-width: 0;
+      height: auto;
+    }
+
+    .mp-video {
+      flex: 2;
+      min-width: 0;
+    }
+
     @media (max-width: 768px) {
       .team-row,
       .team-row.row-reverse {
@@ -809,6 +842,11 @@
       .row-1-triple .media-natural img {
         width: 100%;
         object-fit: cover;
+      }
+
+      .mp-images-row,
+      .mp-bottom-row {
+        flex-direction: column;
       }
     }
   </style>
@@ -983,6 +1021,33 @@
           </div>
           <div class="team-text pt-mono-text">
             In honor of the Dirty Soda becoming a permanent fixture on the Taco Bell Menu we worked with Secret Lives of Mormon Wive&rsquo;s stars Macyi and Mikayla. I designed the socials.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section mexican-pizza">
+      <h2 class="section-title">Taco Bell Mexican Pizza</h2>
+
+      <div class="mexican-pizza-grid">
+        <div class="mp-images-row">
+          <div class="team-media">
+            <img src="assets/taco-bell-mexican-pizza-3.png" alt="Taco Bell Mexican Pizza 3">
+          </div>
+          <div class="team-media">
+            <img src="assets/taco-bell-mexican-pizza-2.png" alt="Taco Bell Mexican Pizza 2">
+          </div>
+          <div class="team-media">
+            <img src="assets/taco-bell-mexican-pizza-1.png" alt="Taco Bell Mexican Pizza 1">
+          </div>
+        </div>
+
+        <div class="mp-bottom-row">
+          <div class="team-text pt-mono-text mp-text">
+            I designed the billboards and wheat pastings for Taco Bell&rsquo;s Cantina Chicken Mexican Pizza Campaign. This was a guerrilla marketing style campaign that engaged audiences with its low-fi approach.
+          </div>
+          <div class="team-media mp-video">
+            <video src="assets/taco-bell-mexican-pizza-video.mp4" muted loop playsinline autoplay></video>
           </div>
         </div>
       </div>
